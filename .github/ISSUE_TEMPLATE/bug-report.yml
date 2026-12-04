@@ -1,0 +1,29 @@
+name: 버그 리포트
+description: 사이트에서 잘못 동작하는 부분을 알려 주세요.
+title: "[버그] "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 무엇이 잘못됐나요?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법
+      placeholder: |
+        1. 상품 페이지에서 …
+        2. 쿠폰 입력 …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 동작
+  - type: input
+    id: where
+    attributes:
+      label: 발생 환경
+      placeholder: 예) 운영 사이트, 모바일 사파리

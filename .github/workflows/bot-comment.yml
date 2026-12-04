@@ -1,0 +1,28 @@
+# 고객사 담당자의 회신을 이슈나 풀 리퀘스트에 코멘트로 남긴다. 작성자는 github-actions[bot].
+name: 고객 회신 기록
+
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: 이슈 또는 풀 리퀘스트 번호
+        required: true
+      body:
+        description: 코멘트 본문 (마크다운)
+        required: true
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코멘트 작성
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ inputs.number }}
+          BODY: ${{ inputs.body }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "$BODY"

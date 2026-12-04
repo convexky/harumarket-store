@@ -1,0 +1,33 @@
+# 고객사 요청·제보를 이슈로 접수한다. 작성자는 github-actions[bot]으로 기록된다.
+# 실제 운영에서는 고객 문의 폼이나 메일 연동이 이 워크플로를 호출하는 자리다.
+name: 고객 요청 접수
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 이슈 제목
+        required: true
+      body:
+        description: 이슈 본문 (마크다운)
+        required: true
+      labels:
+        description: 쉼표로 구분한 라벨
+        required: false
+        default: "source:client"
+
+permissions:
+  issues: write
+
+jobs:
+  open-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 이슈 생성
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+          LABELS: ${{ inputs.labels }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body "$BODY" --label "$LABELS"

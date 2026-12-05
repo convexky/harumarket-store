@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToCartButton } from "@/components/AddToCartButton";
 import { ProductPrice } from "@/components/ProductPrice";
 import { getCachedProduct, getCachedProducts } from "@/lib/catalog";
 
@@ -30,6 +31,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <h1 className="text-2xl font-bold">{product.name}</h1>
       <ProductPrice product={product} large />
       <p className="text-zinc-600">{product.description}</p>
+      <AddToCartButton product={product} />
     </main>
   );
 }

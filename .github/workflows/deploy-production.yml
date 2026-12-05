@@ -39,10 +39,10 @@ jobs:
           node-version-file: .nvmrc
       # Vercel CLI 설치 (최신 버전 사용)
       - run: npm install --global vercel@latest
-      - run: vercel pull --yes --environment=production
-      - run: vercel build --prod
+      # 빌드는 Vercel 서버에서 한다 (Sensitive 환경변수는 Vercel 빌드에서만 읽을 수 있음)
+      # 토큰은 위 env의 VERCEL_TOKEN을 CLI가 자동으로 사용
       - id: deploy
-        run: echo "url=$(vercel deploy --prebuilt --prod)" >> "$GITHUB_OUTPUT"
+        run: echo "url=$(vercel deploy --prod --yes)" >> "$GITHUB_OUTPUT"
 
   # 운영 배포 직후 스모크 테스트, 실패하면 버그 이슈 생성
   smoke:

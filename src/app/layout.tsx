@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@/components/Analytics";
 import { CartProvider } from "@/components/CartProvider";
 import { Header } from "@/components/Header";
 import "./globals.css";
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           {children}
         </CartProvider>
+        <Analytics />
       </body>
     </html>
   );

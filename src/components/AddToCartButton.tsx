@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
+import { trackAddToCart } from "@/lib/analytics";
 import type { Product } from "@/lib/products";
 
 export function AddToCartButton({ product }: { product: Product }) {
@@ -16,6 +17,7 @@ export function AddToCartButton({ product }: { product: Product }) {
       image: product.image,
       unitPrice: product.salePrice ?? product.price,
     });
+    trackAddToCart(product);
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
   }

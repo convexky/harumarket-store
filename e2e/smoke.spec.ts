@@ -28,3 +28,10 @@ test("상품 카드를 누르면 상세 페이지로 이동한다", async ({ pag
   await expect(page).toHaveURL(/\/products\/.+/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("메인 상단에 연말 세일 배너가 보인다", async ({ page }) => {
+  await page.goto("/");
+  const banner = page.getByTestId("promo-banner");
+  await expect(banner).toBeVisible();
+  await expect(banner).toContainText("연말 세일 최대 30%");
+});

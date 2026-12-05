@@ -7,6 +7,8 @@ import { useCart } from "@/components/CartProvider";
 import { calculateTotals, normalizeCouponCode } from "@/lib/cart";
 import { formatKRW } from "@/lib/format";
 
+const PAY_ERROR_MESSAGE = "결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.";
+
 export default function CartPage() {
   const { items, setQuantity, remove } = useCart();
   const [input, setInput] = useState("");
@@ -43,13 +45,13 @@ export default function CartPage() {
       });
       const data = (await res.json()) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
-        setPayError(data.error ?? "결제를 시작하지 못했어요.");
+        setPayError(PAY_ERROR_MESSAGE);
         setPaying(false);
         return;
       }
       window.location.href = data.url;
     } catch {
-      setPayError("네트워크 문제로 결제를 시작하지 못했어요. 다시 시도해 주세요.");
+      setPayError(PAY_ERROR_MESSAGE);
       setPaying(false);
     }
   }

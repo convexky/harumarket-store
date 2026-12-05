@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { trackBeginCheckout } from "@/lib/analytics";
 import { calculateTotals, normalizeCouponCode } from "@/lib/cart";
+import { calculateDisplayTotal } from "@/lib/cart-display";
 import { formatKRW } from "@/lib/format";
 
 const PAY_ERROR_MESSAGE = "결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.";
@@ -18,9 +19,9 @@ export default function CartPage() {
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState("");
 
-  const { subtotal, discount, total } = calculateTotals(items, couponCode);
+  const { subtotal, discount } = calculateTotals(items, couponCode);
   // 화면에 보여줄 결제 예정 금액 (원 단위로 맞춘다)
-  const displayTotal = couponCode === "WELCOME10" ? Math.floor(total * 0.9) : total;
+  const displayTotal = calculateDisplayTotal(items, couponCode);
 
   function applyCoupon() {
     const code = normalizeCouponCode(input);

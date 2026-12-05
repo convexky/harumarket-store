@@ -21,7 +21,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </Link>
       <Image
         src={product.image}
-        alt=""
+        alt={product.name}
         width={300}
         height={225}
         unoptimized

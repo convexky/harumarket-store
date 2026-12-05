@@ -12,7 +12,7 @@ export function ProductCard({ product }: { product: Product }) {
     >
       <Image
         src={product.image}
-        alt=""
+        alt={product.name}
         width={300}
         height={225}
         unoptimized

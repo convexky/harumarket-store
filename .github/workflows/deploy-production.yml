@@ -1,0 +1,41 @@
+name: 운영 배포
+
+# main 머지 시 production 환경 승인 후 Vercel에 운영 배포 (수동 실행도 허용)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 읽기 권한만 부여
+permissions:
+  contents: read
+
+# 운영 배포는 한 번에 하나씩, 진행 중인 배포는 취소하지 않음
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Vercel 운영 배포
+    runs-on: ubuntu-latest
+    # production 환경의 필수 검토자 승인을 기다림
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      # 비밀값은 리포 Secrets에서만 읽음 (Vercel CLI가 자동으로 사용)
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      # Vercel CLI 설치 (최신 버전 사용)
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=production
+      - run: vercel build --prod
+      - id: deploy
+        run: echo "url=$(vercel deploy --prebuilt --prod)" >> "$GITHUB_OUTPUT"

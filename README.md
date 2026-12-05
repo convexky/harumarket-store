@@ -37,3 +37,6 @@ npm run lint       # 린트
 2. `main`에서 브랜치를 만들어 작업합니다. 이름 규칙: `feature/…`, `fix/…`, `hotfix/…`, `infra/…`.
 3. 풀 리퀘스트를 열면 자동 검사가 돌고, 동료 1명의 승인이 있어야 머지할 수 있습니다.
 4. `main`에 머지되면 운영 배포가 승인 대기 상태가 되고, 승인 후 배포됩니다.
+   - 풀 리퀘스트마다 Vercel 프리뷰 주소가 생기며, 스테이징 확인용으로 씁니다.
+   - 운영 배포는 GitHub Actions(`운영 배포` 워크플로)로만 진행합니다. Vercel의 `main` 자동 배포는 `vercel.json`에서 꺼 두었습니다.
+   - `production` 환경 승인자가 승인하면 Vercel CLI로 배포합니다. 필요한 Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.

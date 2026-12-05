@@ -1,46 +1,80 @@
-# Vercel 프리뷰 배포가 끝나면 Playwright로 프리뷰를 검사하고, 결과를 PR에 코멘트로 남긴다
+# PR이 열리거나 커밋이 추가되면 해당 커밋의 Vercel 프리뷰 배포를 기다렸다가
+# Playwright로 검사하고, 결과를 PR에 코멘트로 남긴다
+# Vercel 프리뷰는 GitHub 배포 이벤트를 보내지 않으므로 Vercel API로 프리뷰 주소를 찾는다
+# 필요한 리포 Secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
 name: QA 자동 검사 (프리뷰)
 
 on:
-  deployment_status:
+  pull_request:
 
 permissions:
   contents: read
   pull-requests: write
   issues: write
 
+# 같은 PR에서 새 커밋이 오면 이전 검사는 취소
+concurrency:
+  group: qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
+  # job 이름은 머지 필수 검사로 지정할 예정이므로 e2e로 고정
   e2e:
-    # 운영 배포는 제외, 프리뷰 성공 건만 검사
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'production' && github.event.deployment.environment != 'Production'
+    name: e2e
     runs-on: ubuntu-latest
-    env:
-      BASE_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.deployment.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+
+      - name: 프리뷰 배포 주소 기다리기
+        id: preview
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # 15초 간격으로 최대 15분 대기
+          for i in $(seq 1 60); do
+            res=$(curl -s -H "Authorization: Bearer $VERCEL_TOKEN" \
+              "https://api.vercel.com/v6/deployments?projectId=$VERCEL_PROJECT_ID&teamId=$VERCEL_ORG_ID&limit=50")
+            line=$(echo "$res" | jq -r --arg sha "$SHA" \
+              '[.deployments[]? | select(.meta.githubCommitSha == $sha)][0] | select(. != null) | "\(.state // .readyState) \(.url)"')
+            state="${line%% *}"; url="${line#* }"
+            if [ "$state" = "READY" ]; then
+              echo "프리뷰: https://$url"
+              echo "url=https://$url" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [ "$state" = "ERROR" ] || [ "$state" = "CANCELED" ]; then
+              echo "프리뷰 배포 실패: $state"; exit 1
+            fi
+            sleep 15
+          done
+          echo "15분 안에 프리뷰 배포를 찾지 못함"; exit 1
+
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+
       - id: e2e
         continue-on-error: true
-        run: npx playwright test --reporter=list,json 2>&1 | tee e2e.log; exit ${PIPESTATUS[0]}
         env:
+          BASE_URL: ${{ steps.preview.outputs.url }}
           PLAYWRIGHT_JSON_OUTPUT_NAME: e2e.json
+        run: npx playwright test --reporter=list,json
+
       - name: PR에 결과 코멘트
         uses: actions/github-script@v7
         env:
           OUTCOME: ${{ steps.e2e.outcome }}
+          BASE_URL: ${{ steps.preview.outputs.url }}
         with:
           script: |
             const fs = require('fs');
-            const sha = context.payload.deployment.sha;
-            const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ ...context.repo, commit_sha: sha });
-            const pr = prs.find(p => p.state === 'open');
             let lines = [];
             try {
               const report = JSON.parse(fs.readFileSync('e2e.json', 'utf8'));
@@ -57,5 +91,5 @@ jobs:
               '',
               ...lines,
             ].join('\n');
-            if (pr) await github.rest.issues.createComment({ ...context.repo, issue_number: pr.number, body });
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.payload.pull_request.number, body });
             if (!ok) core.setFailed('E2E 실패');

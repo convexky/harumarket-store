@@ -32,7 +32,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
+          # Node 버전은 .nvmrc 한 곳에서 관리
+          node-version-file: .nvmrc
       # Vercel CLI 설치 (최신 버전 사용)
       - run: npm install --global vercel@latest
       - run: vercel pull --yes --environment=production

@@ -1,0 +1,61 @@
+# Vercel 프리뷰 배포가 끝나면 Playwright로 프리뷰를 검사하고, 결과를 PR에 코멘트로 남긴다
+name: QA 자동 검사 (프리뷰)
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  e2e:
+    # 운영 배포는 제외, 프리뷰 성공 건만 검사
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'production' && github.event.deployment.environment != 'Production'
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - id: e2e
+        continue-on-error: true
+        run: npx playwright test --reporter=list,json 2>&1 | tee e2e.log; exit ${PIPESTATUS[0]}
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: e2e.json
+      - name: PR에 결과 코멘트
+        uses: actions/github-script@v7
+        env:
+          OUTCOME: ${{ steps.e2e.outcome }}
+        with:
+          script: |
+            const fs = require('fs');
+            const sha = context.payload.deployment.sha;
+            const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({ ...context.repo, commit_sha: sha });
+            const pr = prs.find(p => p.state === 'open');
+            let lines = [];
+            try {
+              const report = JSON.parse(fs.readFileSync('e2e.json', 'utf8'));
+              const walk = (suite) => {
+                for (const s of suite.suites || []) walk(s);
+                for (const spec of suite.specs || []) lines.push(`${spec.ok ? '✅' : '❌'} ${spec.title}`);
+              };
+              for (const s of report.suites || []) walk(s);
+            } catch (e) { lines.push('(결과 파일을 읽지 못함)'); }
+            const ok = process.env.OUTCOME === 'success';
+            const body = [
+              `### 🤖 QA 자동 검사 — ${ok ? '통과' : '실패'}`,
+              `검사 대상: ${process.env.BASE_URL}`,
+              '',
+              ...lines,
+            ].join('\n');
+            if (pr) await github.rest.issues.createComment({ ...context.repo, issue_number: pr.number, body });
+            if (!ok) core.setFailed('E2E 실패');

@@ -19,6 +19,9 @@ jobs:
   deploy:
     name: Vercel 운영 배포
     runs-on: ubuntu-latest
+    # 스모크 테스트 job에서 쓸 운영 주소
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
     # production 환경의 필수 검토자 승인을 기다림
     environment:
       name: production
@@ -36,7 +39,40 @@ jobs:
           node-version-file: .nvmrc
       # Vercel CLI 설치 (최신 버전 사용)
       - run: npm install --global vercel@latest
-      - run: vercel pull --yes --environment=production
-      - run: vercel build --prod
+      # 빌드는 Vercel 서버에서 한다 (Sensitive 환경변수는 Vercel 빌드에서만 읽을 수 있음)
+      # 토큰은 위 env의 VERCEL_TOKEN을 CLI가 자동으로 사용
       - id: deploy
-        run: echo "url=$(vercel deploy --prebuilt --prod)" >> "$GITHUB_OUTPUT"
+        run: echo "url=$(vercel deploy --prod --yes)" >> "$GITHUB_OUTPUT"
+
+  # 운영 배포 직후 스모크 테스트, 실패하면 버그 이슈 생성
+  smoke:
+    name: 운영 스모크 테스트
+    needs: deploy
+    runs-on: ubuntu-latest
+    # 이슈 생성을 위한 최소 권한
+    permissions:
+      contents: read
+      issues: write
+    env:
+      BASE_URL: ${{ needs.deploy.outputs.url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - id: e2e
+        continue-on-error: true
+        run: npx playwright test --grep @smoke
+      - name: 실패 시 버그 이슈 생성
+        if: steps.e2e.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "[버그] 운영 스모크 테스트 실패 ($(git rev-parse --short HEAD))" \
+            --label "type:bug,qa:auto,priority:high" \
+            --body "$(printf '운영 배포 직후 자동 스모크 테스트가 실패했습니다.\n\n- 대상: %s\n- 커밋: %s\n- 실행 로그: %s' "$BASE_URL" "$GITHUB_SHA" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
+          exit 1

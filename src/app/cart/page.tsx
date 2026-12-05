@@ -12,6 +12,8 @@ export default function CartPage() {
   const [input, setInput] = useState("");
   const [couponCode, setCouponCode] = useState<string | undefined>();
   const [message, setMessage] = useState("");
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState("");
 
   const { subtotal, discount, total } = calculateTotals(items, couponCode);
   // 화면에 보여줄 결제 예정 금액 (원 단위로 맞춘다)
@@ -26,6 +28,30 @@ export default function CartPage() {
     }
     setCouponCode(code);
     setMessage(`${code} 쿠폰을 적용했어요.`);
+  }
+
+  async function checkout() {
+    setPaying(true);
+    setPayError("");
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
+        }),
+      });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        setPayError(data.error ?? "결제를 시작하지 못했어요.");
+        setPaying(false);
+        return;
+      }
+      window.location.href = data.url;
+    } catch {
+      setPayError("네트워크 문제로 결제를 시작하지 못했어요. 다시 시도해 주세요.");
+      setPaying(false);
+    }
   }
 
   if (items.length === 0) {
@@ -115,6 +141,20 @@ export default function CartPage() {
           <span data-testid="cart-total">{formatKRW(displayTotal)}</span>
         </div>
       </section>
+
+      {payError && (
+        <p role="alert" className="text-sm text-red-600">
+          {payError}
+        </p>
+      )}
+      <button
+        type="button"
+        onClick={checkout}
+        disabled={paying}
+        className="rounded-lg bg-zinc-900 px-5 py-3 font-bold text-white disabled:opacity-50"
+      >
+        {paying ? "결제 페이지로 이동 중..." : "결제하기"}
+      </button>
     </main>
   );
 }

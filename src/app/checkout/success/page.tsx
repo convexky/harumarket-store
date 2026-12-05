@@ -3,9 +3,15 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { useCart } from "@/components/CartProvider";
+import { trackPurchase } from "@/lib/analytics";
 
 export default function CheckoutSuccessPage() {
   const { items, remove } = useCart();
+
+  // 결제 완료 전환을 GA4로 보낸다. (중복 전송은 trackPurchase가 막는다)
+  useEffect(() => {
+    trackPurchase();
+  }, []);
 
   // 결제가 끝났으니 장바구니를 비운다.
   useEffect(() => {

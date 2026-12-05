@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
+import { trackBeginCheckout } from "@/lib/analytics";
 import { calculateTotals, normalizeCouponCode } from "@/lib/cart";
 import { formatKRW } from "@/lib/format";
 
@@ -35,6 +36,7 @@ export default function CartPage() {
   async function checkout() {
     setPaying(true);
     setPayError("");
+    trackBeginCheckout(items);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",

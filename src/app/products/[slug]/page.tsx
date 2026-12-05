@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { ProductPrice } from "@/components/ProductPrice";
+import { ViewItemTracker } from "@/components/ViewItemTracker";
 import { getCachedProduct, getCachedProducts } from "@/lib/catalog";
 
 export async function generateStaticParams() {
@@ -32,6 +33,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <ProductPrice product={product} large />
       <p className="text-zinc-600">{product.description}</p>
       <AddToCartButton product={product} />
+      <ViewItemTracker product={product} />
     </main>
   );
 }

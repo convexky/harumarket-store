@@ -49,17 +49,21 @@ h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:ba
 .endnav{max-width:1400px;margin:0 auto 64px;padding:0 20px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
 .endnav button{font:inherit;min-height:48px;padding:0 18px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-weight:600;cursor:pointer}
 .endnav button:disabled{visibility:hidden}
-article{scroll-margin-top:110px}
+.ver{max-width:1400px;margin:0 auto 32px;padding:0 20px;color:var(--mut,#6b6b7b);font-size:13px}
+article{scroll-margin-top:172px!important}
+.log p{font-size:16px!important}
+.txt table{display:block;max-width:100%;overflow-x:auto}
+@media(max-width:860px){article{scroll-margin-top:84px!important}.jump button{min-height:44px;min-width:44px}}
 .more{margin:20px 0}.more>summary{cursor:pointer;list-style:none;font-weight:600;color:var(--acc);background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:14px 20px;min-height:48px}.more>summary::-webkit-details-marker{display:none}.more>summary::before{content:'▸ '}.more[open]>summary::before{content:'▾ '}
-.hl{border-width:4px!important;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(20,16,30,.28)!important}.hl::after{content:'여기';position:absolute;left:0;top:0;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:0 0 6px 0}
+.hl{border:4px solid #6e40c9!important;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #fff,0 0 0 9999px rgba(20,16,30,.28)!important}.hl .tag{position:absolute;left:-4px;bottom:calc(100% + 4px);background:#6e40c9;color:#fff;font-size:12px;line-height:18px;font-weight:700;padding:0 7px;border-radius:6px;white-space:nowrap}.hl.below .tag{bottom:auto;top:calc(100% + 4px)}
 @media(max-width:860px){.pic{position:static!important;box-shadow:none!important}.stick{position:static}.jump{position:static}}
 .stick{top:118px}
 @media(max-width:860px){.pic{top:110px}}
 </style><section class="top">
 <h1>하루마켓 데모</h1>
-<p class="lede">디지털 광고 에이전시 "브릿지애드"의 개발팀이 고객사 쇼핑몰을 만들고 운영한 기록을, 실제 GitHub 화면으로 따라가는 안내입니다.</p>
+<p class="lede">디지털 광고 에이전시 "브릿지애드"의 개발팀이 고객사 쇼핑몰을 만들고 운영한 기록을, 실제 <span lang="en">GitHub</span> 화면으로 따라가는 안내입니다.</p>
 </section>
-<nav class="cnav" aria-label="코스 이동"><div><button id="prev" aria-label="이전 코스">← 이전</button><select id="pick" aria-label="코스 고르기"><option value="c0a">코스 0-1 리포 첫 화면 · 코드와 기록이 모인 곳</option><option value="c0b">코스 0-2 하루마켓 쇼핑몰 · 이 리포의 코드로 만들어진 사이트</option><option value="c0">코스 0-3 둘러보기 안내 · 이 리포는 무엇이고, 어떻게 따라가면 되는가</option><option value="c1">코스 ① 이슈 #3 · 일은 적어 둔 계획에서 시작한다</option><option value="c2">코스 ② PR #9 · 코드 변경이 리뷰를 거쳐 본 코드에 들어가기까지</option></select><button id="next" aria-label="다음 코스">다음 →</button></div></nav>
+<nav class="cnav" aria-label="코스 이동"><div><button id="prev" aria-label="이전 코스">← 이전</button><select id="pick" aria-label="코스 고르기"><option value="c0a">코스 0-1 리포 첫 화면 · 코드와 기록이 모인 곳</option><option value="c0b">코스 0-2 하루마켓 쇼핑몰 · 이 리포의 코드로 만들어진 사이트</option><option value="c0">코스 0-3 둘러보기 안내 · 이 리포는 무엇이고, 어떻게 따라가면 되는가</option><option value="c1">코스 ① 이슈 #3 · 일은 적어 둔 계획에서 시작한다</option><option value="c2">코스 ② <span lang="en">PR</span> #9 · 코드 변경이 리뷰를 거쳐 본 코드에 들어가기까지</option></select><button id="next" aria-label="다음 코스">다음 →</button></div></nav>
 <style>
 main{max-width:1400px;margin:0 auto;padding:8px 20px 64px}
 article{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:20px 0;scroll-margin-top:52px}
@@ -90,208 +94,208 @@ q{font-style:italic}
 </style>
 <section class="course" id="c0a" hidden>
 <div class="chead"><h2>코스 0-1 리포 첫 화면</h2><p>코드와 기록이 모인 곳 · <a href="https://github.com/convexky/harumarket-store">리포 열기</a> · 화면은 2026년 12월 6일 촬영</p></div>
-<nav class="jump" aria-label="화면으로 이동"><div><button data-go="c0a-s1">1 리포 첫 화면: 파일 목록</button><button data-go="c0a-s2">2 폴더 다섯 개</button><button data-go="c0a-s3">3 루트 파일 (1)</button><button data-go="c0a-s4">4 루트 파일 (2)</button><button data-go="c0a-s5">5 .github 폴더</button><button data-go="c0a-s6">6 workflows: 자동화 작업 다섯 개</button><button data-go="c0a-s7">7 ISSUE_TEMPLATE: 이슈 양식</button><button data-go="c0a-s8">8 e2e: 브라우저 자동 검사</button><button data-go="c0a-s9">9 public/products: 상품 그림</button><button data-go="c0a-s10">10 src: 쇼핑몰 코드</button><button data-go="c0a-s11">11 src/app: 페이지</button><button data-go="c0a-s12">12 src/lib: 계산과 공용 기능</button><button data-go="c0a-s13">13 src/components: 화면 조각</button><button data-go="c0a-s14">14 리포 첫 화면: 오른쪽 정보</button><button data-go="c0a-s15">15 README: 리포 소개</button><button data-go="c0a-s16">16 README: 팀과 기술</button><button data-go="c0a-s17">17 README: 일하는 방식</button></div></nav>
-<main><article id="c0a-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">1</span><span class="cap">리포 첫 화면: 파일 목록</span></a></header><div class="shot"><img src="img/r-top.jpg" alt="GitHub 리포 첫 화면: 탭, 파일 목록, 최근 커밋" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.00%;top:39.33%;width:63.50%;height:60.67%"></span></div></div></div>
+<nav class="jump" aria-label="화면으로 이동"><div><button data-go="c0a-s1">1 리포 첫 화면: 파일 목록</button><button data-go="c0a-s2">2 폴더 다섯 개</button><button data-go="c0a-s3">3 루트 파일 (1)</button><button data-go="c0a-s4">4 루트 파일 (2)</button><button data-go="c0a-s5">5 .<span lang="en">github</span> 폴더</button><button data-go="c0a-s6">6 <span lang="en">workflows:</span> 자동화 작업 다섯 개</button><button data-go="c0a-s7">7 <span lang="en">ISSUE_TEMPLATE:</span> 이슈 양식</button><button data-go="c0a-s8">8 <span lang="en">e2e:</span> 브라우저 자동 검사</button><button data-go="c0a-s9">9 <span lang="en">public/products:</span> 상품 그림</button><button data-go="c0a-s10">10 <span lang="en">src:</span> 쇼핑몰 코드</button><button data-go="c0a-s11">11 <span lang="en">src/app:</span> 페이지</button><button data-go="c0a-s12">12 <span lang="en">src/lib:</span> 계산과 공용 기능</button><button data-go="c0a-s13">13 <span lang="en">src/components:</span> 화면 조각</button><button data-go="c0a-s14">14 리포 첫 화면: 오른쪽 정보</button><button data-go="c0a-s15">15 <span lang="en">README:</span> 리포 소개</button><button data-go="c0a-s16">16 <span lang="en">README:</span> 팀과 기술</button><button data-go="c0a-s17">17 <span lang="en">README:</span> 일하는 방식</button></div></nav>
+<main><article id="c0a-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">1</span><span class="cap">리포 첫 화면: 파일 목록</span></a></header><div class="shot"><img src="img/r-top.jpg" alt="GitHub 리포 첫 화면: 탭, 파일 목록, 최근 커밋" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:3.00%;top:39.33%;width:63.50%;height:60.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>리포는 코드와 작업 기록을 담는 곳</h2>
-<p><a href="https://github.com/convexky/harumarket-store">github.com/convexky/harumarket-store</a>를 열면 나오는 첫 화면입니다. 쇼핑몰의 모든 코드와 작업 기록이 여기 있습니다.</p>
+<p><a href="https://github.com/convexky/harumarket-store"><span lang="en">github.com/convexky/harumarket-store</span></a>를 열면 나오는 첫 화면입니다. 쇼핑몰의 모든 코드와 작업 기록이 여기 있습니다.</p>
 <h3>보라색 테두리: 파일 목록</h3>
-<p>폴더와 파일이 한 줄씩 있고, 가운데는 그 파일을 마지막으로 바꾼 커밋, 오른쪽은 그때가 언제인지입니다. 맨 위 줄은 가장 최근 커밋이고, 오른쪽 <b>20 Commits</b>는 main에 쌓인 커밋 수입니다(촬영 당시).</p>
+<p>폴더와 파일이 한 줄씩 있고, 가운데는 그 파일을 마지막으로 바꾼 커밋, 오른쪽은 그때가 언제인지입니다. 맨 위 줄은 가장 최근 커밋이고, 오른쪽 <b>20 <span lang="en">Commits</span></b>는 <span lang="en">main</span>에 쌓인 커밋 수입니다(촬영 당시).</p>
 <h3>맨 위 탭</h3>
-<p><b>Code</b>(지금 화면), <b>Issues</b>(할 일), <b>Pull requests</b>(PR, 코드 변경 요청), <b>Actions</b>(자동 검사와 배포), <b>Projects</b>(프로젝트 보드). Issues 옆 <b>1</b>은 아직 열려 있는 이슈 수입니다(#21).</p>
+<p><b><span lang="en">Code</span></b>(지금 화면), <b><span lang="en">Issues</span></b>(할 일), <b><span lang="en">Pull requests</span></b>(<span lang="en">PR</span>, 코드 변경 요청), <b><span lang="en">Actions</span></b>(자동 검사와 배포), <b><span lang="en">Projects</span></b>(프로젝트 보드). <span lang="en">Issues</span> 옆 <b>1</b>은 아직 열려 있는 이슈 수입니다(#21).</p>
 </div></article>
 <details class="more" id="c0a-more"><summary>폴더와 파일 자세히 보기 · 화면 12개 (2–13번)</summary>
-<article id="c0a-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">2</span><span class="cap">폴더 다섯 개</span></a></header><div class="shot"><img src="img/r-top.jpg" alt="리포 첫 화면의 폴더 다섯 개: .github, docs, e2e, public/products, src" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:47.17%;width:63.12%;height:26.67%"></span></div></div></div>
+<article id="c0a-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">2</span><span class="cap">폴더 다섯 개</span></a></header><div class="shot"><img src="img/r-top.jpg" alt="리포 첫 화면의 폴더 다섯 개: .github, docs, e2e, public/products, src" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:47.17%;width:63.12%;height:26.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>폴더는 역할별 서랍</h2>
 <p>파일 목록 맨 위의 파란 폴더 아이콘 다섯 개가 폴더입니다. 누르면 안으로 들어갑니다(다음 화면들).</p>
 <table><tr><th>폴더</th><th>들어 있는 것</th></tr>
-<tr><td>.github</td><td>GitHub가 읽는 설정: 자동화, 이슈 양식, PR 양식</td></tr>
-<tr><td>docs</td><td>지금 보고 계신 이 데모 페이지. GitHub Pages가 이 폴더를 convexky.github.io/harumarket-store 주소로 보여 줍니다.</td></tr>
-<tr><td>e2e</td><td>실제 브라우저로 사이트를 열어 보는 자동 검사</td></tr>
-<tr><td>public/products</td><td>상품 그림 12개</td></tr>
-<tr><td>src</td><td>쇼핑몰의 실제 코드 (source의 줄임말)</td></tr></table>
-<p><b>public/products</b>처럼 두 이름이 붙어 보이는 것은, public 폴더 안에 products 폴더 하나만 있어서 GitHub가 한 줄로 합쳐 보여 주는 것입니다.</p>
+<tr><td>.<span lang="en">github</span></td><td><span lang="en">GitHub</span>가 읽는 설정: 자동화, 이슈 양식, <span lang="en">PR</span> 양식</td></tr>
+<tr><td><span lang="en">docs</span></td><td>지금 보고 계신 이 데모 페이지. <span lang="en">GitHub Pages</span>가 이 폴더를 <span lang="en">convexky.github.io/harumarket-store</span> 주소로 보여 줍니다.</td></tr>
+<tr><td><span lang="en">e2e</span></td><td>실제 브라우저로 사이트를 열어 보는 자동 검사</td></tr>
+<tr><td><span lang="en">public/products</span></td><td>상품 그림 12개</td></tr>
+<tr><td><span lang="en">src</span></td><td>쇼핑몰의 실제 코드 (<span lang="en">source</span>의 줄임말)</td></tr></table>
+<p><b><span lang="en">public/products</span></b>처럼 두 이름이 붙어 보이는 것은, <span lang="en">public</span> 폴더 안에 <span lang="en">products</span> 폴더 하나만 있어서 <span lang="en">GitHub</span>가 한 줄로 합쳐 보여 주는 것입니다.</p>
 </div></article>
-<article id="c0a-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">3</span><span class="cap">루트 파일 (1)</span></a></header><div class="shot"><img src="img/r-top.jpg" alt="리포 첫 화면의 파일들: .gitignore부터 eslint.config.mjs까지" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:73.83%;width:63.12%;height:26.17%"></span></div></div></div>
+<article id="c0a-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">3</span><span class="cap">루트 파일 (1)</span></a></header><div class="shot"><img src="img/r-top.jpg" alt="리포 첫 화면의 파일들: .gitignore부터 eslint.config.mjs까지" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:73.83%;width:63.12%;height:26.17%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>파일 이름 끝을 보면 종류를 안다</h2>
 <table><tr><th>끝 글자</th><th>종류</th></tr>
-<tr><td>.md</td><td>문서 (Markdown). GitHub가 제목·표·목록으로 보기 좋게 바꿔 보여 줍니다.</td></tr>
-<tr><td>.ts · .tsx</td><td>코드 (TypeScript). tsx는 화면 조각이 들어 있는 코드</td></tr>
-<tr><td>.json · .mjs · .yml</td><td>설정 파일. 사람이 아니라 도구가 읽는 지시서</td></tr>
-<tr><td>.svg · .ico · .css</td><td>그림, 아이콘, 화면 꾸미기</td></tr></table>
+<tr><td>.<span lang="en">md</span></td><td>문서 (<span lang="en">Markdown</span>). <span lang="en">GitHub</span>가 제목·표·목록으로 보기 좋게 바꿔 보여 줍니다.</td></tr>
+<tr><td>.<span lang="en">ts</span> · .<span lang="en">tsx</span></td><td>코드 (<span lang="en">TypeScript</span>). <span lang="en">tsx</span>는 화면 조각이 들어 있는 코드</td></tr>
+<tr><td>.<span lang="en">json</span> · .<span lang="en">mjs</span> · .<span lang="en">yml</span></td><td>설정 파일. 사람이 아니라 도구가 읽는 지시서</td></tr>
+<tr><td>.<span lang="en">svg</span> · .<span lang="en">ico</span> · .<span lang="en">css</span></td><td>그림, 아이콘, 화면 꾸미기</td></tr></table>
 <p>이름이 <b>점(.)으로 시작</b>하는 파일은 개발 도구용 설정이라는 관례입니다.</p>
 <h3>보라색 테두리 안</h3>
 <table><tr><th>파일</th><th>하는 일</th></tr>
-<tr><td>.gitignore</td><td>기록에 올리지 않을 파일 목록 (내려받은 부품, 비밀값 파일 등)</td></tr>
-<tr><td>.nvmrc</td><td>이 프로젝트가 쓰는 Node 버전 한 줄 (코스 ②의 리뷰 제안으로 생김)</td></tr>
-<tr><td>AGENTS.md</td><td>AI 코딩 도구가 읽는 안내</td></tr>
-<tr><td>CLAUDE.md</td><td>Claude Code가 읽는 팀 작업 규칙 (한국어로 쓰기, 브랜치 이름, 테스트)</td></tr>
-<tr><td>README.md</td><td>리포 소개문. 아래에 펼쳐져 보입니다(15번 화면).</td></tr>
-<tr><td>eslint.config.mjs</td><td>코드 작성 규칙 검사(lint)의 규칙</td></tr></table>
+<tr><td>.<span lang="en">gitignore</span></td><td>기록에 올리지 않을 파일 목록 (내려받은 부품, 비밀값 파일 등)</td></tr>
+<tr><td>.<span lang="en">nvmrc</span></td><td>이 프로젝트가 쓰는 <span lang="en">Node</span> 버전 한 줄 (코스 ②의 리뷰 제안으로 생김)</td></tr>
+<tr><td><span lang="en">AGENTS.md</span></td><td><span lang="en">AI</span> 코딩 도구가 읽는 안내</td></tr>
+<tr><td><span lang="en">CLAUDE.md</span></td><td><span lang="en">Claude Code</span>가 읽는 팀 작업 규칙 (한국어로 쓰기, 브랜치 이름, 테스트)</td></tr>
+<tr><td><span lang="en">README.md</span></td><td>리포 소개문. 아래에 펼쳐져 보입니다(15번 화면).</td></tr>
+<tr><td><span lang="en">eslint.config.mjs</span></td><td>코드 작성 규칙 검사(<span lang="en">lint</span>)의 규칙</td></tr></table>
 </div></article>
-<article id="c0a-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">4</span><span class="cap">루트 파일 (2)</span></a></header><div class="shot"><img src="img/r-files2.jpg" alt="리포 첫 화면의 나머지 파일들: next.config.ts부터 둘러보기.md까지" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:40.83%;width:63.12%;height:48.00%"></span></div></div></div>
+<article id="c0a-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">4</span><span class="cap">루트 파일 (2)</span></a></header><div class="shot"><img src="img/r-files2.jpg" alt="리포 첫 화면의 나머지 파일들: next.config.ts부터 둘러보기.md까지" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:40.83%;width:63.12%;height:48.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>나머지 루트 파일</h2>
 <table><tr><th>파일</th><th>하는 일</th></tr>
-<tr><td>next.config.ts</td><td>웹사이트 도구 Next.js의 설정</td></tr>
-<tr><td>package.json</td><td>프로젝트 이름, 실행 명령, 쓰는 외부 부품 목록</td></tr>
-<tr><td>package-lock.json</td><td>외부 부품의 정확한 버전 기록. 자동으로 만들어지며, 누구 컴퓨터에서든 같은 부품이 설치되게 합니다.</td></tr>
-<tr><td>playwright.config.ts</td><td>브라우저 자동 검사(e2e)의 설정</td></tr>
-<tr><td>tsconfig.json</td><td>TypeScript의 설정</td></tr>
-<tr><td>vercel.json</td><td>배포 서비스 Vercel의 설정. main에 머지되는 즉시 자동 배포하는 기능을 꺼 두어, 승인을 거치게 합니다.</td></tr>
-<tr><td>vitest.config.ts</td><td>단위 테스트 도구 Vitest의 설정</td></tr>
-<tr><td>개발-정책.md</td><td>팀의 개발·테스트·배포 원칙과 규칙 (코스 ⑦에서 생김)</td></tr>
-<tr><td>둘러보기.md</td><td>이 리포를 따라가는 안내서 (코스 0-3)</td></tr></table>
+<tr><td><span lang="en">next.config.ts</span></td><td>웹사이트 도구 <span lang="en">Next.js</span>의 설정</td></tr>
+<tr><td><span lang="en">package.json</span></td><td>프로젝트 이름, 실행 명령, 쓰는 외부 부품 목록</td></tr>
+<tr><td><span lang="en">package-lock.json</span></td><td>외부 부품의 정확한 버전 기록. 자동으로 만들어지며, 누구 컴퓨터에서든 같은 부품이 설치되게 합니다.</td></tr>
+<tr><td><span lang="en">playwright.config.ts</span></td><td>브라우저 자동 검사(<span lang="en">e2e</span>)의 설정</td></tr>
+<tr><td><span lang="en">tsconfig.json</span></td><td><span lang="en">TypeScript</span>의 설정</td></tr>
+<tr><td><span lang="en">vercel.json</span></td><td>배포 서비스 <span lang="en">Vercel</span>의 설정. <span lang="en">main</span>에 머지되는 즉시 자동 배포하는 기능을 꺼 두어, 승인을 거치게 합니다.</td></tr>
+<tr><td><span lang="en">vitest.config.ts</span></td><td>단위 테스트 도구 <span lang="en">Vitest</span>의 설정</td></tr>
+<tr><td>개발-정책.<span lang="en">md</span></td><td>팀의 개발·테스트·배포 원칙과 규칙 (코스 ⑦에서 생김)</td></tr>
+<tr><td>둘러보기.<span lang="en">md</span></td><td>이 리포를 따라가는 안내서 (코스 0-3)</td></tr></table>
 </div></article>
-<article id="c0a-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github"><span class="n">5</span><span class="cap">.github 폴더</span></a></header><div class="shot"><img src="img/f-github.jpg" alt=".github 폴더 안: ISSUE_TEMPLATE, workflows, dependabot.yml, pull_request_template.md" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"></span></div></div></div>
+<article id="c0a-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github"><span class="n">5</span><span class="cap">.<span lang="en">github</span> 폴더</span></a></header><div class="shot"><img src="img/f-github.jpg" alt=".github 폴더 안: ISSUE_TEMPLATE, workflows, dependabot.yml, pull_request_template.md" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<h2>GitHub가 읽는 설정</h2>
-<p>폴더 안으로 들어오면 왼쪽 파일 나무에서 현재 위치가 펼쳐지고, 위쪽 <b>harumarket-store / .github /</b> 가 지금 위치입니다. <b>. .</b> 줄을 누르면 한 단계 위로 올라갑니다.</p>
+<h2><span lang="en">GitHub</span>가 읽는 설정</h2>
+<p>폴더 안으로 들어오면 왼쪽 파일 나무에서 현재 위치가 펼쳐지고, 위쪽 <b><span lang="en">harumarket-store</span> / .<span lang="en">github</span> /</b> 가 지금 위치입니다. <b>. .</b> 줄을 누르면 한 단계 위로 올라갑니다.</p>
 <table><tr><th>항목</th><th>하는 일</th></tr>
-<tr><td>ISSUE_TEMPLATE</td><td>이슈 양식 (다음다음 화면)</td></tr>
-<tr><td>workflows</td><td>자동화 작업 (다음 화면)</td></tr>
-<tr><td>dependabot.yml</td><td>외부 부품의 새 버전을 매주 확인해, 한 번에 최대 두 개까지 업데이트 PR을 자동으로 엽니다.</td></tr>
-<tr><td>pull_request_template.md</td><td>PR 본문 양식. 변경 내용, 관련 이슈, 확인 방법, 리뷰 지적 반영 칸이 미리 채워집니다.</td></tr></table>
-<h3>위쪽 "seoyeon-lee-bot and claude"</h3>
-<p>이 폴더를 마지막으로 바꾼 커밋을 이서연과 Claude가 함께 작성했다는 뜻입니다(오른쪽 정보의 Contributors와 같은 이유).</p>
+<tr><td><span lang="en">ISSUE_TEMPLATE</span></td><td>이슈 양식 (다음다음 화면)</td></tr>
+<tr><td><span lang="en">workflows</span></td><td>자동화 작업 (다음 화면)</td></tr>
+<tr><td><span lang="en">dependabot.yml</span></td><td>외부 부품의 새 버전을 매주 확인해, 한 번에 최대 두 개까지 업데이트 <span lang="en">PR</span>을 자동으로 엽니다.</td></tr>
+<tr><td><span lang="en">pull_request_template.md</span></td><td><span lang="en">PR</span> 본문 양식. 변경 내용, 관련 이슈, 확인 방법, 리뷰 지적 반영 칸이 미리 채워집니다.</td></tr></table>
+<h3>위쪽 "<span lang="en">seoyeon-lee-bot and claude</span>"</h3>
+<p>이 폴더를 마지막으로 바꾼 커밋을 이서연과 <span lang="en">Claude</span>가 함께 작성했다는 뜻입니다(오른쪽 정보의 <span lang="en">Contributors</span>와 같은 이유).</p>
 </div></article>
-<article id="c0a-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/workflows"><span class="n">6</span><span class="cap">workflows: 자동화 작업 다섯 개</span></a></header><div class="shot"><img src="img/f-workflows.jpg" alt="workflows 폴더의 파일 다섯 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:27.00%"></span></div></div></div>
+<article id="c0a-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/workflows"><span class="n">6</span><span class="cap"><span lang="en">workflows:</span> 자동화 작업 다섯 개</span></a></header><div class="shot"><img src="img/f-workflows.jpg" alt="workflows 폴더의 파일 다섯 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:27.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>사람 대신 일하는 다섯 가지 자동화</h2>
-<p>여기 있는 파일 하나가 자동화 작업 하나입니다. 실행 기록은 맨 위 <b>Actions</b> 탭에 쌓입니다.</p>
+<p>여기 있는 파일 하나가 자동화 작업 하나입니다. 실행 기록은 맨 위 <b><span lang="en">Actions</span></b> 탭에 쌓입니다.</p>
 <table><tr><th>파일</th><th>언제, 무엇을</th></tr>
-<tr><td>ci.yml</td><td><b>CI</b>. PR마다 lint · typecheck · test · build를 돌립니다. 머지 필수 검사입니다.</td></tr>
-<tr><td>qa-e2e.yml</td><td><b>QA 자동 검사</b>. PR의 미리보기 사이트를 실제 브라우저로 열어 확인하고 결과를 PR에 남깁니다. 이것도 머지 필수 검사입니다.</td></tr>
-<tr><td>deploy-production.yml</td><td><b>운영 배포</b>. main에 머지되면 시작해서 승인을 기다리고, 승인되면 실제 사이트에 배포한 뒤 바로 점검합니다. 점검이 실패하면 버그 이슈를 자동으로 엽니다.</td></tr>
-<tr><td>client-request.yml</td><td><b>고객 요청 접수</b>. 고객사의 요청을 이슈로 남깁니다.</td></tr>
-<tr><td>bot-comment.yml</td><td><b>고객 회신 기록</b>. 고객사의 답변을 이슈에 남깁니다.</td></tr></table>
-<p>마지막 두 개 덕분에 고객사의 글이 <b>github-actions[bot]</b> 이름으로 남습니다.</p>
+<tr><td><span lang="en">ci.yml</span></td><td><b><span lang="en">CI</span></b>. <span lang="en">PR</span>마다 <span lang="en">lint</span> · <span lang="en">typecheck</span> · <span lang="en">test</span> · <span lang="en">build</span>를 돌립니다. 머지 필수 검사입니다.</td></tr>
+<tr><td><span lang="en">qa-e2e.yml</span></td><td><b><span lang="en">QA</span> 자동 검사</b>. <span lang="en">PR</span>의 미리보기 사이트를 실제 브라우저로 열어 확인하고 결과를 <span lang="en">PR</span>에 남깁니다. 이것도 머지 필수 검사입니다.</td></tr>
+<tr><td><span lang="en">deploy-production.yml</span></td><td><b>운영 배포</b>. <span lang="en">main</span>에 머지되면 시작해서 승인을 기다리고, 승인되면 실제 사이트에 배포한 뒤 바로 점검합니다. 점검이 실패하면 버그 이슈를 자동으로 엽니다.</td></tr>
+<tr><td><span lang="en">client-request.yml</span></td><td><b>고객 요청 접수</b>. 고객사의 요청을 이슈로 남깁니다.</td></tr>
+<tr><td><span lang="en">bot-comment.yml</span></td><td><b>고객 회신 기록</b>. 고객사의 답변을 이슈에 남깁니다.</td></tr></table>
+<p>마지막 두 개 덕분에 고객사의 글이 <b><span lang="en">github-actions</span>[<span lang="en">bot</span>]</b> 이름으로 남습니다.</p>
 </div></article>
-<article id="c0a-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/ISSUE_TEMPLATE"><span class="n">7</span><span class="cap">ISSUE_TEMPLATE: 이슈 양식</span></a></header><div class="shot"><img src="img/f-issue.jpg" alt="ISSUE_TEMPLATE 폴더의 양식 파일 네 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"></span></div></div></div>
+<article id="c0a-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/ISSUE_TEMPLATE"><span class="n">7</span><span class="cap"><span lang="en">ISSUE_TEMPLATE:</span> 이슈 양식</span></a></header><div class="shot"><img src="img/f-issue.jpg" alt="ISSUE_TEMPLATE 폴더의 양식 파일 네 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>할 일 카드도 양식이 정해져 있다</h2>
 <p>이슈를 새로 만들 때 고르는 양식입니다. 양식이 있으면 필요한 정보가 빠지지 않습니다.</p>
 <table><tr><th>파일</th><th>양식</th></tr>
-<tr><td>feature-plan.yml</td><td><b>기능 기획</b>: 목표, 작업 범위, 완료 조건. 코스 ①의 이슈 #3이 이 양식입니다.</td></tr>
-<tr><td>bug-report.yml</td><td><b>버그 리포트</b>: 재현 순서, 기대 결과, 실제 결과</td></tr>
-<tr><td>client-request.yml</td><td><b>고객 요청</b>: 고객사의 변경 요청 접수</td></tr>
-<tr><td>config.yml</td><td>양식 없이 빈 이슈를 만들지 못하게 막는 설정. 모든 이슈가 위 세 양식 중 하나로 시작합니다.</td></tr></table>
+<tr><td><span lang="en">feature-plan.yml</span></td><td><b>기능 기획</b>: 목표, 작업 범위, 완료 조건. 코스 ①의 이슈 #3이 이 양식입니다.</td></tr>
+<tr><td><span lang="en">bug-report.yml</span></td><td><b>버그 리포트</b>: 재현 순서, 기대 결과, 실제 결과</td></tr>
+<tr><td><span lang="en">client-request.yml</span></td><td><b>고객 요청</b>: 고객사의 변경 요청 접수</td></tr>
+<tr><td><span lang="en">config.yml</span></td><td>양식 없이 빈 이슈를 만들지 못하게 막는 설정. 모든 이슈가 위 세 양식 중 하나로 시작합니다.</td></tr></table>
 </div></article>
-<article id="c0a-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/e2e"><span class="n">8</span><span class="cap">e2e: 브라우저 자동 검사</span></a></header><div class="shot"><img src="img/f-e2e.jpg" alt="e2e 폴더의 smoke.spec.ts" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:5.67%"></span></div></div></div>
+<article id="c0a-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/e2e"><span class="n">8</span><span class="cap"><span lang="en">e2e:</span> 브라우저 자동 검사</span></a></header><div class="shot"><img src="img/f-e2e.jpg" alt="e2e 폴더의 smoke.spec.ts" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:5.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>사람처럼 사이트를 열어 보는 검사</h2>
-<p><b>e2e</b>는 end-to-end, 즉 처음부터 끝까지 사용자처럼 써 보는 검사라는 뜻입니다.</p>
-<h3>smoke.spec.ts</h3>
+<p><b><span lang="en">e2e</span></b>는 <span lang="en">end-to-end</span>, 즉 처음부터 끝까지 사용자처럼 써 보는 검사라는 뜻입니다.</p>
+<h3><span lang="en">smoke.spec.ts</span></h3>
 <p>자동 브라우저가 사이트를 열고 이런 것을 확인합니다. 메인 페이지가 열리고 상품 카드가 보이는가, 상품 그림이 모두 제대로 뜨는가.</p>
 <h3>언제 도나</h3>
-<p>PR마다 미리보기 사이트에서(QA 봇), 그리고 운영 배포 직후 실제 사이트에서(스모크 테스트) 돕니다. 상품 그림이 깨졌던 장애(코스 ⑤)를 잡아낸 것이 이 검사입니다.</p>
+<p><span lang="en">PR</span>마다 미리보기 사이트에서(<span lang="en">QA</span> 봇), 그리고 운영 배포 직후 실제 사이트에서(스모크 테스트) 돕니다. 상품 그림이 깨졌던 장애(코스 ⑤)를 잡아낸 것이 이 검사입니다.</p>
 </div></article>
-<article id="c0a-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/public/products"><span class="n">9</span><span class="cap">public/products: 상품 그림</span></a></header><div class="shot"><img src="img/f-products.jpg" alt="public/products 폴더의 상품 그림 파일들" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:51.33%"></span></div></div></div>
+<article id="c0a-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/public/products"><span class="n">9</span><span class="cap"><span lang="en">public/products:</span> 상품 그림</span></a></header><div class="shot"><img src="img/f-products.jpg" alt="public/products 폴더의 상품 그림 파일들" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:51.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>사이트에 그대로 내보내는 파일</h2>
-<p><b>public</b> 폴더의 파일은 손대지 않고 그대로 사이트에 올라갑니다. 여기에는 상품 그림 12개가 있습니다(아래로 내리면 나머지).</p>
-<h3>.svg</h3>
-<p>선과 도형으로 그린 그림 파일입니다. 아무리 키워도 깨지지 않습니다. 파일 이름은 상품 주소와 같습니다. 예를 들어 <b>dish-rack.svg</b>는 식기건조대(/products/dish-rack)의 그림입니다.</p>
-<h3>가운데 "revert: …"</h3>
-<p>모든 파일의 마지막 커밋이 <b>되돌리기(revert)</b>입니다. 한 PR이 이 그림들을 다른 폴더로 옮겼다가 사이트의 상품 그림이 모두 깨졌고, 그 변경을 되돌려 복구했습니다. 코스 ⑤의 장애입니다.</p>
+<p><b><span lang="en">public</span></b> 폴더의 파일은 손대지 않고 그대로 사이트에 올라갑니다. 여기에는 상품 그림 12개가 있습니다(아래로 내리면 나머지).</p>
+<h3>.<span lang="en">svg</span></h3>
+<p>선과 도형으로 그린 그림 파일입니다. 아무리 키워도 깨지지 않습니다. 파일 이름은 상품 주소와 같습니다. 예를 들어 <b><span lang="en">dish-rack.svg</span></b>는 식기건조대(/<span lang="en">products/dish-rack</span>)의 그림입니다.</p>
+<h3>가운데 "<span lang="en">revert:</span> …"</h3>
+<p>모든 파일의 마지막 커밋이 <b>되돌리기(<span lang="en">revert</span>)</b>입니다. 한 <span lang="en">PR</span>이 이 그림들을 다른 폴더로 옮겼다가 사이트의 상품 그림이 모두 깨졌고, 그 변경을 되돌려 복구했습니다. 코스 ⑤의 장애입니다.</p>
 </div></article>
-<article id="c0a-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src"><span class="n">10</span><span class="cap">src: 쇼핑몰 코드</span></a></header><div class="shot"><img src="img/f-src.jpg" alt="src 폴더 안: app, components, lib, instrumentation 파일 두 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:27.00%"></span></div></div></div>
+<article id="c0a-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src"><span class="n">10</span><span class="cap"><span lang="en">src:</span> 쇼핑몰 코드</span></a></header><div class="shot"><img src="img/f-src.jpg" alt="src 폴더 안: app, components, lib, instrumentation 파일 두 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:27.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>실제 코드가 있는 곳</h2>
 <table><tr><th>항목</th><th>들어 있는 것</th></tr>
-<tr><td>app</td><td>사이트의 페이지들. 폴더 하나가 주소 하나</td></tr>
-<tr><td>components</td><td>여러 페이지에서 다시 쓰는 화면 조각 (상품 카드, 배너 등)</td></tr>
-<tr><td>lib</td><td>계산과 공용 기능 (가격, 장바구니, 쿠폰, 결제, 데이터 읽기)</td></tr>
-<tr><td>instrumentation.ts · instrumentation-client.ts</td><td>오류 감시 서비스 <b>Sentry</b>를 켜는 코드. 서버용과 브라우저용 두 개</td></tr></table>
-<p>가운데 열의 커밋 메시지를 보면 각 폴더를 마지막으로 바꾼 작업을 알 수 있습니다. 예: app은 "결제 세션에 쿠폰 할인 반영"(코스 ⑦의 수정).</p>
+<tr><td><span lang="en">app</span></td><td>사이트의 페이지들. 폴더 하나가 주소 하나</td></tr>
+<tr><td><span lang="en">components</span></td><td>여러 페이지에서 다시 쓰는 화면 조각 (상품 카드, 배너 등)</td></tr>
+<tr><td><span lang="en">lib</span></td><td>계산과 공용 기능 (가격, 장바구니, 쿠폰, 결제, 데이터 읽기)</td></tr>
+<tr><td><span lang="en">instrumentation.ts</span> · <span lang="en">instrumentation-client.ts</span></td><td>오류 감시 서비스 <b><span lang="en">Sentry</span></b>를 켜는 코드. 서버용과 브라우저용 두 개</td></tr></table>
+<p>가운데 열의 커밋 메시지를 보면 각 폴더를 마지막으로 바꾼 작업을 알 수 있습니다. 예: <span lang="en">app</span>은 "결제 세션에 쿠폰 할인 반영"(코스 ⑦의 수정).</p>
 </div></article>
-<article id="c0a-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/app"><span class="n">11</span><span class="cap">src/app: 페이지</span></a></header><div class="shot"><img src="img/f-app.jpg" alt="src/app 폴더: api/checkout, cart, checkout, products/[slug], layout.tsx, page.tsx 등" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:43.00%"></span></div></div></div>
+<article id="c0a-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/app"><span class="n">11</span><span class="cap"><span lang="en">src/app:</span> 페이지</span></a></header><div class="shot"><img src="img/f-app.jpg" alt="src/app 폴더: api/checkout, cart, checkout, products/[slug], layout.tsx, page.tsx 등" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:43.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>폴더 이름이 곧 사이트 주소</h2>
 <table><tr><th>항목</th><th>사이트에서</th></tr>
-<tr><td>page.tsx</td><td>첫 화면 ( / )</td></tr>
-<tr><td>products/[slug]</td><td>상품 상세. [slug] 자리에 상품 이름이 들어갑니다(/products/dish-rack).</td></tr>
-<tr><td>cart</td><td>장바구니 (/cart)</td></tr>
-<tr><td>checkout</td><td>결제를 마치거나 취소한 뒤 돌아오는 페이지</td></tr>
-<tr><td>api/checkout</td><td>화면이 아니라 <b>결제 서버</b>. 금액을 다시 계산해 Stripe 결제 화면을 만듭니다. 쿠폰이 반영되지 않던 곳이 여기입니다(코스 ⑦).</td></tr>
-<tr><td>layout.tsx</td><td>모든 페이지에 공통으로 씌우는 틀 (위쪽 막대, 방문 분석 GA4)</td></tr>
-<tr><td>globals.css · favicon.ico</td><td>공통 꾸미기, 브라우저 탭의 작은 아이콘</td></tr></table>
+<tr><td><span lang="en">page.tsx</span></td><td>첫 화면 ( / )</td></tr>
+<tr><td><span lang="en">products/</span>[<span lang="en">slug</span>]</td><td>상품 상세. [<span lang="en">slug</span>] 자리에 상품 이름이 들어갑니다(/<span lang="en">products/dish-rack</span>).</td></tr>
+<tr><td><span lang="en">cart</span></td><td>장바구니 (/<span lang="en">cart</span>)</td></tr>
+<tr><td><span lang="en">checkout</span></td><td>결제를 마치거나 취소한 뒤 돌아오는 페이지</td></tr>
+<tr><td><span lang="en">api/checkout</span></td><td>화면이 아니라 <b>결제 서버</b>. 금액을 다시 계산해 <span lang="en">Stripe</span> 결제 화면을 만듭니다. 쿠폰이 반영되지 않던 곳이 여기입니다(코스 ⑦).</td></tr>
+<tr><td><span lang="en">layout.tsx</span></td><td>모든 페이지에 공통으로 씌우는 틀 (위쪽 막대, 방문 분석 <span lang="en">GA4</span>)</td></tr>
+<tr><td><span lang="en">globals.css</span> · <span lang="en">favicon.ico</span></td><td>공통 꾸미기, 브라우저 탭의 작은 아이콘</td></tr></table>
 </div></article>
-<article id="c0a-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/lib"><span class="n">12</span><span class="cap">src/lib: 계산과 공용 기능</span></a></header><div class="shot"><img src="img/f-lib.jpg" alt="src/lib 폴더: analytics, cart, cart-display, catalog, checkout 등과 각 test 파일" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:51.33%"></span></div></div></div>
+<article id="c0a-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/lib"><span class="n">12</span><span class="cap"><span lang="en">src/lib:</span> 계산과 공용 기능</span></a></header><div class="shot"><img src="img/f-lib.jpg" alt="src/lib 폴더: analytics, cart, cart-display, catalog, checkout 등과 각 test 파일" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:51.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<h2>이름이 같은 .test.ts 파일이 짝으로 있다</h2>
-<p><b>cart.ts</b> 옆의 <b>cart.test.ts</b>처럼, 기능 파일마다 같은 이름의 자동 테스트 파일이 있습니다. 팀 규칙이 "새 로직에는 같은 폴더에 테스트를 둔다"입니다. CI의 test가 이 파일들을 돌립니다.</p>
+<h2>이름이 같은 .<span lang="en">test.ts</span> 파일이 짝으로 있다</h2>
+<p><b><span lang="en">cart.ts</span></b> 옆의 <b><span lang="en">cart.test.ts</span></b>처럼, 기능 파일마다 같은 이름의 자동 테스트 파일이 있습니다. 팀 규칙이 "새 로직에는 같은 폴더에 테스트를 둔다"입니다. <span lang="en">CI</span>의 <span lang="en">test</span>가 이 파일들을 돌립니다.</p>
 <table><tr><th>파일</th><th>하는 일</th></tr>
-<tr><td>cart</td><td>장바구니 담기·수량·삭제, 쿠폰 계산 (WELCOME10, HARU3000)</td></tr>
-<tr><td>cart-display</td><td>장바구니 화면의 금액 계산. 이중 할인 핫픽스(#16)</td></tr>
-<tr><td>checkout</td><td>결제 요청 검사, 쿠폰 할인 반영(#27)</td></tr>
-<tr><td>price · format</td><td>할인율 계산, 원화 표시(26,900원)</td></tr>
-<tr><td>catalog · db · products</td><td>상품 정보 읽기. 데이터베이스(Neon)에서 읽고, 안 되면 내장 샘플 사용</td></tr>
-<tr><td>analytics</td><td>방문 분석(GA4) 이벤트: 상품 조회, 장바구니 담기, 구매</td></tr>
-<tr><td>page-restore</td><td>뒤로 가기 후 결제 버튼이 멈추던 버그 수정(#25)</td></tr>
-<tr><td>sentry · policy</td><td>오류 감시 설정, 개발 정책 정합성 검사(#29)</td></tr></table>
-<p>가운데 열에 #16, #10 같은 번호가 있어, 각 파일이 어느 PR에서 바뀌었는지 바로 따라갈 수 있습니다.</p>
+<tr><td><span lang="en">cart</span></td><td>장바구니 담기·수량·삭제, 쿠폰 계산 (<span lang="en">WELCOME10</span>, <span lang="en">HARU3000</span>)</td></tr>
+<tr><td><span lang="en">cart-display</span></td><td>장바구니 화면의 금액 계산. 이중 할인 핫픽스(#16)</td></tr>
+<tr><td><span lang="en">checkout</span></td><td>결제 요청 검사, 쿠폰 할인 반영(#27)</td></tr>
+<tr><td><span lang="en">price</span> · <span lang="en">format</span></td><td>할인율 계산, 원화 표시(26,900원)</td></tr>
+<tr><td><span lang="en">catalog</span> · <span lang="en">db</span> · <span lang="en">products</span></td><td>상품 정보 읽기. 데이터베이스(<span lang="en">Neon</span>)에서 읽고, 안 되면 내장 샘플 사용</td></tr>
+<tr><td><span lang="en">analytics</span></td><td>방문 분석(<span lang="en">GA4</span>) 이벤트: 상품 조회, 장바구니 담기, 구매</td></tr>
+<tr><td><span lang="en">page-restore</span></td><td>뒤로 가기 후 결제 버튼이 멈추던 버그 수정(#25)</td></tr>
+<tr><td><span lang="en">sentry</span> · <span lang="en">policy</span></td><td>오류 감시 설정, 개발 정책 정합성 검사(#29)</td></tr></table>
+<p>가운데 열에 #16, #10 같은 번호가 있어, 각 파일이 어느 <span lang="en">PR</span>에서 바뀌었는지 바로 따라갈 수 있습니다.</p>
 </div></article>
-<article id="c0a-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/components"><span class="n">13</span><span class="cap">src/components: 화면 조각</span></a></header><div class="shot"><img src="img/f-components.jpg" alt="src/components 폴더의 화면 조각 파일 여덟 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:43.00%"></span></div></div></div>
+<article id="c0a-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/components"><span class="n">13</span><span class="cap"><span lang="en">src/components:</span> 화면 조각</span></a></header><div class="shot"><img src="img/f-components.jpg" alt="src/components 폴더의 화면 조각 파일 여덟 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:43.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>레고 블록처럼 다시 쓰는 화면 조각</h2>
 <table><tr><th>파일</th><th>화면에서</th></tr>
-<tr><td>Header</td><td>맨 위 막대와 카트 아이콘(담은 수 표시)</td></tr>
-<tr><td>PromoBanner</td><td>연말 세일 배너 (#20, 코스 ④)</td></tr>
-<tr><td>ProductCard</td><td>첫 화면의 상품 카드 한 장</td></tr>
-<tr><td>ProductPrice</td><td>원래 가격 줄 긋기, 할인가, 할인율 표시</td></tr>
-<tr><td>AddToCartButton</td><td>"장바구니 담기" 버튼</td></tr>
-<tr><td>CartProvider</td><td>장바구니 내용을 브라우저에 저장해, 페이지를 옮기거나 다시 열어도 기억하는 장치 (화면에는 안 보임)</td></tr>
-<tr><td>Analytics · ViewItemTracker</td><td>방문 분석 GA4를 켜고, 상품 조회를 기록 (화면에는 안 보임)</td></tr></table>
-<p>상품 카드 12장이 모두 ProductCard 하나로 그려집니다. 한 곳을 고치면 모든 카드가 함께 바뀝니다.</p>
+<tr><td><span lang="en">Header</span></td><td>맨 위 막대와 카트 아이콘(담은 수 표시)</td></tr>
+<tr><td><span lang="en">PromoBanner</span></td><td>연말 세일 배너 (#20, 코스 ④)</td></tr>
+<tr><td><span lang="en">ProductCard</span></td><td>첫 화면의 상품 카드 한 장</td></tr>
+<tr><td><span lang="en">ProductPrice</span></td><td>원래 가격 줄 긋기, 할인가, 할인율 표시</td></tr>
+<tr><td><span lang="en">AddToCartButton</span></td><td>"장바구니 담기" 버튼</td></tr>
+<tr><td><span lang="en">CartProvider</span></td><td>장바구니 내용을 브라우저에 저장해, 페이지를 옮기거나 다시 열어도 기억하는 장치 (화면에는 안 보임)</td></tr>
+<tr><td><span lang="en">Analytics</span> · <span lang="en">ViewItemTracker</span></td><td>방문 분석 <span lang="en">GA4</span>를 켜고, 상품 조회를 기록 (화면에는 안 보임)</td></tr></table>
+<p>상품 카드 12장이 모두 <span lang="en">ProductCard</span> 하나로 그려집니다. 한 곳을 고치면 모든 카드가 함께 바뀝니다.</p>
 </div></article>
 </details>
-<article id="c0a-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">14</span><span class="cap">리포 첫 화면: 오른쪽 정보</span></a></header><div class="shot"><img src="img/r-top.jpg" alt="GitHub 리포 오른쪽: About, Releases, Contributors" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:69.50%;top:33.00%;width:27.75%;height:67.00%"></span></div></div></div>
+<article id="c0a-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">14</span><span class="cap">리포 첫 화면: 오른쪽 정보</span></a></header><div class="shot"><img src="img/r-top.jpg" alt="GitHub 리포 오른쪽: About, Releases, Contributors" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:69.50%;top:33.00%;width:27.75%;height:67.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>리포의 요약 정보</h2>
 <table><tr><th>화면 항목</th><th>뜻</th></tr>
-<tr><td>About</td><td>이 리포의 코드로 만든 실제 사이트 주소(harumarket-store.vercel.app). 다음 코스에서 열어 봅니다.</td></tr>
-<tr><td>Public</td><td>(이름 옆) 누구나 볼 수 있는 공개 리포</td></tr>
-<tr><td>Releases 5</td><td>버전을 다섯 번 발행했다는 뜻. 최신은 v1.1.2(결제 화면 쿠폰 할인 반영)</td></tr>
-<tr><td>Contributors 3</td><td>커밋에 이름이 남은 계정. convexky(박준호), seoyeon-lee-bot(이서연), 그리고 <b>claude</b></td></tr></table>
-<h3>왜 claude가 있나</h3>
-<p>개발자 역할의 AI 에이전트가 코드를 고칠 때 Claude Code를 썼고, 그 커밋에 "Claude가 함께 작성함" 표시가 붙어 있기 때문입니다. 사람 팀이 Claude Code를 쓸 때도 똑같이 남습니다.</p>
+<tr><td><span lang="en">About</span></td><td>이 리포의 코드로 만든 실제 사이트 주소(<span lang="en">harumarket-store.vercel.app</span>). 다음 코스에서 열어 봅니다.</td></tr>
+<tr><td><span lang="en">Public</span></td><td>(이름 옆) 누구나 볼 수 있는 공개 리포</td></tr>
+<tr><td><span lang="en">Releases 5</span></td><td>버전을 다섯 번 발행했다는 뜻. 최신은 <span lang="en">v1.1.2</span>(결제 화면 쿠폰 할인 반영)</td></tr>
+<tr><td><span lang="en">Contributors 3</span></td><td>커밋에 이름이 남은 계정. <span lang="en">convexky</span>(박준호), <span lang="en">seoyeon-lee-bot</span>(이서연), 그리고 <b><span lang="en">claude</span></b></td></tr></table>
+<h3>왜 <span lang="en">claude</span>가 있나</h3>
+<p>개발자 역할의 <span lang="en">AI</span> 에이전트가 코드를 고칠 때 <span lang="en">Claude Code</span>를 썼고, 그 커밋에 "<span lang="en">Claude</span>가 함께 작성함" 표시가 붙어 있기 때문입니다. 사람 팀이 <span lang="en">Claude Code</span>를 쓸 때도 똑같이 남습니다.</p>
 </div></article>
-<article id="c0a-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">15</span><span class="cap">README: 리포 소개</span></a></header><div class="shot"><img src="img/r-readme.jpg" alt="README 첫 부분: 하루마켓 온라인 스토어 소개, 교육용 데모 안내, 둘러보기 안내 링크" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.00%;top:20.67%;width:63.50%;height:79.33%"></span></div></div></div>
+<article id="c0a-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">15</span><span class="cap"><span lang="en">README:</span> 리포 소개</span></a></header><div class="shot"><img src="img/r-readme.jpg" alt="README 첫 부분: 하루마켓 온라인 스토어 소개, 교육용 데모 안내, 둘러보기 안내 링크" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.00%;top:20.67%;width:63.50%;height:79.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<h2>README는 리포의 표지</h2>
-<p>파일 목록 아래에는 <b>README.md</b> 파일의 내용이 자동으로 펼쳐집니다. 리포에 처음 온 사람이 가장 먼저 읽는 소개문입니다.</p>
+<h2><span lang="en">README</span>는 리포의 표지</h2>
+<p>파일 목록 아래에는 <b><span lang="en">README.md</span></b> 파일의 내용이 자동으로 펼쳐집니다. 리포에 처음 온 사람이 가장 먼저 읽는 소개문입니다.</p>
 <h3>보라색 테두리 안</h3>
-<p>이 리포가 무엇인지(하루마켓 웹사이트, 브릿지애드 개발팀), 그리고 <b>교육용 데모</b>라는 안내. 회사와 사람은 가상이고, 기록은 AI 에이전트의 역할극으로 만들었다고 밝혀 둡니다.</p>
+<p>이 리포가 무엇인지(하루마켓 웹사이트, 브릿지애드 개발팀), 그리고 <b>교육용 데모</b>라는 안내. 회사와 사람은 가상이고, 기록은 <span lang="en">AI</span> 에이전트의 역할극으로 만들었다고 밝혀 둡니다.</p>
 <p>그 아래 <b>둘러보기 안내</b> 링크가 다음 코스(0-3)이고, <b>개발 정책</b> 링크는 팀의 원칙과 규칙 문서입니다.</p>
 </div></article>
-<article id="c0a-s16"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">16</span><span class="cap">README: 팀과 기술</span></a></header><div class="shot"><img src="img/r-stack.jpg" alt="README의 기술 스택과 로컬에서 실행하기" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:5.75%;top:5.67%;width:58.00%;height:30.00%"></span></div></div></div>
+<article id="c0a-s16"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">16</span><span class="cap"><span lang="en">README:</span> 팀과 기술</span></a></header><div class="shot"><img src="img/r-stack.jpg" alt="README의 기술 스택과 로컬에서 실행하기" width="800" height="600" loading="lazy" decoding="async"><span class="hl below" style="left:5.75%;top:5.67%;width:58.00%;height:30.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>누가, 무엇으로 만들었나</h2>
 <h3>팀 (앞 화면 아래쪽 표)</h3>
-<p>박준호(리드·PM), 이서연(엔지니어), 김하늘 과장(고객사). 고객사 요청은 github-actions[bot]이 대신 접수합니다.</p>
+<p>박준호(리드·<span lang="en">PM</span>), 이서연(엔지니어), 김하늘 과장(고객사). 고객사 요청은 <span lang="en">github-actions</span>[<span lang="en">bot</span>]이 대신 접수합니다.</p>
 <h3>보라색 테두리: 기술 스택</h3>
 <table><tr><th>도구</th><th>하는 일</th></tr>
-<tr><td>Next.js, TypeScript, Tailwind CSS</td><td>웹사이트를 만드는 도구, 실수를 줄여 주는 프로그래밍 언어, 화면 꾸미기 도구</td></tr>
-<tr><td>Vitest, Playwright</td><td>자동 테스트. Vitest는 코드 조각을, Playwright는 실제 브라우저로 손님처럼 클릭해 봅니다(e2e).</td></tr>
-<tr><td>Neon</td><td>상품·주문을 담는 데이터베이스</td></tr>
-<tr><td>Stripe</td><td>결제. 지금은 실제 돈이 오가지 않는 테스트 모드입니다.</td></tr>
-<tr><td>GA4, Sentry</td><td>방문·구매 분석, 사이트 오류 감시</td></tr>
-<tr><td>GitHub Actions, Vercel</td><td>자동 검사·배포, 사이트를 인터넷에 올려 주는 서비스</td></tr></table>
-<p>이 목록은 처음에 Next.js·Vitest·GitHub Actions·Vercel만 적혀 있었습니다. 12월 6일 이서연이 실제 쓰는 도구와 대조해 PR #32로 채워 넣었습니다.</p>
+<tr><td><span lang="en">Next.js</span>, <span lang="en">TypeScript</span>, <span lang="en">Tailwind CSS</span></td><td>웹사이트를 만드는 도구, 실수를 줄여 주는 프로그래밍 언어, 화면 꾸미기 도구</td></tr>
+<tr><td><span lang="en">Vitest</span>, <span lang="en">Playwright</span></td><td>자동 테스트. <span lang="en">Vitest</span>는 코드 조각을, <span lang="en">Playwright</span>는 실제 브라우저로 손님처럼 클릭해 봅니다(<span lang="en">e2e</span>).</td></tr>
+<tr><td><span lang="en">Neon</span></td><td>상품·주문을 담는 데이터베이스</td></tr>
+<tr><td><span lang="en">Stripe</span></td><td>결제. 지금은 실제 돈이 오가지 않는 테스트 모드입니다.</td></tr>
+<tr><td><span lang="en">GA4</span>, <span lang="en">Sentry</span></td><td>방문·구매 분석, 사이트 오류 감시</td></tr>
+<tr><td><span lang="en">GitHub Actions</span>, <span lang="en">Vercel</span></td><td>자동 검사·배포, 사이트를 인터넷에 올려 주는 서비스</td></tr></table>
+<p>이 목록은 처음에 <span lang="en">Next.js</span>·<span lang="en">Vitest</span>·<span lang="en">GitHub Actions</span>·<span lang="en">Vercel</span>만 적혀 있었습니다. 12월 6일 이서연이 실제 쓰는 도구와 대조해 <span lang="en">PR</span> #32로 채워 넣었습니다.</p>
 <h3>아래 회색 상자</h3>
 <p>개발자가 자기 컴퓨터에서 사이트를 띄우고 검사하는 명령어입니다.</p>
 </div></article>
-<article id="c0a-s17"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">17</span><span class="cap">README: 일하는 방식</span></a></header><div class="shot"><img src="img/r-work.jpg" alt="README의 일하는 방식: 이슈, 브랜치, 풀 리퀘스트, 승인 후 배포" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:6.00%;top:29.67%;width:57.38%;height:42.67%"></span></div></div></div>
+<article id="c0a-s17"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">17</span><span class="cap"><span lang="en">README:</span> 일하는 방식</span></a></header><div class="shot"><img src="img/r-work.jpg" alt="README의 일하는 방식: 이슈, 브랜치, 풀 리퀘스트, 승인 후 배포" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:6.00%;top:29.67%;width:57.38%;height:42.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>팀의 작업 순서 네 단계</h2>
 <table><tr><th>단계</th><th>뜻</th></tr>
 <tr><td>1. 이슈</td><td>모든 작업은 할 일 카드에서 시작. 고객 요청은 전용 양식으로 접수</td></tr>
-<tr><td>2. 브랜치</td><td>본 코드(main)에서 갈래를 만들어 작업. 이름으로 종류 표시(feature 기능, fix 수정, hotfix 긴급 수정, infra 설비)</td></tr>
-<tr><td>3. PR(풀 리퀘스트)</td><td>자동 검사 통과 + 동료 1명 승인이 있어야 머지</td></tr>
-<tr><td>4. 승인 후 배포</td><td>머지된 뒤에도 승인을 받아야 실제 사이트에 반영. PR마다 미리보기 주소가 생겨 미리 확인</td></tr></table>
+<tr><td>2. 브랜치</td><td>본 코드(<span lang="en">main</span>)에서 갈래를 만들어 작업. 이름으로 종류 표시(<span lang="en">feature</span> 기능, <span lang="en">fix</span> 수정, <span lang="en">hotfix</span> 긴급 수정, <span lang="en">infra</span> 설비)</td></tr>
+<tr><td>3. <span lang="en">PR</span>(풀 리퀘스트)</td><td>자동 검사 통과 + 동료 1명 승인이 있어야 머지</td></tr>
+<tr><td>4. 승인 후 배포</td><td>머지된 뒤에도 승인을 받아야 실제 사이트에 반영. <span lang="en">PR</span>마다 미리보기 주소가 생겨 미리 확인</td></tr></table>
 <div class="take"><p><b>정리.</b> 리포 첫 화면은 코드, 기록, 버전, 참여자, 소개문을 한곳에 모아 둡니다. 다음 코스에서는 이 코드로 만들어진 실제 사이트를 봅니다.</p></div>
 </div></article>
 </main>
@@ -299,19 +303,19 @@ q{font-style:italic}
 </section>
 <section class="course" id="c0b" hidden>
 <div class="chead"><h2>코스 0-2 하루마켓 쇼핑몰</h2><p>이 리포의 코드로 만들어진 사이트 · <a href="https://harumarket-store.vercel.app">사이트 열기</a> · 화면은 2026년 12월 6일 촬영</p></div>
-<nav class="jump" aria-label="화면으로 이동"><div><button data-go="c0b-s1">1 첫 화면</button><button data-go="c0b-s2">2 상품 상세</button><button data-go="c0b-s3">3 장바구니</button><button data-go="c0b-s4">4 쿠폰 적용</button><button data-go="c0b-s5">5 결제 화면 (Stripe 테스트)</button></div></nav>
-<main><article id="c0b-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/"><span class="n">1</span><span class="cap">첫 화면</span></a></header><div class="shot"><img src="img/s-home.jpg" alt="하루마켓 쇼핑몰 첫 화면: 연말 세일 배너와 상품 카드" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:24.33%;width:95.50%;height:22.67%"></span></div></div></div>
+<nav class="jump" aria-label="화면으로 이동"><div><button data-go="c0b-s1">1 첫 화면</button><button data-go="c0b-s2">2 상품 상세</button><button data-go="c0b-s3">3 장바구니</button><button data-go="c0b-s4">4 쿠폰 적용</button><button data-go="c0b-s5">5 결제 화면 (<span lang="en">Stripe</span> 테스트)</button></div></nav>
+<main><article id="c0b-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/"><span class="n">1</span><span class="cap">첫 화면</span></a></header><div class="shot"><img src="img/s-home.jpg" alt="하루마켓 쇼핑몰 첫 화면: 연말 세일 배너와 상품 카드" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:2.25%;top:24.33%;width:95.50%;height:22.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>리포의 코드로 만들어진 사이트: 하루마켓 온라인 스토어</h2>
-<p>앞 코스에서 본 리포의 코드가 실제로 돌아가는 모습입니다. 리포 오른쪽 About의 주소를 누르면 열립니다: <a href="https://harumarket-store.vercel.app">harumarket-store.vercel.app</a></p>
+<p>앞 코스에서 본 리포의 코드가 실제로 돌아가는 모습입니다. 리포 오른쪽 <span lang="en">About</span>의 주소를 누르면 열립니다: <a href="https://harumarket-store.vercel.app"><span lang="en">harumarket-store.vercel.app</span></a></p>
 <h3>보라색 테두리: 연말 세일 배너</h3>
-<p>고객사 김하늘 과장이 요청해서 추가된 배너입니다(이슈 #8 → PR #20). 요청부터 배포까지의 과정은 코스 ④에서 봅니다.</p>
+<p>고객사 김하늘 과장이 요청해서 추가된 배너입니다(이슈 #8 → <span lang="en">PR</span> #20). 요청부터 배포까지의 과정은 코스 ④에서 봅니다.</p>
 <h3>상품 목록</h3>
 <p>생활용품 12개가 카드로 나옵니다. 할인 상품은 원래 가격에 줄이 그어지고, 할인가와 할인율(예: 18%)이 함께 보입니다. 상품 정보는 데이터베이스에서 읽습니다.</p>
 <h3>오른쪽 위 카트 아이콘</h3>
 <p>장바구니입니다. 담은 상품 수가 빨간 숫자로 표시됩니다.</p>
 </div></article>
-<article id="c0b-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/products/dish-rack"><span class="n">2</span><span class="cap">상품 상세</span></a></header><div class="shot"><img src="img/s-detail.jpg" alt="식기건조대 상품 상세: 가격, 할인율, 설명, 장바구니 담기 버튼" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:63.83%;width:70.50%;height:28.33%"></span></div></div></div>
+<article id="c0b-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/products/dish-rack"><span class="n">2</span><span class="cap">상품 상세</span></a></header><div class="shot"><img src="img/s-detail.jpg" alt="식기건조대 상품 상세: 가격, 할인율, 설명, 장바구니 담기 버튼" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:63.83%;width:70.50%;height:28.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>상품을 누르면 상세 페이지</h2>
 <p>상품 이름, 가격, 짧은 설명, <b>장바구니 담기</b> 버튼이 있습니다.</p>
@@ -320,34 +324,34 @@ q{font-style:italic}
 <h3>위쪽 "← 목록으로"</h3>
 <p>상품 목록으로 돌아가는 링크입니다.</p>
 </div></article>
-<article id="c0b-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">3</span><span class="cap">장바구니</span></a></header><div class="shot"><img src="img/s-cart.jpg" alt="장바구니: 담은 상품, 수량 조절, 쿠폰 입력란, 금액 요약, 결제하기 버튼" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:41.00%;width:70.50%;height:28.33%"></span></div></div></div>
+<article id="c0b-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">3</span><span class="cap">장바구니</span></a></header><div class="shot"><img src="img/s-cart.jpg" alt="장바구니: 담은 상품, 수량 조절, 쿠폰 입력란, 금액 요약, 결제하기 버튼" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:41.00%;width:70.50%;height:28.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>장바구니에서 수량을 바꾸고 쿠폰을 쓴다</h2>
 <h3>담은 상품</h3>
 <p>− / + 로 수량을 바꾸고, <b>삭제</b>로 뺍니다.</p>
 <h3>보라색 테두리: 쿠폰과 금액</h3>
 <p><b>쿠폰 코드</b>를 넣고 <b>적용</b>을 누르면 아래 금액 요약에 바로 반영됩니다. 상품 금액, 쿠폰 할인, 결제 예정 금액 세 줄입니다.</p>
-<p>쿠폰은 두 가지입니다. <b>WELCOME10</b>(10% 할인)과 <b>HARU3000</b>(3,000원 할인).</p>
+<p>쿠폰은 두 가지입니다. <b><span lang="en">WELCOME10</span></b>(10% 할인)과 <b><span lang="en">HARU3000</span></b>(3,000원 할인).</p>
 </div></article>
-<article id="c0b-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">4</span><span class="cap">쿠폰 적용</span></a></header><div class="shot"><img src="img/s-coupon.jpg" alt="WELCOME10 쿠폰 적용 후 장바구니 금액: 할인 2,690원, 결제 예정 24,210원" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:41.00%;width:70.50%;height:32.00%"></span></div></div></div>
+<article id="c0b-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">4</span><span class="cap">쿠폰 적용</span></a></header><div class="shot"><img src="img/s-coupon.jpg" alt="WELCOME10 쿠폰 적용 후 장바구니 금액: 할인 2,690원, 결제 예정 24,210원" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:41.00%;width:70.50%;height:32.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>쿠폰은 할인가에 한 번만 적용된다</h2>
-<p>WELCOME10을 넣으면 "WELCOME10 쿠폰을 적용했어요."라는 안내와 함께 금액이 바뀝니다.</p>
+<p><span lang="en">WELCOME10</span>을 넣으면 "<span lang="en">WELCOME10</span> 쿠폰을 적용했어요."라는 안내와 함께 금액이 바뀝니다.</p>
 <table><tr><th>화면</th><th>계산</th></tr>
 <tr><td>상품 금액 26,900원</td><td>이미 18% 할인된 가격</td></tr>
 <tr><td>쿠폰 할인 −2,690원</td><td>26,900원의 10%</td></tr>
 <tr><td>결제 예정 24,210원</td><td>26,900 − 2,690</td></tr></table>
 <h3>이 계산이 중요한 이유</h3>
-<p>처음 출시 때는 할인가 상품에 쿠폰 할인이 <b>두 번</b> 들어가는 버그가 있었습니다. 고객사가 알려 와서 급히 고쳤습니다(이슈 #15 → PR #16, 코스 ⑥).</p>
+<p>처음 출시 때는 할인가 상품에 쿠폰 할인이 <b>두 번</b> 들어가는 버그가 있었습니다. 고객사가 알려 와서 급히 고쳤습니다(이슈 #15 → <span lang="en">PR</span> #16, 코스 ⑥).</p>
 </div></article>
-<article id="c0b-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">5</span><span class="cap">결제 화면 (Stripe 테스트)</span></a></header><div class="shot"><img src="img/s-stripe.jpg" alt="Stripe 테스트 결제 화면: Sandbox 표시, 상품, WELCOME10 할인, 합계 24,210원" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.75%;top:13.00%;width:40.75%;height:43.33%"></span></div></div></div>
+<article id="c0b-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">5</span><span class="cap">결제 화면 (<span lang="en">Stripe</span> 테스트)</span></a></header><div class="shot"><img src="img/s-stripe.jpg" alt="Stripe 테스트 결제 화면: Sandbox 표시, 상품, WELCOME10 할인, 합계 24,210원" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.75%;top:13.00%;width:40.75%;height:43.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<h2>결제는 Stripe의 테스트 모드</h2>
-<p><b>결제하기</b>를 누르면 결제 서비스 Stripe의 화면으로 넘어갑니다. 위쪽의 <b>Sandbox</b> 표시는 테스트 모드라는 뜻으로, 실제 돈은 오가지 않습니다.</p>
+<h2>결제는 <span lang="en">Stripe</span>의 테스트 모드</h2>
+<p><b>결제하기</b>를 누르면 결제 서비스 <span lang="en">Stripe</span>의 화면으로 넘어갑니다. 위쪽의 <b><span lang="en">Sandbox</span></b> 표시는 테스트 모드라는 뜻으로, 실제 돈은 오가지 않습니다.</p>
 <h3>보라색 테두리: 금액이 장바구니와 같다</h3>
-<p>상품 ₩26,900, WELCOME10 할인 −₩2,690, 합계 ₩24,210. 장바구니의 결제 예정 금액과 정확히 같습니다.</p>
+<p>상품 ₩26,900, <span lang="en">WELCOME10</span> 할인 −₩2,690, 합계 ₩24,210. 장바구니의 결제 예정 금액과 정확히 같습니다.</p>
 <h3>이것도 고친 결과</h3>
-<p>한동안은 장바구니에서 쿠폰을 적용해도 이 결제 화면에는 정가가 나왔습니다. 고객사가 세일 전에 발견해 알려 왔고, 결제 서버가 쿠폰을 반영하도록 고쳤습니다(이슈 #26 → PR #27, 코스 ⑦).</p>
+<p>한동안은 장바구니에서 쿠폰을 적용해도 이 결제 화면에는 정가가 나왔습니다. 고객사가 세일 전에 발견해 알려 왔고, 결제 서버가 쿠폰을 반영하도록 고쳤습니다(이슈 #26 → <span lang="en">PR</span> #27, 코스 ⑦).</p>
 <div class="take"><p><b>정리.</b> 상품 목록, 상세, 장바구니, 쿠폰, 테스트 결제, 세일 배너. 이 기능들이 어떤 기록을 거쳐 만들어지고 고쳐졌는지가 리포에 모두 남아 있고, 다음 코스의 둘러보기 안내가 그 기록을 따라가는 길잡이입니다.</p></div>
 </div></article>
 </main>
@@ -356,32 +360,32 @@ q{font-style:italic}
 <section class="course" id="c0" hidden>
 <div class="chead"><h2>코스 0-3 둘러보기 안내</h2><p>이 리포는 무엇이고, 어떻게 따라가면 되는가 · <a href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md">둘러보기 안내 열기</a> · 화면은 2026년 12월 6일 촬영</p></div>
 <nav class="jump" aria-label="화면으로 이동"><div><button data-go="c0-s1">1 안내 문서 첫 화면</button><button data-go="c0-s2">2 누가 누구인가</button><button data-go="c0-s3">3 꼭 필요한 용어 열 가지</button><button data-go="c0-s4">4 이 리포의 규칙</button><button data-go="c0-s5">5 둘러보기 코스 목록</button><button data-go="c0-s6">6 알아 두면 좋은 점</button><button data-go="c0-s7">7 직접 해 보기: 이슈 #21</button></div></nav>
-<main><article id="c0-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md"><span class="n">1</span><span class="cap">안내 문서 첫 화면</span></a></header><div class="shot"><img src="img/0-a.jpg" alt="GitHub에 열린 둘러보기 안내 문서 첫 화면" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:34.75%;top:51.67%;width:61.75%;height:33.67%"></span></div></div></div>
+<main><article id="c0-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md"><span class="n">1</span><span class="cap">안내 문서 첫 화면</span></a></header><div class="shot"><img src="img/0-a.jpg" alt="GitHub에 열린 둘러보기 안내 문서 첫 화면" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:34.75%;top:51.67%;width:61.75%;height:33.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>이 리포는 무엇인가</h2>
 <p>디지털 광고 에이전시 "브릿지애드"가 고객사인 생활용품 쇼핑몰 "하루마켓"의 온라인 스토어를 만들고 운영한 기록입니다. 이 문서 <b>둘러보기 안내</b>는 개발을 하지 않는 분이 그 기록을 순서대로 따라갈 수 있게 만든 길잡이입니다. 전체를 보는 데 30분 정도 걸립니다.</p>
 <h3>진짜와 연출</h3>
-<p>기록은 모두 진짜입니다. 실제 코드, 실제 테스트, 실제로 운영 중인 웹사이트(<a href="https://harumarket-store.vercel.app">harumarket-store.vercel.app</a>)입니다. 회사와 사람은 가상이고, 사람 역할을 AI 에이전트가 맡았습니다.</p>
+<p>기록은 모두 진짜입니다. 실제 코드, 실제 테스트, 실제로 운영 중인 웹사이트(<a href="https://harumarket-store.vercel.app"><span lang="en">harumarket-store.vercel.app</span></a>)입니다. 회사와 사람은 가상이고, 사람 역할을 <span lang="en">AI</span> 에이전트가 맡았습니다.</p>
 <h3>📖 그림으로 보는 데모 페이지</h3>
-<p>상자 바로 아래 줄은 지금 보고 계신 이 페이지로 가는 링크입니다. 이 페이지의 원본은 리포의 <b>docs</b> 폴더에 있고, GitHub Pages가 인터넷 주소로 보여 줍니다.</p>
+<p>상자 바로 아래 줄은 지금 보고 계신 이 페이지로 가는 링크입니다. 이 페이지의 원본은 리포의 <b><span lang="en">docs</span></b> 폴더에 있고, <span lang="en">GitHub Pages</span>가 인터넷 주소로 보여 줍니다.</p>
 <h3>📘 쉽게 말하면</h3>
-<p>이 리포의 이슈와 PR 대부분은 끝에 "📘 쉽게 말하면" 단락이 있습니다. 개발 용어를 풀어 쓴 설명으로, 나중에 덧붙였습니다. 본문이 어려우면 그 단락부터 읽으셔도 됩니다.</p>
+<p>이 리포의 이슈와 <span lang="en">PR</span> 대부분은 끝에 "📘 쉽게 말하면" 단락이 있습니다. 개발 용어를 풀어 쓴 설명으로, 나중에 덧붙였습니다. 본문이 어려우면 그 단락부터 읽으셔도 됩니다.</p>
 <h3>화면 구성</h3>
-<p>왼쪽의 <b>Files</b>는 이 리포에 들어 있는 파일 목록입니다. 오른쪽이 지금 열린 문서입니다. 맨 위 <b>Code · Issues · Pull requests · Actions · Projects</b> 탭이 이후 코스에서 오갈 곳입니다. <b>Sign in / Sign up</b>은 무시하셔도 됩니다. 보시는 데 GitHub 계정은 필요 없습니다.</p>
+<p>왼쪽의 <b><span lang="en">Files</span></b>는 이 리포에 들어 있는 파일 목록입니다. 오른쪽이 지금 열린 문서입니다. 맨 위 <b><span lang="en">Code</span> · <span lang="en">Issues</span> · <span lang="en">Pull requests</span> · <span lang="en">Actions</span> · <span lang="en">Projects</span></b> 탭이 이후 코스에서 오갈 곳입니다. <b><span lang="en">Sign in</span> / <span lang="en">Sign up</span></b>은 무시하셔도 됩니다. 보시는 데 <span lang="en">GitHub</span> 계정은 필요 없습니다.</p>
 </div></article>
-<article id="c0-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#누가-누구인가"><span class="n">2</span><span class="cap">누가 누구인가</span></a></header><div class="shot"><img src="img/0-b.jpg" alt="둘러보기 안내의 누가 누구인가 표" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:35.33%;width:59.25%;height:50.50%"></span></div></div></div>
+<article id="c0-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#누가-누구인가"><span class="n">2</span><span class="cap">누가 누구인가</span></a></header><div class="shot"><img src="img/0-b.jpg" alt="둘러보기 안내의 누가 누구인가 표" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:35.33%;width:59.25%;height:50.50%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>화면에 보이는 이름과 실제 역할</h2>
-<p>GitHub에는 사람 이름 대신 계정 이름이 보입니다. 이 표가 둘을 이어 줍니다.</p>
+<p><span lang="en">GitHub</span>에는 사람 이름 대신 계정 이름이 보입니다. 이 표가 둘을 이어 줍니다.</p>
 <table><tr><th>화면 이름</th><th>누구</th></tr>
-<tr><td>convexky</td><td><b>박준호</b>, 플랫폼 리드 겸 PM. 일을 계획하고, 코드를 리뷰하고, 운영 배포를 승인합니다.</td></tr>
-<tr><td>seoyeon-lee-bot</td><td><b>이서연</b>, 프로덕트 엔지니어. 쇼핑몰 기능 대부분을 만듭니다.</td></tr>
-<tr><td>github-actions[bot]</td><td>고객사 <b>김하늘 과장</b>의 요청 접수와 <b>QA 봇</b>의 자동 검사 결과가 이 이름으로 남습니다.</td></tr>
-<tr><td>vercel[bot]</td><td>웹사이트 배포 서비스 Vercel. 미리보기 사이트 상태를 표로 알려 줍니다.</td></tr>
-<tr><td>dependabot[bot]</td><td>GitHub의 도구. 사이트가 쓰는 외부 부품의 새 버전을 자동으로 제안합니다.</td></tr></table>
-<p>이름 뒤에 <b>[bot]</b>이 붙은 계정은 사람이 아니라 자동화 프로그램입니다.</p>
+<tr><td><span lang="en">convexky</span></td><td><b>박준호</b>, 플랫폼 리드 겸 <span lang="en">PM.</span> 일을 계획하고, 코드를 리뷰하고, 운영 배포를 승인합니다.</td></tr>
+<tr><td><span lang="en">seoyeon-lee-bot</span></td><td><b>이서연</b>, 프로덕트 엔지니어. 쇼핑몰 기능 대부분을 만듭니다.</td></tr>
+<tr><td><span lang="en">github-actions</span>[<span lang="en">bot</span>]</td><td>고객사 <b>김하늘 과장</b>의 요청 접수와 <b><span lang="en">QA</span> 봇</b>의 자동 검사 결과가 이 이름으로 남습니다.</td></tr>
+<tr><td><span lang="en">vercel</span>[<span lang="en">bot</span>]</td><td>웹사이트 배포 서비스 <span lang="en">Vercel.</span> 미리보기 사이트 상태를 표로 알려 줍니다.</td></tr>
+<tr><td><span lang="en">dependabot</span>[<span lang="en">bot</span>]</td><td><span lang="en">GitHub</span>의 도구. 사이트가 쓰는 외부 부품의 새 버전을 자동으로 제안합니다.</td></tr></table>
+<p>이름 뒤에 <b>[<span lang="en">bot</span>]</b>이 붙은 계정은 사람이 아니라 자동화 프로그램입니다.</p>
 </div></article>
-<article id="c0-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#꼭-필요한-용어-열-가지"><span class="n">3</span><span class="cap">꼭 필요한 용어 열 가지</span></a></header><div class="shot"><img src="img/0-c.jpg" alt="둘러보기 안내의 용어 표" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:23.33%;width:59.25%;height:76.33%"></span></div></div></div>
+<article id="c0-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#꼭-필요한-용어-열-가지"><span class="n">3</span><span class="cap">꼭 필요한 용어 열 가지</span></a></header><div class="shot"><img src="img/0-c.jpg" alt="둘러보기 안내의 용어 표" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:23.33%;width:59.25%;height:76.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>이 열 가지만 알면 따라갈 수 있다</h2>
 <p>코스 내내 나오는 말입니다. 처음부터 외우실 필요는 없고, 막히면 돌아와 보시면 됩니다.</p>
@@ -389,63 +393,63 @@ q{font-style:italic}
 <tr><td>리포(저장소)</td><td>프로젝트의 코드와 모든 작업 기록을 담는 곳</td></tr>
 <tr><td>이슈</td><td>할 일 카드. 기획, 고객 요청, 버그 신고가 모두 이슈로 시작</td></tr>
 <tr><td>커밋</td><td>코드를 바꾼 기록 한 건. 누가, 언제, 무엇을, 왜</td></tr>
-<tr><td>브랜치</td><td>본 코드(main)를 건드리지 않고 따로 작업하는 갈래</td></tr>
-<tr><td>PR</td><td>"검토한 뒤 main에 합쳐 주세요"라는 요청서</td></tr>
+<tr><td>브랜치</td><td>본 코드(<span lang="en">main</span>)를 건드리지 않고 따로 작업하는 갈래</td></tr>
+<tr><td><span lang="en">PR</span></td><td>"검토한 뒤 <span lang="en">main</span>에 합쳐 주세요"라는 요청서</td></tr>
 <tr><td>리뷰</td><td>동료의 결론. 승인, 변경 요청, 의견</td></tr>
-<tr><td>머지</td><td>검토가 끝난 브랜치를 main에 합치는 것</td></tr>
-<tr><td>CI</td><td>PR마다 규칙 검사, 타입 검사, 테스트, 빌드를 자동으로 돌리는 장치</td></tr>
-<tr><td>미리보기</td><td>PR마다 자동으로 만들어지는 임시 사이트</td></tr>
-<tr><td>릴리스</td><td>"이 시점의 코드를 v1.0.0으로 묶어 둔다"는 표시</td></tr></table>
+<tr><td>머지</td><td>검토가 끝난 브랜치를 <span lang="en">main</span>에 합치는 것</td></tr>
+<tr><td><span lang="en">CI</span></td><td><span lang="en">PR</span>마다 규칙 검사, 타입 검사, 테스트, 빌드를 자동으로 돌리는 장치</td></tr>
+<tr><td>미리보기</td><td><span lang="en">PR</span>마다 자동으로 만들어지는 임시 사이트</td></tr>
+<tr><td>릴리스</td><td>"이 시점의 코드를 <span lang="en">v1.0.0</span>으로 묶어 둔다"는 표시</td></tr></table>
 </div></article>
-<article id="c0-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#이-리포의-규칙-main-브랜치-보호"><span class="n">4</span><span class="cap">이 리포의 규칙</span></a></header><div class="shot"><img src="img/0-d.jpg" alt="둘러보기 안내의 main 브랜치 보호 규칙" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:38.33%;width:59.25%;height:50.33%"></span></div></div></div>
+<article id="c0-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#이-리포의-규칙-main-브랜치-보호"><span class="n">4</span><span class="cap">이 리포의 규칙</span></a></header><div class="shot"><img src="img/0-d.jpg" alt="둘러보기 안내의 main 브랜치 보호 규칙" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:38.33%;width:59.25%;height:50.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>실수를 막는 장치가 규칙으로 걸려 있다</h2>
-<p><b>main</b>은 실제 사이트가 만들어지는 본 코드입니다. 이 리포는 main을 다음 규칙으로 보호합니다. 리포 소유자도 예외가 아닙니다.</p>
+<p><b><span lang="en">main</span></b>은 실제 사이트가 만들어지는 본 코드입니다. 이 리포는 <span lang="en">main</span>을 다음 규칙으로 보호합니다. 리포 소유자도 예외가 아닙니다.</p>
 <table><tr><th>규칙</th><th>뜻</th></tr>
-<tr><td>직접 올릴 수 없음</td><td>모든 변경은 반드시 PR을 거칩니다.</td></tr>
-<tr><td>승인 1명 + 자동 검사 2개</td><td>동료 1명이 승인하고, CI(lint · typecheck · test · build)와 QA 봇(e2e, 미리보기 사이트를 실제 브라우저로 열어 보는 검사)이 모두 통과해야 머지됩니다.</td></tr>
-<tr><td>운영 배포 승인</td><td>main에 머지되어도 바로 사이트에 나가지 않고, 박준호가 한 번 더 승인해야 반영됩니다.</td></tr>
-<tr><td>지적 반영 확인</td><td>변경 요청을 받은 PR은 리뷰어가 지적이 하나하나 고쳐진 것을 확인한 뒤에만 승인합니다. 이 규칙은 실제 실수에서 생겼습니다(코스 ⑦).</td></tr></table>
+<tr><td>직접 올릴 수 없음</td><td>모든 변경은 반드시 <span lang="en">PR</span>을 거칩니다.</td></tr>
+<tr><td>승인 1명 + 자동 검사 2개</td><td>동료 1명이 승인하고, <span lang="en">CI</span>(<span lang="en">lint</span> · <span lang="en">typecheck</span> · <span lang="en">test</span> · <span lang="en">build</span>)와 <span lang="en">QA</span> 봇(<span lang="en">e2e</span>, 미리보기 사이트를 실제 브라우저로 열어 보는 검사)이 모두 통과해야 머지됩니다.</td></tr>
+<tr><td>운영 배포 승인</td><td><span lang="en">main</span>에 머지되어도 바로 사이트에 나가지 않고, 박준호가 한 번 더 승인해야 반영됩니다.</td></tr>
+<tr><td>지적 반영 확인</td><td>변경 요청을 받은 <span lang="en">PR</span>은 리뷰어가 지적이 하나하나 고쳐진 것을 확인한 뒤에만 승인합니다. 이 규칙은 실제 실수에서 생겼습니다(코스 ⑦).</td></tr></table>
 <p>규칙 전체는 <b>개발 정책</b> 문서에 원칙과 함께 적혀 있고, 문서와 실제 설정이 어긋나면 자동 검사가 실패합니다.</p>
 </div></article>
-<article id="c0-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#2-둘러보기-코스"><span class="n">5</span><span class="cap">둘러보기 코스 목록</span></a></header><div class="shot"><img src="img/0-e.jpg" alt="둘러보기 안내의 코스 목록 ①과 ②" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:28.33%;width:59.25%;height:71.33%"></span></div></div></div>
+<article id="c0-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#2-둘러보기-코스"><span class="n">5</span><span class="cap">둘러보기 코스 목록</span></a></header><div class="shot"><img src="img/0-e.jpg" alt="둘러보기 안내의 코스 목록 ①과 ②" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:28.33%;width:59.25%;height:71.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>열 개의 코스</h2>
-<p>안내서의 2장은 리포의 주요 기록을 열 개 코스로 묶어 순서대로 보여 줍니다. 각 코스의 파란 링크를 누르면 해당 이슈나 PR이 열립니다. 이 데모의 다음 코스들이 그 순서를 따라갑니다.</p>
+<p>안내서의 2장은 리포의 주요 기록을 열 개 코스로 묶어 순서대로 보여 줍니다. 각 코스의 파란 링크를 누르면 해당 이슈나 <span lang="en">PR</span>이 열립니다. 이 데모의 다음 코스들이 그 순서를 따라갑니다.</p>
 <table><tr><th>코스</th><th>보여 주는 것</th></tr>
 <tr><td>① 계획</td><td>일은 이슈에서 시작한다</td></tr>
-<tr><td>② 개발과 리뷰</td><td>PR 한 건이 머지되기까지</td></tr>
+<tr><td>② 개발과 리뷰</td><td><span lang="en">PR</span> 한 건이 머지되기까지</td></tr>
 <tr><td>③ 변경 요청</td><td>리뷰어가 머지를 막을 때</td></tr>
 <tr><td>④ 고객 요청</td><td>고객이 미리보기로 확인하고 배포되기까지</td></tr>
 <tr><td>⑤ 장애</td><td>무시된 경고 → 장애 → 되돌리기 → 새 규칙</td></tr>
 <tr><td>⑥ 핫픽스</td><td>급한 버그를 테스트로 증명하며 고치기</td></tr>
 <tr><td>⑦ 실수를 규칙으로</td><td>확인 없이 승인된 리뷰 → 사후 점검 → 개발 정책</td></tr>
 <tr><td>⑧ 자동화</td><td>자동 검사와 배포가 일하는 곳</td></tr>
-<tr><td>⑨ 버전 기록</td><td>릴리스 v1.0.0부터 v1.1.2까지</td></tr>
+<tr><td>⑨ 버전 기록</td><td>릴리스 <span lang="en">v1.0.0</span>부터 <span lang="en">v1.1.2</span>까지</td></tr>
 <tr><td>⑩ 진행 현황판 (프로젝트 보드)</td><td>팀 전체의 할 일 보드</td></tr></table>
 </div></article>
-<article id="c0-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#3-알아-두면-좋은-점"><span class="n">6</span><span class="cap">알아 두면 좋은 점</span></a></header><div class="shot"><img src="img/0-f.jpg" alt="둘러보기 안내 3장 알아 두면 좋은 점" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:53.67%;width:59.25%;height:44.33%"></span></div></div></div>
+<article id="c0-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#3-알아-두면-좋은-점"><span class="n">6</span><span class="cap">알아 두면 좋은 점</span></a></header><div class="shot"><img src="img/0-f.jpg" alt="둘러보기 안내 3장 알아 두면 좋은 점" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:53.67%;width:59.25%;height:44.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>기록을 보다가 의아할 만한 것들</h2>
 <h3>영어로 된 자동 코멘트</h3>
-<p>Vercel과 Dependabot이 남긴 글은 도구가 쓴 원문이라 영어로 두고, 바로 아래에 한국어 안내 코멘트를 달았습니다.</p>
+<p><span lang="en">Vercel</span>과 <span lang="en">Dependabot</span>이 남긴 글은 도구가 쓴 원문이라 영어로 두고, 바로 아래에 한국어 안내 코멘트를 달았습니다.</p>
 <h3>데모 제작 중 생긴 흔적</h3>
-<p>몇몇 PR의 잘못 달린 코멘트와 중복 리뷰는 데모를 만드는 자동화 프로그램의 실수입니다. 지우지 않고 경위를 적어 두었습니다. 실제 팀도 GitHub 기록은 지우지 않고 설명을 덧붙입니다.</p>
-<h3>"edited" 표시</h3>
-<p>일부 PR 설명은 실제 코드와 달라 나중에 바로잡았습니다. 사람이 쓰든 AI가 쓰든, 설명을 코드와 대조하는 것도 리뷰의 일입니다.</p>
+<p>몇몇 <span lang="en">PR</span>의 잘못 달린 코멘트와 중복 리뷰는 데모를 만드는 자동화 프로그램의 실수입니다. 지우지 않고 경위를 적어 두었습니다. 실제 팀도 <span lang="en">GitHub</span> 기록은 지우지 않고 설명을 덧붙입니다.</p>
+<h3>"<span lang="en">edited</span>" 표시</h3>
+<p>일부 <span lang="en">PR</span> 설명은 실제 코드와 달라 나중에 바로잡았습니다. 사람이 쓰든 <span lang="en">AI</span>가 쓰든, 설명을 코드와 대조하는 것도 리뷰의 일입니다.</p>
 <h3>나중에 다시 쓴 글</h3>
-<p>이슈 #24·#28 본문과 릴리스 v1.1.1·v1.1.2 요약은 처음에 비거나 잘린 채 올라갔다가 다시 썼습니다.</p>
+<p>이슈 #24·#28 본문과 릴리스 <span lang="en">v1.1.1</span>·<span lang="en">v1.1.2</span> 요약은 처음에 비거나 잘린 채 올라갔다가 다시 썼습니다.</p>
 </div></article>
-<article id="c0-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#4-직접-해-보기-이슈-21"><span class="n">7</span><span class="cap">직접 해 보기: 이슈 #21</span></a></header><div class="shot"><img src="img/0-g.jpg" alt="둘러보기 안내 4장 직접 해 보기" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:38.00%;width:59.25%;height:52.33%"></span></div></div></div>
+<article id="c0-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#4-직접-해-보기-이슈-21"><span class="n">7</span><span class="cap">직접 해 보기: 이슈 #21</span></a></header><div class="shot"><img src="img/0-g.jpg" alt="둘러보기 안내 4장 직접 해 보기" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:38.00%;width:59.25%;height:52.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>마지막 과제는 대표님 몫으로 남겨 두었다</h2>
 <p><b>이슈 #21</b>은 일부러 열어 둔 과제입니다. 코스 ⑤의 장애 때 되돌렸던 작업을 제대로 다시 하는 일입니다.</p>
-<h3>Claude Code로 하는 방법</h3>
-<p>Claude Code에 이 리포를 연결하고 "이슈 #21을 읽고 작업한 뒤 PR을 열어 줘"라고 요청합니다. 리포의 <b>CLAUDE.md</b>에 팀 규칙(한국어로 쓰기, 브랜치 이름, 테스트)이 적혀 있어 Claude Code가 따릅니다. PR이 열리면 자동 검사와 QA 봇이 돌고, 미리보기 사이트가 생깁니다.</p>
+<h3><span lang="en">Claude Code</span>로 하는 방법</h3>
+<p><span lang="en">Claude Code</span>에 이 리포를 연결하고 "이슈 #21을 읽고 작업한 뒤 <span lang="en">PR</span>을 열어 줘"라고 요청합니다. 리포의 <b><span lang="en">CLAUDE.md</span></b>에 팀 규칙(한국어로 쓰기, 브랜치 이름, 테스트)이 적혀 있어 <span lang="en">Claude Code</span>가 따릅니다. <span lang="en">PR</span>이 열리면 자동 검사와 <span lang="en">QA</span> 봇이 돌고, 미리보기 사이트가 생깁니다.</p>
 <h3>안심하셔도 되는 이유</h3>
-<p>main이 보호되어 있어서, 리포 소유자의 리뷰와 승인 없이는 실제 사이트가 바뀌지 않습니다.</p>
+<p><span lang="en">main</span>이 보호되어 있어서, 리포 소유자의 리뷰와 승인 없이는 실제 사이트가 바뀌지 않습니다.</p>
 <h3>필요한 것</h3>
-<p>직접 해 보시려면 GitHub 계정과, 이 리포에 협업자로 초대받는 절차가 필요합니다.</p>
+<p>직접 해 보시려면 <span lang="en">GitHub</span> 계정과, 이 리포에 협업자로 초대받는 절차가 필요합니다.</p>
 <div class="take"><p><b>코스 0의 핵심.</b> 이 리포는 한 팀의 작업이 처음부터 끝까지 남은 기록입니다. 다음 코스부터 그 기록을 실제 화면으로 하나씩 따라갑니다.</p></div>
 </div></article>
 </main>
@@ -453,36 +457,36 @@ q{font-style:italic}
 </section>
 <section class="course" id="c1" hidden>
 <div class="chead"><h2>코스 ① 이슈 #3</h2><p>일은 적어 둔 계획에서 시작한다 · <a href="https://github.com/convexky/harumarket-store/issues/3">이슈 #3 열기</a> · 화면은 2026년 12월 6일 촬영</p><div class="story"><p><b>상황.</b> 2026년 12월, 생활용품 쇼핑몰 하루마켓이 디지털 광고 에이전시 브릿지애드에 온라인 스토어를 의뢰했습니다. 목표는 연말 세일 전에 문을 여는 것. 상품을 보여 주고, 장바구니에 담고, 쿠폰을 쓰고, 결제까지 되는 사이트입니다. 맡은 사람은 개발팀의 두 명, 리드 박준호와 엔지니어 이서연입니다.</p>
-<p><b>첫 고민.</b> 12월 5일 아침, 박준호는 해야 할 일을 기획 이슈 다섯 장으로 나눴습니다. 상품 목록, 장바구니·쿠폰·결제, 방문 분석, 자동 QA, 그리고 이 코스의 주인공인 <b>이슈 #3 "CI 파이프라인과 운영 배포 구성"</b>입니다. 손님 눈에 보이는 기능부터 만들고 싶은 마음은 굴뚝같았지만, 박준호는 순서를 바꿨습니다. 두 사람이 하루에도 여러 번 코드를 올릴 텐데, 누군가의 실수가 그대로 실제 사이트에 나가면 연말 세일 한복판에 가게가 멈출 수 있기 때문입니다.</p>
-<p><b>해결.</b> 그래서 첫 작업은 기능이 아니라 <b>관문</b>입니다. 코드를 올릴 때마다 자동으로 검사하고, 실제 사이트에는 승인을 받은 것만 나가게 하는 장치. 박준호는 이 일을 스스로 맡고, "오픈에 필요한 일" 묶음(마일스톤 v1.0)에 넣고, 완료 조건 다섯 가지를 적었습니다. 그리고 몇 분 뒤 올린 코드 변경(PR #9)이 리뷰를 통과해 머지되는 순간, 이 이슈는 저절로 닫혔습니다.</p>
-<p class="next">이제 개발팀이 이 첫 할 일을 GitHub에 어떻게 적고, 어떻게 추적했는지 살펴봅니다.</p></div></div>
-<nav class="jump" aria-label="화면으로 이동"><div><button data-go="c1-s1">1 이슈를 만드는 방법: New issue</button><button data-go="c1-s2">2 양식을 고른다</button><button data-go="c1-s3">3 양식을 채운다</button><button data-go="c1-s4">4 이슈를 만든다</button><button data-go="c1-s5">5 담당자와 라벨</button><button data-go="c1-s6">6 라벨 목록</button><button data-go="c1-s7">7 오픈 묶음에 넣는다</button><button data-go="c1-s8">8 마일스톤 목록</button><button data-go="c1-s9">9 보드의 "할 일" 칸에 올린다</button><button data-go="c1-s10">10 "Closes #3"로 이슈와 PR을 잇는다</button><button data-go="c1-s11">11 작업이 시작된다</button><button data-go="c1-s12">12 PR이 머지되고 이슈가 저절로 닫힌다</button><button data-go="c1-s13">13 보드의 "완료" 칸으로</button><button data-go="c1-s14">14 오픈 버전에 담긴다</button><button data-go="c1-s15">15 프로젝트 보드</button></div></nav>
-<main><article id="c1-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues"><span class="n">1</span><span class="cap">이슈를 만드는 방법: New issue</span></a></header><div class="shot"><img src="img/h-issues.jpg" alt="Issues 탭의 이슈 목록과 New issue 버튼" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:87.50%;top:23.67%;width:11.00%;height:7.00%"></span></div></div></div>
+<p><b>첫 고민.</b> 12월 5일 아침, 박준호는 해야 할 일을 기획 이슈 다섯 장으로 나눴습니다. 상품 목록, 장바구니·쿠폰·결제, 방문 분석, 자동 <span lang="en">QA</span>, 그리고 이 코스의 주인공인 <b>이슈 #3 "<span lang="en">CI</span> 파이프라인과 운영 배포 구성"</b>입니다. 손님 눈에 보이는 기능부터 만들고 싶은 마음은 굴뚝같았지만, 박준호는 순서를 바꿨습니다. 두 사람이 하루에도 여러 번 코드를 올릴 텐데, 누군가의 실수가 그대로 실제 사이트에 나가면 연말 세일 한복판에 가게가 멈출 수 있기 때문입니다.</p>
+<p><b>해결.</b> 그래서 첫 작업은 기능이 아니라 <b>관문</b>입니다. 코드를 올릴 때마다 자동으로 검사하고, 실제 사이트에는 승인을 받은 것만 나가게 하는 장치. 박준호는 이 일을 스스로 맡고, "오픈에 필요한 일" 묶음(마일스톤 <span lang="en">v1.0</span>)에 넣고, 완료 조건 다섯 가지를 적었습니다. 그리고 몇 분 뒤 올린 코드 변경(<span lang="en">PR</span> #9)이 리뷰를 통과해 머지되는 순간, 이 이슈는 저절로 닫혔습니다.</p>
+<p class="next">이제 개발팀이 이 첫 할 일을 <span lang="en">GitHub</span>에 어떻게 적고, 어떻게 추적했는지 살펴봅니다.</p></div></div>
+<nav class="jump" aria-label="화면으로 이동"><div><button data-go="c1-s1">1 이슈를 만드는 방법: <span lang="en">New issue</span></button><button data-go="c1-s2">2 양식을 고른다</button><button data-go="c1-s3">3 양식을 채운다</button><button data-go="c1-s4">4 이슈를 만든다</button><button data-go="c1-s5">5 담당자와 라벨</button><button data-go="c1-s6">6 라벨 목록</button><button data-go="c1-s7">7 오픈 묶음에 넣는다</button><button data-go="c1-s8">8 마일스톤 목록</button><button data-go="c1-s9">9 보드의 "할 일" 칸에 올린다</button><button data-go="c1-s10">10 "<span lang="en">Closes</span> #3"로 이슈와 <span lang="en">PR</span>을 잇는다</button><button data-go="c1-s11">11 작업이 시작된다</button><button data-go="c1-s12">12 <span lang="en">PR</span>이 머지되고 이슈가 저절로 닫힌다</button><button data-go="c1-s13">13 보드의 "완료" 칸으로</button><button data-go="c1-s14">14 오픈 버전에 담긴다</button><button data-go="c1-s15">15 프로젝트 보드</button></div></nav>
+<main><article id="c1-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues"><span class="n">1</span><span class="cap">이슈를 만드는 방법: <span lang="en">New issue</span></span></a></header><div class="shot"><img src="img/h-issues.jpg" alt="Issues 탭의 이슈 목록과 New issue 버튼" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:87.50%;top:23.67%;width:11.00%;height:7.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 1/3</span><p>맨 위 <b>Issues</b> 탭 → 오른쪽 위 초록색 <b>New issue</b> 버튼</p></div>
-<h2>할 일 카드는 Issues 탭에서 만든다</h2>
-<p><b>Issues</b> 탭을 누르면 이 리포의 이슈 목록이 나옵니다. 새 카드를 만들려면 오른쪽 위 <b>New issue</b>를 누릅니다. 로그인한 사람만 누를 수 있습니다.</p>
+<div class="log howto" data-howto="1/3"><span class="when">이렇게 합니다 · 1/3</span><p>맨 위 <b><span lang="en">Issues</span></b> 탭 → 오른쪽 위 초록색 <b><span lang="en">New issue</span></b> 버튼</p></div>
+<h2>할 일 카드는 <span lang="en">Issues</span> 탭에서 만든다</h2>
+<p><b><span lang="en">Issues</span></b> 탭을 누르면 이 리포의 이슈 목록이 나옵니다. 새 카드를 만들려면 오른쪽 위 <b><span lang="en">New issue</span></b>를 누릅니다. 로그인한 사람만 누를 수 있습니다.</p>
 <h3>목록 읽는 법</h3>
 <table><tr><th>화면 항목</th><th>뜻</th></tr>
-<tr><td>Open 1 · Closed 11</td><td>열려 있는(아직 할 일인) 이슈 1개, 닫힌(끝난) 이슈 11개</td></tr>
-<tr><td>is:issue state:open</td><td>지금 보고 있는 조건. 열린 이슈만 보이는 상태입니다. Closed를 누르면 끝난 이슈가 보입니다.</td></tr>
-<tr><td>Author · Labels · Projects</td><td>작성자, 라벨, 보드로 걸러 보는 메뉴</td></tr></table>
-<p>지금 남은 한 장은 #21입니다. 이 코스의 이슈 #3은 Closed 쪽에 있습니다.</p>
+<tr><td><span lang="en">Open 1</span> · <span lang="en">Closed 11</span></td><td>열려 있는(아직 할 일인) 이슈 1개, 닫힌(끝난) 이슈 11개</td></tr>
+<tr><td><span lang="en">is:issue state:open</span></td><td>지금 보고 있는 조건. 열린 이슈만 보이는 상태입니다. <span lang="en">Closed</span>를 누르면 끝난 이슈가 보입니다.</td></tr>
+<tr><td><span lang="en">Author</span> · <span lang="en">Labels</span> · <span lang="en">Projects</span></td><td>작성자, 라벨, 보드로 걸러 보는 메뉴</td></tr></table>
+<p>지금 남은 한 장은 #21입니다. 이 코스의 이슈 #3은 <span lang="en">Closed</span> 쪽에 있습니다.</p>
 </div></article>
-<article id="c1-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/ISSUE_TEMPLATE"><span class="n">2</span><span class="cap">양식을 고른다</span></a></header><div class="shot"><img src="img/f-issue.jpg" alt="이슈 양식 파일 세 개: 버그 리포트, 고객 요청, 기능 기획" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"></span></div></div></div>
+<article id="c1-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/ISSUE_TEMPLATE"><span class="n">2</span><span class="cap">양식을 고른다</span></a></header><div class="shot"><img src="img/f-issue.jpg" alt="이슈 양식 파일 세 개: 버그 리포트, 고객 요청, 기능 기획" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 2/3</span><p>New issue를 누르면 나오는 선택 화면에서 양식 고르기: <b>기능 기획</b> · 버그 리포트 · 고객 요청</p></div>
+<div class="log howto" data-howto="2/3"><span class="when">이렇게 합니다 · 2/3</span><p><span lang="en">New issue</span>를 누르면 나오는 선택 화면에서 양식 고르기: <b>기능 기획</b> · 버그 리포트 · 고객 요청</p></div>
 <h2>이 팀은 빈 이슈를 쓰지 않는다</h2>
-<p>New issue를 누르면 양식 세 가지 중 하나를 고르는 화면이 나옵니다(로그인 후). 그 양식들이 이 폴더의 파일입니다.</p>
+<p><span lang="en">New issue</span>를 누르면 양식 세 가지 중 하나를 고르는 화면이 나옵니다(로그인 후). 그 양식들이 이 폴더의 파일입니다.</p>
 <table><tr><th>양식</th><th>쓰는 때</th></tr>
-<tr><td>기능 기획 (feature-plan)</td><td>새 기능이나 설비 작업. 박준호가 이슈 #3에 쓴 양식</td></tr>
-<tr><td>버그 리포트 (bug-report)</td><td>사이트가 잘못 동작할 때</td></tr>
-<tr><td>고객 요청 (client-request)</td><td>고객사의 변경 요청</td></tr></table>
-<p><b>config.yml</b>이 양식 없는 빈 이슈를 막아 두었기 때문에, 모든 이슈가 셋 중 하나로 시작합니다.</p>
+<tr><td>기능 기획 (<span lang="en">feature-plan</span>)</td><td>새 기능이나 설비 작업. 박준호가 이슈 #3에 쓴 양식</td></tr>
+<tr><td>버그 리포트 (<span lang="en">bug-report</span>)</td><td>사이트가 잘못 동작할 때</td></tr>
+<tr><td>고객 요청 (<span lang="en">client-request</span>)</td><td>고객사의 변경 요청</td></tr></table>
+<p><b><span lang="en">config.yml</span></b>이 양식 없는 빈 이슈를 막아 두었기 때문에, 모든 이슈가 셋 중 하나로 시작합니다.</p>
 </div></article>
-<article id="c1-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/.github/ISSUE_TEMPLATE/feature-plan.yml"><span class="n">3</span><span class="cap">양식을 채운다</span></a></header><div class="shot"><img src="img/h-form1.jpg" alt="기능 기획 양식 미리보기: 목표 입력란" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:64.17%;width:28.00%;height:29.17%"></span></div></div></div>
+<article id="c1-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/.github/ISSUE_TEMPLATE/feature-plan.yml"><span class="n">3</span><span class="cap">양식을 채운다</span></a></header><div class="shot"><img src="img/h-form1.jpg" alt="기능 기획 양식 미리보기: 목표 입력란" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:64.17%;width:28.00%;height:29.17%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 3/3</span><p>양식의 빈칸 채우기: <b>목표*</b> · <b>작업 범위*</b> · 완료 조건 → 제목 쓰고 <b>Create</b></p></div>
+<div class="log howto" data-howto="3/3"><span class="when">이렇게 합니다 · 3/3</span><p>양식의 빈칸 채우기: <b>목표*</b> · <b>작업 범위*</b> · 완료 조건 → 제목 쓰고 <b><span lang="en">Create</span></b></p></div>
 <h2>빈칸이 무엇을 적을지 알려 준다</h2>
 <p>기능 기획 양식을 미리 본 화면입니다. 실제로 이슈를 쓸 때도 이 칸들이 나옵니다.</p>
 <table><tr><th>칸</th><th>적는 것</th></tr>
@@ -491,286 +495,287 @@ q{font-style:italic}
 <tr><td>완료 조건</td><td>체크박스 목록 "- [ ] …". 이렇게 되면 끝났다고 보는 기준</td></tr></table>
 <p>오른쪽 칸에서 담당자, 라벨, 마일스톤, 프로젝트도 정할 수 있고, 만든 뒤에 이슈 화면의 사이드바에서 바꿔도 됩니다. 박준호의 이슈 #3이 바로 이 양식으로 쓰였습니다(다음 화면).</p>
 </div></article>
-<article id="c1-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">4</span><span class="cap">이슈를 만든다</span></a></header><div class="shot"><img src="img/1-1.jpg" alt="이슈 #3 위쪽: 제목과 본문" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:23.00%;width:64.50%;height:77.00%"></span></div></div></div>
+<article id="c1-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">4</span><span class="cap">이슈를 만든다</span></a></header><div class="shot"><img src="img/1-1.jpg" alt="이슈 #3 위쪽: 제목과 본문" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:23.00%;width:64.50%;height:77.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 8:47</span><p><b>박준호</b> · Issues 탭 › New issue › 기능 기획 양식</p><p>이슈 #3 "[기획] CI 파이프라인과 운영 배포 구성"을 만들고 목표·작업 범위·완료 조건을 적음</p></div>
+<div class="log" data-who="박준호" data-where="Issues 탭 › New issue › 기능 기획 양식" data-when="12월 5일 오전 8:47"><span class="when">12월 5일 오전 8:47</span><p><b>박준호</b> · <span lang="en">Issues</span> 탭 › <span lang="en">New issue</span> › 기능 기획 양식</p><p>이슈 #3 "[기획] <span lang="en">CI</span> 파이프라인과 운영 배포 구성"을 만들고 목표·작업 범위·완료 조건을 적음</p></div>
 <h2>일은 적어 둔 계획에서 시작한다</h2>
 <p><b>이슈</b>는 할 일 카드입니다. 박준호는 코드를 한 줄도 쓰기 전에 이 카드부터 만들었습니다. 같은 시각에 이슈 #4~#7도 함께 만들어, 오픈까지의 일을 다섯 장으로 나눴습니다.</p>
 <h3>목표</h3><p>모든 변경을 자동으로 검사하고, 승인 뒤에만 운영에 배포한다.</p>
 <h3>작업 범위</h3><p>자동 검사 만들기, 본 코드 보호 규칙, 승인 후 배포, 비밀번호 관리 등 여섯 가지.</p>
 <h3>완료 조건</h3><p>"이렇게 되면 끝"을 체크박스 다섯 개로 적었습니다. 리뷰어가 나중에 이 목록과 대조합니다.</p>
 </div></article>
-<article id="c1-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">5</span><span class="cap">담당자와 라벨</span></a></header><div class="shot"><img src="img/1-1.jpg" alt="이슈 #3 오른쪽 사이드바의 Assignees와 Labels" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:68.75%;top:37.00%;width:29.50%;height:18.00%"></span></div></div></div>
+<article id="c1-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">5</span><span class="cap">담당자와 라벨</span></a></header><div class="shot"><img src="img/1-1.jpg" alt="이슈 #3 오른쪽 사이드바의 Assignees와 Labels" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:68.75%;top:37.00%;width:29.50%;height:18.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 8:47</span><p><b>박준호</b> · 이슈 #3 › 오른쪽 사이드바 › Assignees, Labels</p><p>자기 자신을 담당자로 지정하고 type:infra 라벨을 붙임</p></div>
+<div class="log" data-who="박준호" data-where="이슈 #3 › 오른쪽 사이드바 › Assignees, Labels" data-when="12월 5일 오전 8:47"><span class="when">12월 5일 오전 8:47</span><p><b>박준호</b> · 이슈 #3 › 오른쪽 사이드바 › <span lang="en">Assignees</span>, <span lang="en">Labels</span></p><p>자기 자신을 담당자로 지정하고 <span lang="en">type:infra</span> 라벨을 붙임</p></div>
 <h2>누가 맡고, 어떤 종류의 일인가</h2>
 <table><tr><th>화면 항목</th><th>뜻</th></tr>
-<tr><td>Assignees · convexky</td><td>책임자. 인프라는 리드의 몫이라 박준호가 직접 맡았습니다. 누구에게 물어야 하는지 모두가 압니다.</td></tr>
-<tr><td>Labels · type:infra</td><td>일을 분류하는 색깔 태그. 인프라 작업이라는 뜻입니다. 다른 라벨로 기능, 버그, 고객 요청을 구분합니다.</td></tr></table>
-<h3>이렇게 합니다</h3><p>이슈 화면 오른쪽 <b>Assignees</b> 옆 톱니바퀴 → 사람 고르기. <b>Labels</b>도 같은 방식으로 고릅니다. 로그인한 팀원만 바꿀 수 있습니다.</p>
-<p>타임라인에도 <q>self-assigned this</q>, <q>added type:infra</q> 두 줄로 남습니다.</p>
+<tr><td><span lang="en">Assignees</span> · <span lang="en">convexky</span></td><td>책임자. 인프라는 리드의 몫이라 박준호가 직접 맡았습니다. 누구에게 물어야 하는지 모두가 압니다.</td></tr>
+<tr><td><span lang="en">Labels</span> · <span lang="en">type:infra</span></td><td>일을 분류하는 색깔 태그. 인프라 작업이라는 뜻입니다. 다른 라벨로 기능, 버그, 고객 요청을 구분합니다.</td></tr></table>
+<h3>이렇게 합니다</h3><p>이슈 화면 오른쪽 <b><span lang="en">Assignees</span></b> 옆 톱니바퀴 → 사람 고르기. <b><span lang="en">Labels</span></b>도 같은 방식으로 고릅니다. 로그인한 팀원만 바꿀 수 있습니다.</p>
+<p>타임라인에도 <q><span lang="en">self-assigned this</span></q>, <q><span lang="en">added type:infra</span></q> 두 줄로 남습니다.</p>
 </div></article>
-<article id="c1-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/labels"><span class="n">6</span><span class="cap">라벨 목록</span></a></header><div class="shot"><img src="img/h-labels.jpg" alt="Issues › Labels: 팀의 라벨 아홉 개와 설명" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:27.50%;top:31.00%;width:70.00%;height:67.33%"></span></div></div></div>
+<article id="c1-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/labels"><span class="n">6</span><span class="cap">라벨 목록</span></a></header><div class="shot"><img src="img/h-labels.jpg" alt="Issues › Labels: 팀의 라벨 아홉 개와 설명" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:27.50%;top:31.00%;width:70.00%;height:67.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 라벨</span><p>Issues 탭 왼쪽 <b>Labels</b> → 팀의 라벨 목록. 로그인한 팀원은 <b>New label</b>로 이름·색·설명을 정해 새로 만듦</p></div>
+<div class="log howto" data-howto="라벨"><span class="when">이렇게 합니다 · 라벨</span><p><span lang="en">Issues</span> 탭 왼쪽 <b><span lang="en">Labels</span></b> → 팀의 라벨 목록. 로그인한 팀원은 <b><span lang="en">New label</span></b>로 이름·색·설명을 정해 새로 만듦</p></div>
 <h2>라벨은 팀 전체의 분류 체계</h2>
-<p>이슈 #3에 붙인 <b>type:infra</b>는 이 목록에서 고른 것입니다. 라벨을 그때그때 지어내지 않고 팀이 미리 정해 둡니다.</p>
+<p>이슈 #3에 붙인 <b><span lang="en">type:infra</span></b>는 이 목록에서 고른 것입니다. 라벨을 그때그때 지어내지 않고 팀이 미리 정해 둡니다.</p>
 <table><tr><th>라벨</th><th>뜻</th></tr>
-<tr><td>type: feature · bug · infra · deps · process</td><td>일의 종류: 새 기능, 버그, 설비, 외부 부품 업데이트, 개발 절차·사후 점검</td></tr>
-<tr><td>source:client</td><td>고객사가 요청한 일</td></tr>
-<tr><td>priority:high</td><td>우선 처리</td></tr>
-<tr><td>qa:auto</td><td>QA 봇이 자동으로 연 이슈</td></tr>
-<tr><td>accessibility</td><td>GitHub가 기본으로 넣어 둔 라벨이 남은 것 (설명이 영어)</td></tr></table>
-<p>라벨을 누르면 그 라벨이 붙은 이슈만 모아 볼 수 있습니다. 오른쪽 <b>1</b>은 type:deps가 붙은 열린 이슈(#21)가 하나라는 뜻입니다.</p>
+<tr><td><span lang="en">type: feature</span> · <span lang="en">bug</span> · <span lang="en">infra</span> · <span lang="en">deps</span> · <span lang="en">process</span></td><td>일의 종류: 새 기능, 버그, 설비, 외부 부품 업데이트, 개발 절차·사후 점검</td></tr>
+<tr><td><span lang="en">source:client</span></td><td>고객사가 요청한 일</td></tr>
+<tr><td><span lang="en">priority:high</span></td><td>우선 처리</td></tr>
+<tr><td><span lang="en">qa:auto</span></td><td><span lang="en">QA</span> 봇이 자동으로 연 이슈</td></tr>
+<tr><td><span lang="en">accessibility</span></td><td><span lang="en">GitHub</span>가 기본으로 넣어 둔 라벨이 남은 것 (설명이 영어)</td></tr></table>
+<p>라벨을 누르면 그 라벨이 붙은 이슈만 모아 볼 수 있습니다. 오른쪽 <b>1</b>은 <span lang="en">type:deps</span>가 붙은 열린 이슈(#21)가 하나라는 뜻입니다.</p>
 </div></article>
-<article id="c1-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">7</span><span class="cap">오픈 묶음에 넣는다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인 첫 줄과 오른쪽 Milestone" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:15.67%;width:64.62%;height:5.67%"></span></div></div></div>
+<article id="c1-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">7</span><span class="cap">오픈 묶음에 넣는다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인 첫 줄과 오른쪽 Milestone" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:15.67%;width:64.62%;height:5.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 8:47</span><p><b>박준호</b> · 이슈 #3 › 오른쪽 사이드바 › Milestone</p><p>마일스톤 "v1.0 오픈"에 넣음. 타임라인 첫 줄로 기록됨</p></div>
+<div class="log" data-who="박준호" data-where="이슈 #3 › 오른쪽 사이드바 › Milestone" data-when="12월 5일 오전 8:47"><span class="when">12월 5일 오전 8:47</span><p><b>박준호</b> · 이슈 #3 › 오른쪽 사이드바 › <span lang="en">Milestone</span></p><p>마일스톤 "<span lang="en">v1.0</span> 오픈"에 넣음. 타임라인 첫 줄로 기록됨</p></div>
 <h2>마일스톤: 기한이 있는 일 묶음</h2>
-<p>타임라인 첫 줄 <q>added this to the v1.0 오픈 milestone</q>입니다. <b>마일스톤</b>은 목표와 기한을 공유하는 이슈 묶음으로, 여기서는 "오픈에 필요한 모든 것"입니다.</p>
-<h3>이렇게 합니다</h3><p>오른쪽 <b>Milestone</b> 옆 톱니바퀴 → 묶음 고르기. 묶음 자체는 Issues 탭 왼쪽의 <b>Milestones</b>에서 이름과 기한을 정해 만듭니다.</p>
-<p>오른쪽 Milestone 칸에 진행률이 나옵니다. 지금은 <b>100% complete</b>: 묶음에 든 이슈 다섯 개가 모두 닫혔다는 뜻입니다. 이 묶음은 v1.0.0 출시와 함께 닫혔습니다(14번 화면).</p>
+<p>타임라인 첫 줄 <q><span lang="en">added this to the v1.0</span> 오픈 <span lang="en">milestone</span></q>입니다. <b>마일스톤</b>은 목표와 기한을 공유하는 이슈 묶음으로, 여기서는 "오픈에 필요한 모든 것"입니다.</p>
+<h3>이렇게 합니다</h3><p>오른쪽 <b><span lang="en">Milestone</span></b> 옆 톱니바퀴 → 묶음 고르기. 묶음 자체는 <span lang="en">Issues</span> 탭 왼쪽의 <b><span lang="en">Milestones</span></b>에서 이름과 기한을 정해 만듭니다.</p>
+<p>오른쪽 <span lang="en">Milestone</span> 칸에 진행률이 나옵니다. 지금은 <b>100% <span lang="en">complete</span></b>: 묶음에 든 이슈 다섯 개가 모두 닫혔다는 뜻입니다. 이 묶음은 <span lang="en">v1.0.0</span> 출시와 함께 닫혔습니다(14번 화면).</p>
 </div></article>
-<article id="c1-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/milestones?state=closed"><span class="n">8</span><span class="cap">마일스톤 목록</span></a></header><div class="shot"><img src="img/h-milestones.jpg" alt="Issues › Milestones: v1.1 연말 세일과 v1.0 오픈, 둘 다 100%" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:27.50%;top:18.33%;width:70.00%;height:29.67%"></span></div></div></div>
+<article id="c1-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/milestones?state=closed"><span class="n">8</span><span class="cap">마일스톤 목록</span></a></header><div class="shot"><img src="img/h-milestones.jpg" alt="Issues › Milestones: v1.1 연말 세일과 v1.0 오픈, 둘 다 100%" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:27.50%;top:18.33%;width:70.00%;height:29.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 마일스톤</span><p>Issues 탭 왼쪽 <b>Milestones</b> → 묶음 목록과 진행률. 로그인한 팀원은 <b>New milestone</b>로 이름·설명·기한을 정해 만듦</p></div>
+<div class="log howto" data-howto="마일스톤"><span class="when">이렇게 합니다 · 마일스톤</span><p><span lang="en">Issues</span> 탭 왼쪽 <b><span lang="en">Milestones</span></b> → 묶음 목록과 진행률. 로그인한 팀원은 <b><span lang="en">New milestone</span></b>로 이름·설명·기한을 정해 만듦</p></div>
 <h2>묶음마다 진행률이 자동으로 계산된다</h2>
 <table><tr><th>마일스톤</th><th>뜻</th></tr>
-<tr><td>v1.0 오픈 · 5/5</td><td>"하루마켓 스토어 첫 오픈". 이슈 #3을 포함한 기획 이슈 다섯 개가 모두 닫혀 100%</td></tr>
-<tr><td>v1.1 연말 세일 · 2/2</td><td>"연말 프로모션 대응". 세일 배너 요청 등 두 개</td></tr></table>
-<p>초록 막대는 이슈가 닫힐 때마다 저절로 찹니다. 누가 진행률을 계산해 보고할 필요가 없습니다. 위쪽 <b>Open 0 · Closed 2</b>는 두 묶음 모두 끝나 닫혔다는 뜻입니다.</p>
+<tr><td><span lang="en">v1.0</span> 오픈 · 5/5</td><td>"하루마켓 스토어 첫 오픈". 이슈 #3을 포함한 기획 이슈 다섯 개가 모두 닫혀 100%</td></tr>
+<tr><td><span lang="en">v1.1</span> 연말 세일 · 2/2</td><td>"연말 프로모션 대응". 세일 배너 요청 등 두 개</td></tr></table>
+<p>초록 막대는 이슈가 닫힐 때마다 저절로 찹니다. 누가 진행률을 계산해 보고할 필요가 없습니다. 위쪽 <b><span lang="en">Open 0</span> · <span lang="en">Closed 2</span></b>는 두 묶음 모두 끝나 닫혔다는 뜻입니다.</p>
 <h3>솔직하게 덧붙이면</h3>
-<p>"No due date", 즉 두 묶음 모두 기한 날짜를 정하지 않았습니다. 실제 팀이라면 오픈일과 세일 시작일(12/20)을 기한으로 넣어 두는 것이 보통입니다.</p>
+<p>"<span lang="en">No due date</span>", 즉 두 묶음 모두 기한 날짜를 정하지 않았습니다. 실제 팀이라면 오픈일과 세일 시작일(12/20)을 기한으로 넣어 두는 것이 보통입니다.</p>
 </div></article>
-<article id="c1-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">9</span><span class="cap">보드의 "할 일" 칸에 올린다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인: 보드에 추가, 할 일로 이동" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:34.33%;width:64.62%;height:12.33%"></span></div></div></div>
+<article id="c1-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">9</span><span class="cap">보드의 "할 일" 칸에 올린다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인: 보드에 추가, 할 일로 이동" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:34.33%;width:64.62%;height:12.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 8:47</span><p><b>박준호</b> · 프로젝트 보드 "하루마켓 스토어" › Status</p><p>카드를 보드에 올리고 상태를 "할 일"로 둠</p></div>
+<div class="log" data-who="박준호" data-where="프로젝트 보드 &quot;하루마켓 스토어&quot; › Status" data-when="12월 5일 오전 8:47"><span class="when">12월 5일 오전 8:47</span><p><b>박준호</b> · 프로젝트 보드 "하루마켓 스토어" › <span lang="en">Status</span></p><p>카드를 보드에 올리고 상태를 "할 일"로 둠</p></div>
 <h2>프로젝트 보드에 카드를 붙인다</h2>
 <table><tr><th>화면 원문</th><th>무슨 일</th></tr>
-<tr><td><q>added this to 하루마켓 스토어</q></td><td>팀의 <b>프로젝트 보드</b>에 카드를 올렸습니다. 보드는 팀 전체의 할 일을 상태별(할 일 / 진행 중 / 완료)로 모아 보는 곳입니다.</td></tr>
-<tr><td><q>moved this to 할 일</q></td><td>아직 시작 전이라는 표시입니다.</td></tr></table>
-<h3>이렇게 합니다</h3><p>오른쪽 <b>Projects</b> 옆 톱니바퀴 → 보드 고르기, 그다음 <b>Status</b>에서 칸 고르기. 보드 화면에서 카드를 직접 옮겨도 됩니다.</p>
+<tr><td><q><span lang="en">added this to</span> 하루마켓 스토어</q></td><td>팀의 <b>프로젝트 보드</b>에 카드를 올렸습니다. 보드는 팀 전체의 할 일을 상태별(할 일 / 진행 중 / 완료)로 모아 보는 곳입니다.</td></tr>
+<tr><td><q><span lang="en">moved this to</span> 할 일</q></td><td>아직 시작 전이라는 표시입니다.</td></tr></table>
+<h3>이렇게 합니다</h3><p>오른쪽 <b><span lang="en">Projects</span></b> 옆 톱니바퀴 → 보드 고르기, 그다음 <b><span lang="en">Status</span></b>에서 칸 고르기. 보드 화면에서 카드를 직접 옮겨도 됩니다.</p>
 <p>여기까지가 이슈를 만든 그 순간에 한꺼번에 남은 기록입니다. 이제 카드는 누군가 손대기를 기다립니다.</p>
 </div></article>
-<article id="c1-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">10</span><span class="cap">"Closes #3"로 이슈와 PR을 잇는다</span></a></header><div class="shot"><img src="img/2-2.jpg" alt="PR #9 본문의 관련 이슈: Closes #3" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.38%;top:28.33%;width:52.50%;height:10.00%"></span></div></div></div>
+<article id="c1-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">10</span><span class="cap">"<span lang="en">Closes</span> #3"로 이슈와 <span lang="en">PR</span>을 잇는다</span></a></header><div class="shot"><img src="img/2-2.jpg" alt="PR #9 본문의 관련 이슈: Closes #3" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.38%;top:28.33%;width:52.50%;height:10.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 연결</span><p>PR 본문에 <b>Closes #이슈번호</b> (또는 Fixes #번호)라고 한 줄 쓰기. 버그 수정에는 Fixes를 씁니다.</p></div>
+<div class="log howto" data-howto="연결"><span class="when">이렇게 합니다 · 연결</span><p><span lang="en">PR</span> 본문에 <b><span lang="en">Closes</span> #이슈번호</b> (또는 <span lang="en">Fixes</span> #번호)라고 한 줄 쓰기. 버그 수정에는 <span lang="en">Fixes</span>를 씁니다.</p></div>
 <h2>한 줄이 이슈와 코드를 묶는다</h2>
-<p>박준호가 연 PR #9의 본문입니다. <b>관련 이슈</b> 아래 <code>Closes #3</code> 한 줄이 이 코스의 핵심 장치입니다.</p>
+<p>박준호가 연 <span lang="en">PR</span> #9의 본문입니다. <b>관련 이슈</b> 아래 <code>Closes #3</code> 한 줄이 이 코스의 핵심 장치입니다.</p>
 <table><tr><th>이 한 줄 때문에</th><th>생기는 일</th></tr>
-<tr><td>PR을 여는 순간</td><td>이슈 #3에 PR #9가 연결되어 보입니다(Development 칸).</td></tr>
-<tr><td>PR이 머지되는 순간</td><td>이슈 #3이 저절로 닫힙니다.</td></tr></table>
-<p>팀의 PR 양식에 "관련 이슈" 칸이 미리 들어 있어서 이 줄을 빼먹기 어렵습니다. 이 화면은 코스 ②에서 PR #9를 다룰 때 다시 나옵니다.</p>
+<tr><td><span lang="en">PR</span>을 여는 순간</td><td>이슈 #3에 <span lang="en">PR</span> #9가 연결되어 보입니다(<span lang="en">Development</span> 칸).</td></tr>
+<tr><td><span lang="en">PR</span>이 머지되는 순간</td><td>이슈 #3이 저절로 닫힙니다.</td></tr></table>
+<p>팀의 <span lang="en">PR</span> 양식에 "관련 이슈" 칸이 미리 들어 있어서 이 줄을 빼먹기 어렵습니다. 이 화면은 코스 ②에서 <span lang="en">PR</span> #9를 다룰 때 다시 나옵니다.</p>
 </div></article>
-<article id="c1-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">11</span><span class="cap">작업이 시작된다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인: 할 일에서 진행 중으로 이동, 오른쪽 Development의 PR" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:47.00%;width:64.62%;height:5.67%"></span></div></div></div>
+<article id="c1-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">11</span><span class="cap">작업이 시작된다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인: 할 일에서 진행 중으로 이동, 오른쪽 Development의 PR" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:47.00%;width:64.62%;height:5.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:04</span><p><b>박준호</b> · Pull requests › PR #9 › 본문 "Closes #3"</p><p>CI·배포 코드를 커밋 두 개로 올리고 PR #9를 엶. 이슈 #3과 자동으로 연결되고, 보드 카드가 "진행 중"으로 이동</p></div>
-<h2>PR이 올라오면 카드가 움직인다</h2>
-<p>이슈를 만든 지 17분 뒤, 박준호가 실제 코드를 담은 <b>PR #9</b>를 열었습니다. PR 본문에 <code>Closes #3</code>이라고 적었기 때문에 GitHub가 둘을 연결합니다.</p>
+<div class="log" data-who="박준호" data-where="Pull requests › PR #9 › 본문 &quot;Closes #3&quot;" data-when="12월 5일 오전 9:04"><span class="when">12월 5일 오전 9:04</span><p><b>박준호</b> · <span lang="en">Pull requests</span> › <span lang="en">PR</span> #9 › 본문 "<span lang="en">Closes</span> #3"</p><p><span lang="en">CI</span>·배포 코드를 커밋 두 개로 올리고 <span lang="en">PR</span> #9를 엶. 이슈 #3과 자동으로 연결되고, 보드 카드가 "진행 중"으로 이동</p></div>
+<h2><span lang="en">PR</span>이 올라오면 카드가 움직인다</h2>
+<p>이슈를 만든 지 17분 뒤, 박준호가 실제 코드를 담은 <b><span lang="en">PR</span> #9</b>를 열었습니다. <span lang="en">PR</span> 본문에 <code>Closes #3</code>이라고 적었기 때문에 <span lang="en">GitHub</span>가 둘을 연결합니다.</p>
 <table><tr><th>화면 원문</th><th>무슨 일</th></tr>
-<tr><td><q>moved this from 할 일 to 진행 중</q></td><td>보드에서 카드가 진행 중 칸으로 갔습니다.</td></tr></table>
-<p>로그인하면 이 줄 바로 위에 <q>mentioned this … #9</q> 줄이 하나 더 보입니다. 같은 연결은 오른쪽 아래 <b>Development</b> 칸에서도 볼 수 있습니다.</p>
-<p>PR #9 안에서 일어난 리뷰와 수정은 코스 ②에서 따라갑니다.</p>
+<tr><td><q><span lang="en">moved this from</span> 할 일 <span lang="en">to</span> 진행 중</q></td><td>보드에서 카드가 진행 중 칸으로 갔습니다.</td></tr></table>
+<p>로그인하면 이 줄 바로 위에 <q><span lang="en">mentioned this</span> … #9</q> 줄이 하나 더 보입니다. 같은 연결은 오른쪽 아래 <b><span lang="en">Development</span></b> 칸에서도 볼 수 있습니다.</p>
+<p><span lang="en">PR</span> #9 안에서 일어난 리뷰와 수정은 코스 ②에서 따라갑니다.</p>
 </div></article>
-<article id="c1-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">12</span><span class="cap">PR이 머지되고 이슈가 저절로 닫힌다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인: closed this as completed in #9" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:55.00%;width:64.62%;height:6.33%"></span></div></div></div>
+<article id="c1-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">12</span><span class="cap"><span lang="en">PR</span>이 머지되고 이슈가 저절로 닫힌다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인: closed this as completed in #9" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:55.00%;width:64.62%;height:6.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:08</span><p><b>GitHub (자동)</b> · 이슈 #3 › 상태와 타임라인</p><p>PR #9가 머지되자 "Closes #3"에 따라 이슈를 완료로 닫음. 제목 아래 배지가 Done으로 바뀜</p></div>
+<div class="log" data-who="GitHub (자동)" data-where="이슈 #3 › 상태와 타임라인" data-when="12월 5일 오전 9:08"><span class="when">12월 5일 오전 9:08</span><p><b><span lang="en">GitHub</span> (자동)</b> · 이슈 #3 › 상태와 타임라인</p><p><span lang="en">PR</span> #9가 머지되자 "<span lang="en">Closes</span> #3"에 따라 이슈를 완료로 닫음. 제목 아래 배지가 <span lang="en">Done</span>으로 바뀜</p></div>
 <h2>아무도 손으로 닫지 않았다</h2>
-<p><q>closed this as completed in #9</q>. 이서연의 리뷰와 승인을 거쳐 PR #9가 본 코드에 합쳐지는(<b>머지</b>) 순간, GitHub가 이 이슈를 스스로 닫았습니다. 그래서 이슈는 코드가 실제로 들어가지 않으면 완료로 표시될 수 없습니다.</p>
+<p><q><span lang="en">closed this as completed in</span> #9</q>. 이서연의 리뷰와 승인을 거쳐 <span lang="en">PR</span> #9가 <span lang="en">main</span>에 <b>머지</b>되는 순간, <span lang="en">GitHub</span>가 이 이슈를 스스로 닫았습니다. 그래서 이슈는 코드가 실제로 들어가지 않으면 완료로 표시될 수 없습니다.</p>
 <h3>솔직하게 덧붙이면</h3>
-<p>이슈 본문의 완료 조건 체크박스 다섯 개는 지금도 비어 있습니다. 일은 PR #9에서 끝났지만, 아무도 돌아와 체크하지 않았습니다. GitHub도 자동으로 체크해 주지 않습니다. 실제 팀에서도 흔한 일입니다. 체크하는 방법은 간단합니다. 쓰기 권한이 있는 팀원이 이슈 본문의 체크박스를 눌러 체크하면 됩니다.</p>
+<p>이슈 본문의 완료 조건 체크박스 다섯 개는 지금도 비어 있습니다. 일은 <span lang="en">PR</span> #9에서 끝났지만, 아무도 돌아와 체크하지 않았습니다. <span lang="en">GitHub</span>도 자동으로 체크해 주지 않습니다. 실제 팀에서도 흔한 일입니다. 체크하는 방법은 간단합니다. 쓰기 권한이 있는 팀원이 이슈 본문의 체크박스를 눌러 체크하면 됩니다.</p>
 </div></article>
-<article id="c1-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">13</span><span class="cap">보드의 "완료" 칸으로</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인 마지막 줄: 진행 중에서 완료로 이동" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:63.33%;width:64.62%;height:6.00%"></span></div></div></div>
+<article id="c1-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">13</span><span class="cap">보드의 "완료" 칸으로</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 타임라인 마지막 줄: 진행 중에서 완료로 이동" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:63.33%;width:64.62%;height:6.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:08</span><p><b>박준호</b> · 프로젝트 보드 "하루마켓 스토어" › Status</p><p>이슈가 닫히자 카드를 "완료"로 옮김</p></div>
+<div class="log" data-who="박준호" data-where="프로젝트 보드 &quot;하루마켓 스토어&quot; › Status" data-when="12월 5일 오전 9:08"><span class="when">12월 5일 오전 9:08</span><p><b>박준호</b> · 프로젝트 보드 "하루마켓 스토어" › <span lang="en">Status</span></p><p>이슈가 닫히자 카드를 "완료"로 옮김</p></div>
 <h2>할 일 → 진행 중 → 완료</h2>
-<p><q>moved this from 진행 중 to 완료</q>. 이슈가 닫힌 같은 순간에 보드에서도 완료 칸으로 갔습니다. 오른쪽 <b>Projects</b> 칸의 Status도 "완료"입니다.</p>
+<p><q><span lang="en">moved this from</span> 진행 중 <span lang="en">to</span> 완료</q>. 이슈가 닫힌 같은 순간에 보드에서도 완료 칸으로 갔습니다. 오른쪽 <b><span lang="en">Projects</span></b> 칸의 <span lang="en">Status</span>도 "완료"입니다.</p>
 <p>21분 사이에 카드가 세 칸을 지나갔습니다. 팀장이나 고객이 보드만 보면 어떤 일이 어디까지 왔는지 알 수 있고, 아무도 진행 보고서를 따로 쓰지 않았습니다.</p>
 </div></article>
-<article id="c1-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">14</span><span class="cap">오픈 버전에 담긴다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 오른쪽 아래 Development 칸: PR #9와 v1.0.0" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:69.50%;top:53.67%;width:27.75%;height:13.33%"></span></div></div></div>
+<article id="c1-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">14</span><span class="cap">오픈 버전에 담긴다</span></a></header><div class="shot"><img src="img/1-2.jpg" alt="이슈 #3 오른쪽 아래 Development 칸: PR #9와 v1.0.0" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:69.50%;top:53.67%;width:27.75%;height:13.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 6일 오전 4:28</span><p><b>박준호</b> · Releases › v1.0.0 "하루마켓 스토어 오픈"</p><p>오픈 버전 v1.0.0을 발행하고 마일스톤 "v1.0 오픈"을 닫음(이슈 5개 중 5개 완료)</p></div>
+<div class="log" data-who="박준호" data-where="Releases › v1.0.0 &quot;하루마켓 스토어 오픈&quot;" data-when="12월 6일 오전 4:28"><span class="when">12월 6일 오전 4:28</span><p><b>박준호</b> · <span lang="en">Releases</span> › <span lang="en">v1.0.0</span> "하루마켓 스토어 오픈"</p><p>오픈 버전 <span lang="en">v1.0.0</span>을 발행하고 마일스톤 "<span lang="en">v1.0</span> 오픈"을 닫음(이슈 5개 중 5개 완료)</p></div>
 <h2>할 일 카드에서 코드와 출시 버전까지</h2>
-<p>오른쪽 아래 <b>Development</b> 칸에는 이 이슈를 닫은 PR과, 그 코드가 담겨 실제로 출시된 <b>v1.0.0</b>이 함께 보입니다.</p>
+<p>오른쪽 아래 <b><span lang="en">Development</span></b> 칸에는 이 이슈를 닫은 <span lang="en">PR</span>과, 그 코드가 담겨 실제로 출시된 <b><span lang="en">v1.0.0</span></b>이 함께 보입니다.</p>
 <p>이슈 #3에서 시작한 "관문"은 그날 밤 다른 기능 넷과 함께 오픈 버전으로 묶여 나갔습니다. 거꾸로, 실제 사이트의 어떤 코드든 이 연결을 따라 "왜 생겼는지"까지 거슬러 올라갈 수 있습니다.</p>
 </div></article>
-<article id="c1-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/users/convexky/projects/1"><span class="n">15</span><span class="cap">프로젝트 보드</span></a></header><div class="shot"><img src="img/10-board.jpg" alt="하루마켓 스토어 프로젝트 보드: 이슈 11개의 제목, 담당자, 상태" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:0.00%;top:26.67%;width:100.00%;height:58.33%"></span></div></div></div>
+<article id="c1-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/users/convexky/projects/1"><span class="n">15</span><span class="cap">프로젝트 보드</span></a></header><div class="shot"><img src="img/10-board.jpg" alt="하루마켓 스토어 프로젝트 보드: 이슈 11개의 제목, 담당자, 상태" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:0.00%;top:26.67%;width:100.00%;height:58.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 6일 현재</span><p><b>박준호 · 이서연</b> · 프로젝트 보드 "하루마켓 스토어"</p><p>이틀 동안 이슈 11개가 같은 길(할 일 → 진행 중 → 완료)을 지나감. #21만 남아 있음</p></div>
+<div class="log" data-who="박준호 · 이서연" data-where="프로젝트 보드 &quot;하루마켓 스토어&quot;" data-when="12월 6일 현재"><span class="when">12월 6일 현재</span><p><b>박준호 · 이서연</b> · 프로젝트 보드 "하루마켓 스토어"</p><p>이틀 동안 이슈 11개가 같은 길(할 일 → 진행 중 → 완료)을 지나감. #21만 남아 있음</p></div>
 <h2>팀 전체의 할 일이 한 표에</h2>
 <p>이슈 #3의 사이드바나 타임라인에서 <b>하루마켓 스토어</b>를 누르면 열립니다. 첫 줄이 방금 따라온 이슈 #3입니다.</p>
-<p><b>Title</b>은 이슈 제목, <b>Assignees</b>는 담당자, <b>Status</b>는 지금 상태입니다. 열한 개 중 열 개가 "완료"이고, #21 하나만 "할 일"입니다. #21은 대표님이 직접 이어서 해 보실 수 있도록 남겨 둔 과제입니다.</p>
-<div class="take"><p><b>코스 ①의 핵심.</b> 이슈를 만들고, 맡고, 분류하고, 보드에 올리고, PR이 머지되면 저절로 닫히고, 출시 버전에 담깁니다. 각 단계가 누가 언제 했는지와 함께 자동으로 남았습니다.</p></div>
+<p><b><span lang="en">Title</span></b>은 이슈 제목, <b><span lang="en">Assignees</span></b>는 담당자, <b><span lang="en">Status</span></b>는 지금 상태입니다. 열한 개 중 열 개가 "완료"이고, #21 하나만 "할 일"입니다. #21은 대표님이 직접 이어서 해 보실 수 있도록 남겨 둔 과제입니다.</p>
+<div class="take"><p><b>코스 ①의 핵심.</b> 이슈를 만들고, 맡고, 분류하고, 보드에 올리고, <span lang="en">PR</span>이 머지되면 저절로 닫히고, 출시 버전에 담깁니다. 각 단계가 누가 언제 했는지와 함께 자동으로 남았습니다.</p></div>
 </div></article>
 </main>
-<div class="endnav"><button data-course="c0" >← 코스 0-3 둘러보기 안내</button><button data-course="c2" >코스 ② PR #9 →</button></div>
+<div class="endnav"><button data-course="c0" >← 코스 0-3 둘러보기 안내</button><button data-course="c2" >코스 ② <span lang="en">PR</span> #9 →</button></div>
 </section>
 <section class="course" id="c2" hidden>
-<div class="chead"><h2>코스 ② PR #9</h2><p>코드 변경이 리뷰를 거쳐 본 코드에 들어가기까지 · <a href="https://github.com/convexky/harumarket-store/pull/9">PR #9 열기</a> · 화면은 2026년 12월 6일 촬영</p><div class="story"><p><b>상황.</b> 코스 ①에서 박준호가 맡은 일, "코드를 자동으로 검사하고 승인 후에만 배포하는 관문"을 실제로 만드는 단계입니다. 박준호는 <code>infra/ci-pipeline</code>이라는 작업 갈래를 따로 만들어 본 코드는 건드리지 않고 작업했습니다. 커밋 두 개로 자동 검사 장치와 승인형 배포 장치를 만들고, 배포 서비스가 멋대로 바로 배포하던 기능은 꺼 버렸습니다.</p>
+<div class="chead"><h2>코스 ② <span lang="en">PR</span> #9</h2><p>코드 변경이 리뷰를 거쳐 본 코드에 들어가기까지 · <a href="https://github.com/convexky/harumarket-store/pull/9"><span lang="en">PR</span> #9 열기</a> · 화면은 2026년 12월 6일 촬영</p><div class="story"><p><b>상황.</b> 코스 ①에서 박준호가 맡은 일, "코드를 자동으로 검사하고 승인 후에만 배포하는 관문"을 실제로 만드는 단계입니다. 박준호는 <code>infra/ci-pipeline</code>이라는 작업 갈래를 따로 만들어 본 코드는 건드리지 않고 작업했습니다. 커밋 두 개로 자동 검사 장치와 승인형 배포 장치를 만들고, 배포 서비스가 멋대로 바로 배포하던 기능은 꺼 버렸습니다.</p>
 <p><b>문제 제기.</b> 관문을 만드는 코드도 관문을 통과해야 합니다. 박준호는 이서연에게 리뷰를 요청했고, 이서연은 두 군데를 짚었습니다. 하나는 "최신 버전을 그때그때 쓰라"는 설정. 이대로면 어느 날 아무것도 안 바꿨는데 검사가 갑자기 깨질 수 있다는 지적이었습니다. 다른 하나는 질문. "운영 배포 승인자가 휴가 가면 급한 배포는 어떻게 하죠?"</p>
-<p><b>해결.</b> 박준호는 같은 PR에 커밋을 하나 더 올려 버전을 고정했고, 승인은 당분간 자신이 맡으며 기록이 배포마다 남는다고 답했습니다. 이서연은 반영된 것을 확인하고 승인했고, 자동 검사도 모두 초록불. 박준호가 머지하자 코스 ①의 이슈 #3이 자동으로 닫혔습니다. 그리고 박준호는 곧바로 본 코드 보호 규칙을 켰습니다. 이때부터 이 리포의 모든 코드는 동료 1명의 승인과 방금 만든 자동 검사(CI)를 통과해야 main에 들어갈 수 있습니다. 리포 주인인 박준호 자신도 예외가 아닙니다. 첫 커밋부터 머지까지 걸린 시간은 약 5분. 개발자 역할을 AI 에이전트가 맡아서 빠를 뿐, 사람 팀이라면 하루쯤 걸리는 일을 같은 절차로 밟았습니다.</p>
-<p class="next">이제 개발팀이 코드 변경 하나를 GitHub에서 어떻게 올리고, 리뷰하고, 합쳤는지 살펴봅니다.</p></div></div>
-<nav class="jump" aria-label="화면으로 이동"><div><button data-go="c2-s1">1 작업 갈래에서 커밋 두 개</button><button data-go="c2-s2">2 PR을 여는 방법: New pull request</button><button data-go="c2-s3">3 PR 양식</button><button data-go="c2-s4">4 PR #9를 연다</button><button data-go="c2-s5">5 본문에 적은 것</button><button data-go="c2-s6">6 이서연에게 리뷰를 요청한다</button><button data-go="c2-s7">7 미리보기 사이트가 생긴다</button><button data-go="c2-s8">8 자동 검사가 돈다</button><button data-go="c2-s9">9 이서연의 리뷰</button><button data-go="c2-s10">10 줄 코멘트를 다는 방법</button><button data-go="c2-s11">11 두 번째 줄 코멘트: 질문</button><button data-go="c2-s12">12 고치고, 답한다</button><button data-go="c2-s13">13 승인</button><button data-go="c2-s14">14 머지</button><button data-go="c2-s15">15 결과: 커밋 세 개</button></div></nav>
-<main><article id="c2-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">1</span><span class="cap">작업 갈래에서 커밋 두 개</span></a></header><div class="shot"><img src="img/2-3.jpg" alt="PR #9 타임라인: 박준호의 커밋 두 개" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.75%;top:32.50%;width:55.25%;height:11.83%"></span></div></div></div>
+<p><b>해결.</b> 박준호는 같은 <span lang="en">PR</span>에 커밋을 하나 더 올려 버전을 고정했고, 승인은 당분간 자신이 맡으며 기록이 배포마다 남는다고 답했습니다. 이서연은 반영된 것을 확인하고 승인했고, 자동 검사도 모두 초록불. 박준호가 머지하자 코스 ①의 이슈 #3이 자동으로 닫혔습니다. 그리고 박준호는 곧바로 본 코드 보호 규칙을 켰습니다. 이때부터 이 리포의 모든 코드는 동료 1명의 승인과 방금 만든 자동 검사(<span lang="en">CI</span>)를 통과해야 <span lang="en">main</span>에 들어갈 수 있습니다. 리포 주인인 박준호 자신도 예외가 아닙니다. 첫 커밋부터 머지까지 걸린 시간은 약 5분. 개발자 역할을 <span lang="en">AI</span> 에이전트가 맡아서 빠를 뿐, 사람 팀이라면 하루쯤 걸리는 일을 같은 절차로 밟았습니다.</p>
+<p class="next">이제 개발팀이 코드 변경 하나를 <span lang="en">GitHub</span>에서 어떻게 올리고, 리뷰하고, 합쳤는지 살펴봅니다.</p></div></div>
+<nav class="jump" aria-label="화면으로 이동"><div><button data-go="c2-s1">1 작업 갈래에서 커밋 두 개</button><button data-go="c2-s2">2 <span lang="en">PR</span>을 여는 방법: <span lang="en">New pull request</span></button><button data-go="c2-s3">3 <span lang="en">PR</span> 양식</button><button data-go="c2-s4">4 <span lang="en">PR</span> #9를 연다</button><button data-go="c2-s5">5 본문에 적은 것</button><button data-go="c2-s6">6 이서연에게 리뷰를 요청한다</button><button data-go="c2-s7">7 미리보기 사이트가 생긴다</button><button data-go="c2-s8">8 자동 검사가 돈다</button><button data-go="c2-s9">9 이서연의 리뷰</button><button data-go="c2-s10">10 줄 코멘트를 다는 방법</button><button data-go="c2-s11">11 두 번째 줄 코멘트: 질문</button><button data-go="c2-s12">12 고치고, 답한다</button><button data-go="c2-s13">13 승인</button><button data-go="c2-s14">14 머지</button><button data-go="c2-s15">15 결과: 커밋 세 개</button></div></nav>
+<main><article id="c2-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">1</span><span class="cap">작업 갈래에서 커밋 두 개</span></a></header><div class="shot"><img src="img/2-3.jpg" alt="PR #9 타임라인: 박준호의 커밋 두 개" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:8.75%;top:32.50%;width:55.25%;height:11.83%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:03–9:04</span><p><b>박준호</b> · 브랜치 infra/ci-pipeline › 커밋</p><p>"ci: CI 워크플로 추가", "ci: 운영 배포 워크플로 추가" 두 커밋을 올림</p></div>
+<div class="log" data-who="박준호" data-where="브랜치 infra/ci-pipeline › 커밋" data-when="12월 5일 오전 9:03–9:04"><span class="when">12월 5일 오전 9:03–9:04</span><p><b>박준호</b> · 브랜치 <span lang="en">infra/ci-pipeline</span> › 커밋</p><p>"<span lang="en">ci: CI</span> 워크플로 추가", "<span lang="en">ci:</span> 운영 배포 워크플로 추가" 두 커밋을 올림</p></div>
 <h2>본 코드는 건드리지 않고 따로 작업한다</h2>
-<p>박준호는 <b>main</b>(실제 사이트가 만들어지는 본 코드)에서 갈래를 하나 떼어 <b>infra/ci-pipeline</b>이라는 <b>브랜치</b>를 만들고, 거기서 작업했습니다. 이름 앞의 infra/는 설비 작업이라는 팀 규칙입니다.</p>
+<p>박준호는 <b><span lang="en">main</span></b>(실제 사이트가 만들어지는 본 코드)에서 갈래를 하나 떼어 <b><span lang="en">infra/ci-pipeline</span></b>이라는 <b>브랜치</b>를 만들고, 거기서 작업했습니다. 이름 앞의 <span lang="en">infra/</span>는 설비 작업이라는 팀 규칙입니다.</p>
 <p>그 브랜치에 커밋 두 개를 올렸습니다. 30초 간격입니다.</p>
 <table><tr><th>커밋</th><th>바꾼 것</th></tr>
-<tr><td>ci: CI 워크플로 추가</td><td>코드를 올릴 때마다 규칙 검사, 타입 검사, 테스트, 빌드를 자동으로 돌리는 장치</td></tr>
-<tr><td>ci: 운영 배포 워크플로 추가</td><td>main에 머지된 뒤 승인을 받아야 실제 사이트에 배포하는 장치</td></tr></table>
-<p>오른쪽의 초록 ✓와 고유 번호(cd09420, 8f12843)는 각 커밋의 자동 검사 통과 표시와 커밋 번호입니다.</p>
-<h3>이렇게 합니다</h3><p>브랜치와 커밋은 보통 개발자 컴퓨터(또는 Claude Code)에서 만들고 GitHub에 올립니다. GitHub 화면에서 파일을 직접 고쳐 커밋할 수도 있습니다.</p>
+<tr><td><span lang="en">ci: CI</span> 워크플로 추가</td><td>코드를 올릴 때마다 규칙 검사, 타입 검사, 테스트, 빌드를 자동으로 돌리는 장치</td></tr>
+<tr><td><span lang="en">ci:</span> 운영 배포 워크플로 추가</td><td><span lang="en">main</span>에 머지된 뒤 승인을 받아야 실제 사이트에 배포하는 장치</td></tr></table>
+<p>오른쪽의 초록 ✓와 고유 번호(<span lang="en">cd09420</span>, 8f12843)는 각 커밋의 자동 검사 통과 표시와 커밋 번호입니다.</p>
+<h3>이렇게 합니다</h3><p>브랜치와 커밋은 보통 개발자 컴퓨터(또는 <span lang="en">Claude Code</span>)에서 만들고 <span lang="en">GitHub</span>에 올립니다. <span lang="en">GitHub</span> 화면에서 파일을 직접 고쳐 커밋할 수도 있습니다.</p>
 </div></article>
-<article id="c2-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pulls?q=is%3Apr+is%3Aclosed"><span class="n">2</span><span class="cap">PR을 여는 방법: New pull request</span></a></header><div class="shot"><img src="img/h-pulls.jpg" alt="Pull requests 탭 목록과 New pull request 버튼" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:84.00%;top:24.67%;width:14.00%;height:4.67%"></span></div></div></div>
+<article id="c2-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pulls?q=is%3Apr+is%3Aclosed"><span class="n">2</span><span class="cap"><span lang="en">PR</span>을 여는 방법: <span lang="en">New pull request</span></span></a></header><div class="shot"><img src="img/h-pulls.jpg" alt="Pull requests 탭 목록과 New pull request 버튼" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:84.00%;top:24.67%;width:14.00%;height:4.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 1/2</span><p>맨 위 <b>Pull requests</b> 탭 → 오른쪽 위 <b>New pull request</b> → 합칠 브랜치(infra/ci-pipeline → main) 고르기</p></div>
-<h2>PR은 Pull requests 탭에서</h2>
-<p>브랜치를 올리면 GitHub가 "이 브랜치로 PR을 만들겠느냐"는 안내도 띄워 줍니다. 로그인한 팀원만 PR을 열 수 있습니다.</p>
+<div class="log howto" data-howto="1/2"><span class="when">이렇게 합니다 · 1/2</span><p>맨 위 <b><span lang="en">Pull requests</span></b> 탭 → 오른쪽 위 <b><span lang="en">New pull request</span></b> → 합칠 브랜치(<span lang="en">infra/ci-pipeline</span> → <span lang="en">main</span>) 고르기</p></div>
+<h2><span lang="en">PR</span>은 <span lang="en">Pull requests</span> 탭에서</h2>
+<p>브랜치를 올리면 <span lang="en">GitHub</span>가 "이 브랜치로 <span lang="en">PR</span>을 만들겠느냐"는 안내도 띄워 줍니다. 로그인한 팀원만 <span lang="en">PR</span>을 열 수 있습니다.</p>
 <h3>목록 읽는 법</h3>
 <table><tr><th>화면 항목</th><th>뜻</th></tr>
-<tr><td>Open 0 · Closed 18</td><td>검토 중인 PR 0개, 끝난 PR 18개</td></tr>
-<tr><td>보라색 아이콘</td><td>머지(합쳐짐) 완료. 닫기만 하고 머지하지 않은 PR은 빨간 아이콘입니다.</td></tr>
-<tr><td>Approved · ✓ 4/4</td><td>승인을 받았고, 자동 검사 4개가 모두 통과했다는 뜻</td></tr>
-<tr><td>Owner · Collaborator</td><td>작성자가 리포 소유자(박준호)인지 협업자(이서연)인지</td></tr></table>
-<p>PR #9는 이 목록을 아래로 내리면 나옵니다.</p>
+<tr><td><span lang="en">Open 0</span> · <span lang="en">Closed 18</span></td><td>검토 중인 <span lang="en">PR 0</span>개, 끝난 <span lang="en">PR 18</span>개</td></tr>
+<tr><td>보라색 아이콘</td><td>머지(합쳐짐) 완료. 닫기만 하고 머지하지 않은 <span lang="en">PR</span>은 빨간 아이콘입니다.</td></tr>
+<tr><td><span lang="en">Approved</span> · ✓ 4/4</td><td>승인을 받았고, 자동 검사 4개가 모두 통과했다는 뜻</td></tr>
+<tr><td><span lang="en">Owner</span> · <span lang="en">Collaborator</span></td><td>작성자가 리포 소유자(박준호)인지 협업자(이서연)인지</td></tr></table>
+<p><span lang="en">PR</span> #9는 이 목록을 아래로 내리면 나옵니다.</p>
 </div></article>
-<article id="c2-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/.github/pull_request_template.md"><span class="n">3</span><span class="cap">PR 양식</span></a></header><div class="shot"><img src="img/h-prtemplate.jpg" alt="PR 양식 파일: 변경 내용, 관련 이슈, 확인 방법, 리뷰 지적 반영" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:53.00%;width:59.50%;height:47.00%"></span></div></div></div>
+<article id="c2-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/.github/pull_request_template.md"><span class="n">3</span><span class="cap"><span lang="en">PR</span> 양식</span></a></header><div class="shot"><img src="img/h-prtemplate.jpg" alt="PR 양식 파일: 변경 내용, 관련 이슈, 확인 방법, 리뷰 지적 반영" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:53.00%;width:59.50%;height:47.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 2/2</span><p>New pull request를 누르면 본문에 이 양식이 미리 채워짐 → 칸을 채우고, 오른쪽 <b>Reviewers</b>에서 리뷰어를 고른 뒤 <b>Create pull request</b></p></div>
-<h2>PR 본문도 양식이 있다</h2>
+<div class="log howto" data-howto="2/2"><span class="when">이렇게 합니다 · 2/2</span><p><span lang="en">New pull request</span>를 누르면 본문에 이 양식이 미리 채워짐 → 칸을 채우고, 오른쪽 <b><span lang="en">Reviewers</span></b>에서 리뷰어를 고른 뒤 <b><span lang="en">Create pull request</span></b></p></div>
+<h2><span lang="en">PR</span> 본문도 양식이 있다</h2>
 <table><tr><th>칸</th><th>적는 것</th></tr>
 <tr><td>변경 내용</td><td>무엇을 왜 바꿨는지</td></tr>
 <tr><td>관련 이슈</td><td><code>Closes #번호</code>. 머지되면 그 이슈가 저절로 닫힙니다(코스 ①).</td></tr>
 <tr><td>확인 방법</td><td>리뷰어가 확인할 목록. 자동 검사 통과, 미리보기 사이트에서 화면 확인</td></tr>
 <tr><td>리뷰 지적 반영</td><td>변경 요청을 받았을 때 지적마다 어떻게 고쳤는지</td></tr></table>
-<p>마지막 칸 "리뷰 지적 반영"은 PR #9 때는 없었습니다. 하루 뒤 리뷰 실수를 겪고 나서 생긴 칸입니다(코스 ⑦).</p>
+<p>마지막 칸 "리뷰 지적 반영"은 <span lang="en">PR</span> #9 때는 없었습니다. 하루 뒤 리뷰 실수를 겪고 나서 생긴 칸입니다(코스 ⑦).</p>
 </div></article>
-<article id="c2-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">4</span><span class="cap">PR #9를 연다</span></a></header><div class="shot"><img src="img/2-1.jpg" alt="PR #9 위쪽: 제목, 브랜치 정보, 네 개의 탭, 본문" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:30.00%;width:95.00%;height:13.00%"></span></div></div></div>
+<article id="c2-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">4</span><span class="cap"><span lang="en">PR</span> #9를 연다</span></a></header><div class="shot"><img src="img/2-1.jpg" alt="PR #9 위쪽: 제목, 브랜치 정보, 네 개의 탭, 본문" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:30.00%;width:95.00%;height:13.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:04</span><p><b>박준호</b> · Pull requests › New pull request › PR #9</p><p>infra/ci-pipeline을 main에 합쳐 달라는 PR #9 "ci: CI 파이프라인과 운영 배포 워크플로 구성"을 엶</p></div>
-<h2>PR은 "검토한 뒤 합쳐 주세요"라는 요청서</h2>
-<p>제목 아래 <q>convexky merged 3 commits into main from infra/ci-pipeline</q>은 지금 상태입니다. 처음 열었을 때는 커밋이 두 개였고, 상태도 초록색 <b>Open</b>이었습니다. 리뷰 중에 커밋이 하나 늘었습니다(12번 화면).</p>
+<div class="log" data-who="박준호" data-where="Pull requests › New pull request › PR #9" data-when="12월 5일 오전 9:04"><span class="when">12월 5일 오전 9:04</span><p><b>박준호</b> · <span lang="en">Pull requests</span> › <span lang="en">New pull request</span> › <span lang="en">PR</span> #9</p><p><span lang="en">infra/ci-pipeline</span>을 <span lang="en">main</span>에 합쳐 달라는 <span lang="en">PR</span> #9 "<span lang="en">ci: CI</span> 파이프라인과 운영 배포 워크플로 구성"을 엶</p></div>
+<h2><span lang="en">PR</span>은 "검토한 뒤 합쳐 주세요"라는 요청서</h2>
+<p>제목 아래 <q><span lang="en">convexky merged 3 commits into main from infra/ci-pipeline</span></q>은 지금 상태입니다. 처음 열었을 때는 커밋이 두 개였고, 상태도 초록색 <b><span lang="en">Open</span></b>이었습니다. 리뷰 중에 커밋이 하나 늘었습니다(12번 화면).</p>
 <h3>네 개의 탭</h3>
 <table><tr><th>탭</th><th>보이는 것</th></tr>
-<tr><td>Conversation</td><td>본문, 리뷰, 코멘트가 시간 순서로 쌓입니다. 이 코스 대부분은 여기서 봅니다.</td></tr>
-<tr><td>Commits</td><td>이 PR에 들어간 커밋 목록 (15번 화면)</td></tr>
-<tr><td>Checks</td><td>자동 검사 결과 (8번 화면)</td></tr>
-<tr><td>Files changed</td><td>실제로 바뀐 코드 (10번 화면). 오른쪽 <b>+91</b>은 91줄이 추가되었다는 뜻입니다.</td></tr></table>
+<tr><td><span lang="en">Conversation</span></td><td>본문, 리뷰, 코멘트가 시간 순서로 쌓입니다. 이 코스 대부분은 여기서 봅니다.</td></tr>
+<tr><td><span lang="en">Commits</span></td><td>이 <span lang="en">PR</span>에 들어간 커밋 목록 (15번 화면)</td></tr>
+<tr><td><span lang="en">Checks</span></td><td>자동 검사 결과 (8번 화면)</td></tr>
+<tr><td><span lang="en">Files changed</span></td><td>실제로 바뀐 코드 (10번 화면). 오른쪽 <b>+91</b>은 91줄이 추가되었다는 뜻입니다.</td></tr></table>
 </div></article>
-<article id="c2-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">5</span><span class="cap">본문에 적은 것</span></a></header><div class="shot"><img src="img/2-2.jpg" alt="PR 본문: 관련 이슈 Closes #3, 확인 방법 체크박스, 쉽게 말하면" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.38%;top:28.33%;width:52.50%;height:32.50%"></span></div></div></div>
+<article id="c2-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">5</span><span class="cap">본문에 적은 것</span></a></header><div class="shot"><img src="img/2-2.jpg" alt="PR 본문: 관련 이슈 Closes #3, 확인 방법 체크박스, 쉽게 말하면" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.38%;top:28.33%;width:52.50%;height:32.50%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:04</span><p><b>박준호</b> · PR #9 › 본문</p><p>양식에 따라 변경 내용, Closes #3, 확인 방법 세 가지를 적음. 이 순간 이슈 #3에 PR이 연결되고 보드 카드가 "진행 중"으로 감</p></div>
+<div class="log" data-who="박준호" data-where="PR #9 › 본문" data-when="12월 5일 오전 9:04"><span class="when">12월 5일 오전 9:04</span><p><b>박준호</b> · <span lang="en">PR</span> #9 › 본문</p><p>양식에 따라 변경 내용, <span lang="en">Closes</span> #3, 확인 방법 세 가지를 적음. 이 순간 이슈 #3에 <span lang="en">PR</span>이 연결되고 보드 카드가 "진행 중"으로 감</p></div>
 <h2>무엇을 바꿨고, 어떻게 확인하는가</h2>
-<h3>관련 이슈: Closes #3</h3>
+<h3>관련 이슈: <span lang="en">Closes</span> #3</h3>
 <p>이 한 줄로 코스 ①의 이슈 #3과 이어졌습니다. 머지되면 이슈 #3이 닫힙니다.</p>
 <h3>확인 방법</h3>
 <p>리뷰어에게 확인해 달라는 세 가지: 자동 검사가 도는지, 미리보기 사이트가 생기는지, 머지 후 운영 배포가 승인을 기다리는지.</p>
 <h3>📘 쉽게 말하면</h3>
 <p>개발을 하지 않는 독자를 위해 나중에 덧붙인 설명입니다.</p>
 </div></article>
-<article id="c2-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">6</span><span class="cap">이서연에게 리뷰를 요청한다</span></a></header><div class="shot"><img src="img/2-3.jpg" alt="PR #9 타임라인: requested a review from seoyeon-lee-bot" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.75%;top:47.33%;width:55.25%;height:5.67%"></span></div></div></div>
+<article id="c2-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">6</span><span class="cap">이서연에게 리뷰를 요청한다</span></a></header><div class="shot"><img src="img/2-3.jpg" alt="PR #9 타임라인: requested a review from seoyeon-lee-bot" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.75%;top:47.33%;width:55.25%;height:5.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:04</span><p><b>박준호</b> · PR #9 › 오른쪽 사이드바 › Reviewers</p><p>이서연을 리뷰어로 지정. 타임라인에 "requested a review"로 남음</p></div>
+<div class="log" data-who="박준호" data-where="PR #9 › 오른쪽 사이드바 › Reviewers" data-when="12월 5일 오전 9:04"><span class="when">12월 5일 오전 9:04</span><p><b>박준호</b> · <span lang="en">PR</span> #9 › 오른쪽 사이드바 › <span lang="en">Reviewers</span></p><p>이서연을 리뷰어로 지정. 타임라인에 "<span lang="en">requested a review</span>"로 남음</p></div>
 <h2>이 리포는 동료 1명의 승인 없이는 합칠 수 없다</h2>
-<p><q>convexky requested a review from seoyeon-lee-bot</q>. 박준호가 이서연에게 검토를 부탁했습니다. 이서연의 화면에는 "리뷰 요청이 왔다"는 알림이 뜹니다.</p>
-<h3>이렇게 합니다</h3><p>PR 화면 오른쪽 <b>Reviewers</b> 옆 톱니바퀴 → 사람 고르기. 리뷰를 마치면 그 이름 옆에 결과(승인 ✓ 등)가 표시됩니다(4번 화면 오른쪽 위).</p>
+<p><q><span lang="en">convexky requested a review from seoyeon-lee-bot</span></q>. 박준호가 이서연에게 검토를 부탁했습니다. 이서연의 화면에는 "리뷰 요청이 왔다"는 알림이 뜹니다.</p>
+<h3>이렇게 합니다</h3><p><span lang="en">PR</span> 화면 오른쪽 <b><span lang="en">Reviewers</span></b> 옆 톱니바퀴 → 사람 고르기. 리뷰를 마치면 그 이름 옆에 결과(승인 ✓ 등)가 표시됩니다(4번 화면 오른쪽 위).</p>
 </div></article>
-<article id="c2-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">7</span><span class="cap">미리보기 사이트가 생긴다</span></a></header><div class="shot"><img src="img/2-3.jpg" alt="Vercel 봇의 미리보기 표: harumarket-store, Ready, Preview" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.50%;top:56.33%;width:54.75%;height:26.00%"></span></div></div></div>
+<article id="c2-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">7</span><span class="cap">미리보기 사이트가 생긴다</span></a></header><div class="shot"><img src="img/2-3.jpg" alt="Vercel 봇의 미리보기 표: harumarket-store, Ready, Preview" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.50%;top:56.33%;width:54.75%;height:26.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:04</span><p><b>vercel[bot] (자동)</b> · PR #9 › Conversation › 코멘트</p><p>이 PR의 코드로 미리보기 사이트를 만들고 상태 표를 남김</p></div>
+<div class="log" data-who="vercel[bot] (자동)" data-where="PR #9 › Conversation › 코멘트" data-when="12월 5일 오전 9:04"><span class="when">12월 5일 오전 9:04</span><p><b><span lang="en">vercel</span>[<span lang="en">bot</span>] (자동)</b> · <span lang="en">PR</span> #9 › <span lang="en">Conversation</span> › 코멘트</p><p>이 <span lang="en">PR</span>의 코드로 미리보기 사이트를 만들고 상태 표를 남김</p></div>
 <h2>합치기 전에 실제 화면을 볼 수 있다</h2>
-<p>PR이 열리자 배포 서비스 Vercel이 자동으로 코멘트를 남겼습니다. 이 PR의 코드만으로 만든 임시 사이트입니다.</p>
+<p><span lang="en">PR</span>이 열리자 배포 서비스 <span lang="en">Vercel</span>이 자동으로 코멘트를 남겼습니다. 이 <span lang="en">PR</span>의 코드만으로 만든 임시 사이트입니다.</p>
 <table><tr><th>화면 항목</th><th>뜻</th></tr>
-<tr><td>Ready</td><td>미리보기 사이트가 준비되었다</td></tr>
-<tr><td>Preview</td><td>누르면 그 사이트가 열린다</td></tr>
-<tr><td>Updated</td><td>마지막으로 갱신된 때. 커밋이 올라올 때마다 새로 만들어집니다.</td></tr></table>
+<tr><td><span lang="en">Ready</span></td><td>미리보기 사이트가 준비되었다</td></tr>
+<tr><td><span lang="en">Preview</span></td><td>누르면 그 사이트가 열린다</td></tr>
+<tr><td><span lang="en">Updated</span></td><td>마지막으로 갱신된 때. 커밋이 올라올 때마다 새로 만들어집니다.</td></tr></table>
 <p>도구가 쓴 원문이라 영어 그대로 두고, 한국어 안내 코멘트를 따로 달았습니다. 고객사에게 결과를 미리 보여 줄 때도 이 주소를 씁니다(코스 ④).</p>
 </div></article>
-<article id="c2-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/checks"><span class="n">8</span><span class="cap">자동 검사가 돈다</span></a></header><div class="shot"><img src="img/2-9.jpg" alt="Checks 탭: Vercel 미리보기 코멘트와 CI의 lint · typecheck · test · build" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.12%;top:65.83%;width:31.38%;height:14.50%"></span></div></div></div>
+<article id="c2-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/checks"><span class="n">8</span><span class="cap">자동 검사가 돈다</span></a></header><div class="shot"><img src="img/2-9.jpg" alt="Checks 탭: Vercel 미리보기 코멘트와 CI의 lint · typecheck · test · build" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.12%;top:65.83%;width:31.38%;height:14.50%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:04–9:07</span><p><b>GitHub Actions (자동)</b> · PR #9 › Checks 탭</p><p>커밋이 올라올 때마다 CI(lint · typecheck · test · build)가 돌고 통과</p></div>
-<h2>방금 만든 검사가, 바로 이 PR에서 처음 돌았다</h2>
-<p>박준호가 만든 자동 검사 장치가 자기 자신이 담긴 PR에서 첫 시험을 치렀습니다. 결과는 모두 초록불.</p>
+<div class="log" data-who="GitHub Actions (자동)" data-where="PR #9 › Checks 탭" data-when="12월 5일 오전 9:04–9:07"><span class="when">12월 5일 오전 9:04–9:07</span><p><b><span lang="en">GitHub Actions</span> (자동)</b> · <span lang="en">PR</span> #9 › <span lang="en">Checks</span> 탭</p><p>커밋이 올라올 때마다 <span lang="en">CI</span>(<span lang="en">lint</span> · <span lang="en">typecheck</span> · <span lang="en">test</span> · <span lang="en">build</span>)가 돌고 통과</p></div>
+<h2>방금 만든 검사가, 바로 이 <span lang="en">PR</span>에서 처음 돌았다</h2>
+<p>박준호가 만든 자동 검사 장치가 자기 자신이 담긴 <span lang="en">PR</span>에서 첫 시험을 치렀습니다. 결과는 모두 초록불.</p>
 <table><tr><th>검사</th><th>하는 일</th></tr>
-<tr><td>lint</td><td>코드 작성 규칙 검사</td></tr>
-<tr><td>typecheck</td><td>데이터 종류가 맞게 쓰였는지 검사</td></tr>
-<tr><td>test</td><td>자동 테스트 실행</td></tr>
-<tr><td>build</td><td>실제 사이트로 만들어지는지 확인</td></tr></table>
-<h3>이렇게 합니다</h3><p>PR의 <b>Checks</b> 탭 → 왼쪽 CI 그룹을 눌러 펼치면 검사 이름이 보이고, 누르면 실행 기록이 나옵니다. 이 검사는 PR #9가 머지된 직후 <b>머지 필수 조건</b>이 되었습니다(14번 화면).</p>
+<tr><td><span lang="en">lint</span></td><td>코드 작성 규칙 검사</td></tr>
+<tr><td><span lang="en">typecheck</span></td><td>데이터 종류가 맞게 쓰였는지 검사</td></tr>
+<tr><td><span lang="en">test</span></td><td>자동 테스트 실행</td></tr>
+<tr><td><span lang="en">build</span></td><td>실제 사이트로 만들어지는지 확인</td></tr></table>
+<h3>이렇게 합니다</h3><p><span lang="en">PR</span>의 <b><span lang="en">Checks</span></b> 탭 → 왼쪽 <span lang="en">CI</span> 그룹을 눌러 펼치면 검사 이름이 보이고, 누르면 실행 기록이 나옵니다. 이 검사는 <span lang="en">PR</span> #9가 머지된 직후 <b>머지 필수 조건</b>이 되었습니다(14번 화면).</p>
 </div></article>
-<article id="c2-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">9</span><span class="cap">이서연의 리뷰</span></a></header><div class="shot"><img src="img/2-4.jpg" alt="이서연의 리뷰 총평과 ci.yml의 줄 코멘트" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:12.50%;top:66.67%;width:50.75%;height:33.00%"></span></div></div></div>
+<article id="c2-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">9</span><span class="cap">이서연의 리뷰</span></a></header><div class="shot"><img src="img/2-4.jpg" alt="이서연의 리뷰 총평과 ci.yml의 줄 코멘트" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:12.50%;top:66.67%;width:50.75%;height:33.00%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:06</span><p><b>이서연</b> · PR #9 › Files changed › ci.yml 28번 줄 + 리뷰 총평</p><p>잘된 점을 먼저 말하고, node-version: lts/* 줄에 "버전을 고정하자"는 줄 코멘트를 남김. 결론은 의견(Comment)</p></div>
+<div class="log" data-who="이서연" data-where="PR #9 › Files changed › ci.yml 28번 줄 + 리뷰 총평" data-when="12월 5일 오전 9:06"><span class="when">12월 5일 오전 9:06</span><p><b>이서연</b> · <span lang="en">PR</span> #9 › <span lang="en">Files changed</span> › <span lang="en">ci.yml 28</span>번 줄 + 리뷰 총평</p><p>잘된 점을 먼저 말하고, <span lang="en">node-version: lts/*</span> 줄에 "버전을 고정하자"는 줄 코멘트를 남김. 결론은 의견(<span lang="en">Comment</span>)</p></div>
 <h2>리뷰는 코드의 정확한 줄에 달린다</h2>
 <p>리뷰 요청 2분 뒤, 이서연이 리뷰를 남겼습니다.</p>
-<h3>총평</h3><p>"CI와 운영 배포를 분리하고 … 깔끔하게 구성해 주셨어요." 제안 하나와 질문 하나를 남겼다고 요약합니다.</p>
-<h3>보라색 테두리: 줄 코멘트</h3><p>초록 줄은 이 PR에서 새로 추가된 코드입니다. <code>node-version: lts/*</code>는 "그때그때 최신 버전을 쓰라"는 설정이라, 새 버전이 나오는 날 코드를 하나도 안 바꿨는데 검사가 깨질 수 있다는 지적입니다.</p>
-<p><b>Outdated</b> 표시는 이 줄이 나중에 수정되어 지금 코드와는 다르다는 뜻입니다. 제안이 반영되었다는 신호입니다.</p>
+<h3>총평</h3><p>"<span lang="en">CI</span>와 운영 배포를 분리하고 … 깔끔하게 구성해 주셨어요." 제안 하나와 질문 하나를 남겼다고 요약합니다.</p>
+<h3>보라색 테두리: 줄 코멘트</h3><p>초록 줄은 이 <span lang="en">PR</span>에서 새로 추가된 코드입니다. <code>node-version: lts/*</code>는 "그때그때 최신 버전을 쓰라"는 설정이라, 새 버전이 나오는 날 코드를 하나도 안 바꿨는데 검사가 깨질 수 있다는 지적입니다.</p>
+<p><b><span lang="en">Outdated</span></b> 표시는 이 줄이 나중에 수정되어 지금 코드와는 다르다는 뜻입니다. 제안이 반영되었다는 신호입니다.</p>
 </div></article>
-<article id="c2-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/files"><span class="n">10</span><span class="cap">줄 코멘트를 다는 방법</span></a></header><div class="shot"><img src="img/2-10.jpg" alt="Files changed 탭: 바뀐 파일 목록과 ci.yml의 줄들" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.50%;top:56.67%;width:63.50%;height:43.33%"></span></div></div></div>
+<article id="c2-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/files"><span class="n">10</span><span class="cap">줄 코멘트를 다는 방법</span></a></header><div class="shot"><img src="img/2-10.jpg" alt="Files changed 탭: 바뀐 파일 목록과 ci.yml의 줄들" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.50%;top:56.67%;width:63.50%;height:43.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log howto"><span class="when">이렇게 합니다 · 리뷰</span><p>PR의 <b>Files changed</b> 탭 → 줄 번호 위에 마우스를 올리면 나오는 <b>+</b> 누르기 → 코멘트 쓰기 → 다 보고 나서 오른쪽 위 <b>Review changes</b>에서 결론 고르기</p></div>
+<div class="log howto" data-howto="리뷰"><span class="when">이렇게 합니다 · 리뷰</span><p><span lang="en">PR</span>의 <b><span lang="en">Files changed</span></b> 탭 → 줄 번호 위에 마우스를 올리면 나오는 <b>+</b> 누르기 → 코멘트 쓰기 → 다 보고 나서 오른쪽 위 <b><span lang="en">Review changes</span></b>에서 결론 고르기</p></div>
 <h2>리뷰어는 여기서 한 줄씩 읽는다</h2>
-<p>Files changed 탭은 PR이 바꾼 코드 전체입니다. 초록 줄은 추가, 빨간 줄은 삭제입니다. <code>#</code>으로 시작하는 한국어 줄은 코드 설명(주석)입니다.</p>
+<p><span lang="en">Files changed</span> 탭은 <span lang="en">PR</span>이 바꾼 코드 전체입니다. 초록 줄은 추가, 빨간 줄은 삭제입니다. <code>#</code>으로 시작하는 한국어 줄은 코드 설명(주석)입니다.</p>
 <h3>리뷰 결론 세 가지</h3>
 <table><tr><th>결론</th><th>뜻</th></tr>
-<tr><td>Comment (의견)</td><td>제안과 질문만 남김. 머지를 막지 않음</td></tr>
-<tr><td>Approve (승인)</td><td>머지해도 좋다</td></tr>
-<tr><td>Request changes (변경 요청)</td><td>고치기 전에는 머지하지 말라. 머지 버튼이 막힘</td></tr></table>
-<p>이서연은 이번에 <b>Comment</b>를 골랐습니다. 큰 문제는 아니고 개선 제안이었기 때문입니다.</p>
+<tr><td><span lang="en">Comment</span> (의견)</td><td>제안과 질문만 남김. 머지를 막지 않음</td></tr>
+<tr><td><span lang="en">Approve</span> (승인)</td><td>머지해도 좋다</td></tr>
+<tr><td><span lang="en">Request changes</span> (변경 요청)</td><td>고치기 전에는 머지하지 말라. 머지 버튼이 막힘</td></tr></table>
+<p>이서연은 이번에 <b><span lang="en">Comment</span></b>를 골랐습니다. 큰 문제는 아니고 개선 제안이었기 때문입니다.</p>
 </div></article>
-<article id="c2-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">11</span><span class="cap">두 번째 줄 코멘트: 질문</span></a></header><div class="shot"><img src="img/2-5.jpg" alt="운영 배포 파일의 production 줄에 달린 승인자 질문" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:12.50%;top:64.17%;width:50.75%;height:35.50%"></span></div></div></div>
+<article id="c2-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">11</span><span class="cap">두 번째 줄 코멘트: 질문</span></a></header><div class="shot"><img src="img/2-5.jpg" alt="운영 배포 파일의 production 줄에 달린 승인자 질문" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:12.50%;top:64.17%;width:50.75%;height:35.50%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:06</span><p><b>이서연</b> · PR #9 › Files changed › deploy-production.yml 24번 줄</p><p>"production 승인자는 누구이고, 그 사람이 휴가면 급한 배포는 어떻게 하나요?"라는 질문을 남김</p></div>
+<div class="log" data-who="이서연" data-where="PR #9 › Files changed › deploy-production.yml 24번 줄" data-when="12월 5일 오전 9:06"><span class="when">12월 5일 오전 9:06</span><p><b>이서연</b> · <span lang="en">PR</span> #9 › <span lang="en">Files changed</span> › <span lang="en">deploy-production.yml 24</span>번 줄</p><p>"<span lang="en">production</span> 승인자는 누구이고, 그 사람이 휴가면 급한 배포는 어떻게 하나요?"라는 질문을 남김</p></div>
 <h2>리뷰는 지적만이 아니라 질문도 한다</h2>
 <p>같은 리뷰 안에 들어 있는 두 번째 줄 코멘트입니다. 운영 배포 파일의 <code>environment: name: production</code> 줄에 달았습니다.</p>
 <h3>왜 중요한가</h3>
 <p>승인자가 한 명뿐이면 그 사람이 자리를 비웠을 때 급한 수정도 내보낼 수 없습니다. 코드 자체보다 <b>운영 절차</b>를 묻는 실무적인 질문입니다.</p>
 </div></article>
-<article id="c2-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">12</span><span class="cap">고치고, 답한다</span></a></header><div class="shot"><img src="img/2-6.jpg" alt="새 커밋 ci: Node 버전을 .nvmrc로 통일과 박준호의 답변" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.75%;top:58.33%;width:55.25%;height:28.33%"></span></div></div></div>
+<article id="c2-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">12</span><span class="cap">고치고, 답한다</span></a></header><div class="shot"><img src="img/2-6.jpg" alt="새 커밋 ci: Node 버전을 .nvmrc로 통일과 박준호의 답변" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.75%;top:58.33%;width:55.25%;height:28.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:07</span><p><b>박준호</b> · 브랜치 infra/ci-pipeline › 커밋, PR #9 › Conversation › 코멘트</p><p>버전을 .nvmrc 파일에 고정하는 커밋을 추가하고, "승인자는 당분간 제가 맡고 기록은 배포마다 남는다"고 답함</p></div>
-<h2>새 PR이 아니라 같은 PR에 커밋을 더한다</h2>
+<div class="log" data-who="박준호" data-where="브랜치 infra/ci-pipeline › 커밋, PR #9 › Conversation › 코멘트" data-when="12월 5일 오전 9:07"><span class="when">12월 5일 오전 9:07</span><p><b>박준호</b> · 브랜치 <span lang="en">infra/ci-pipeline</span> › 커밋, <span lang="en">PR</span> #9 › <span lang="en">Conversation</span> › 코멘트</p><p>버전을 .<span lang="en">nvmrc</span> 파일에 고정하는 커밋을 추가하고, "승인자는 당분간 제가 맡고 기록은 배포마다 남는다"고 답함</p></div>
+<h2>새 <span lang="en">PR</span>이 아니라 같은 <span lang="en">PR</span>에 커밋을 더한다</h2>
 <table><tr><th>화면 원문</th><th>무슨 일</th></tr>
-<tr><td><q>ci: Node 버전을 .nvmrc로 통일</q></td><td>제안대로 버전을 파일에 고정. 같은 브랜치에 올리면 PR에 자동으로 붙고, 자동 검사와 미리보기도 다시 돕니다.</td></tr>
+<tr><td><q><span lang="en">ci: Node</span> 버전을 .<span lang="en">nvmrc</span>로 통일</q></td><td>제안대로 버전을 파일에 고정. 같은 브랜치에 올리면 <span lang="en">PR</span>에 자동으로 붙고, 자동 검사와 미리보기도 다시 돕니다.</td></tr>
 <tr><td>박준호의 코멘트</td><td>제안 반영을 알리고, 질문에 답했습니다.</td></tr></table>
 <p>그래서 지적 → 수정 → 답변이 한 화면에 순서대로 남습니다. 리뷰 1분 뒤의 일입니다.</p>
 </div></article>
-<article id="c2-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">13</span><span class="cap">승인</span></a></header><div class="shot"><img src="img/2-7.jpg" alt="이서연의 승인: approved these changes" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:45.33%;width:61.25%;height:36.67%"></span></div></div></div>
+<article id="c2-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">13</span><span class="cap">승인</span></a></header><div class="shot"><img src="img/2-7.jpg" alt="이서연의 승인: approved these changes" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:45.33%;width:61.25%;height:36.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:08</span><p><b>이서연</b> · PR #9 › Review changes › Approve</p><p>반영을 확인하고 승인 ("반영 확인했습니다! 승인할게요")</p></div>
+<div class="log" data-who="이서연" data-where="PR #9 › Review changes › Approve" data-when="12월 5일 오전 9:08"><span class="when">12월 5일 오전 9:08</span><p><b>이서연</b> · <span lang="en">PR</span> #9 › <span lang="en">Review changes</span> › <span lang="en">Approve</span></p><p>반영을 확인하고 승인 ("반영 확인했습니다! 승인할게요")</p></div>
 <h2>지적이 반영된 것을 보고 승인한다</h2>
-<p><q>seoyeon-lee-bot approved these changes</q>. 초록 체크 아이콘이 승인 표시입니다. 이 리포는 승인 1명이 있어야 머지할 수 있습니다.</p>
-<p>이서연은 새 커밋에서 버전이 고정된 것을 보고 승인했습니다. 이 "지적이 실제로 고쳐졌는지 확인한 뒤 승인"이 다른 PR에서 빠졌을 때 무슨 일이 생겼는지는 코스 ⑦에서 봅니다.</p>
+<p><q><span lang="en">seoyeon-lee-bot approved these changes</span></q>. 초록 체크 아이콘이 승인 표시입니다. 이 리포는 승인 1명이 있어야 머지할 수 있습니다.</p>
+<p>이서연은 새 커밋에서 버전이 고정된 것을 보고 승인했습니다. 이 "지적이 실제로 고쳐졌는지 확인한 뒤 승인"이 다른 <span lang="en">PR</span>에서 빠졌을 때 무슨 일이 생겼는지는 코스 ⑦에서 봅니다.</p>
 </div></article>
-<article id="c2-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">14</span><span class="cap">머지</span></a></header><div class="shot"><img src="img/2-7.jpg" alt="박준호의 머지: merged commit into main, 3 checks passed" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:84.33%;width:61.25%;height:8.33%"></span></div></div></div>
+<article id="c2-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">14</span><span class="cap">머지</span></a></header><div class="shot"><img src="img/2-7.jpg" alt="박준호의 머지: merged commit into main, 3 checks passed" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:84.33%;width:61.25%;height:8.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:08</span><p><b>박준호</b> · PR #9 › Merge 버튼</p><p>PR을 main에 합침(머지). 작업 브랜치는 삭제. 이슈 #3이 자동으로 닫힘</p></div>
+<div class="log" data-who="박준호" data-where="PR #9 › Merge 버튼" data-when="12월 5일 오전 9:08"><span class="when">12월 5일 오전 9:08</span><p><b>박준호</b> · <span lang="en">PR</span> #9 › <span lang="en">Merge</span> 버튼</p><p><span lang="en">PR</span>을 <span lang="en">main</span>에 합침(머지). 작업 브랜치는 삭제. 이슈 #3이 자동으로 닫힘</p></div>
 <h2>승인 1명 + 자동 검사 통과 = 머지</h2>
 <table><tr><th>화면 원문</th><th>무슨 일</th></tr>
-<tr><td><q>convexky merged commit b753955 into main</q></td><td>main에 머지되었습니다. 승인 2초 뒤입니다.</td></tr>
-<tr><td><q>3 checks passed</q></td><td>머지 시점에 검사 3개가 모두 통과한 상태. Checks 탭(8번 화면)에는 2개만 보이는데, 나머지 하나는 Vercel의 "미리보기 배포 완료" 표시라 Checks 탭이 아니라 커밋 옆 ✓에 들어 있습니다.</td></tr>
-<tr><td><q>deleted the infra/ci-pipeline branch</q></td><td>(바로 아래 줄) 다 쓴 작업 갈래를 정리. 기록은 PR에 그대로 남습니다.</td></tr></table>
-<h3>머지 직후: 본 코드 보호 규칙</h3><p>머지가 끝나자 박준호는 리포 <b>Settings › Branches</b>에서 main 보호 규칙을 켰습니다. "승인 1명 + CI 통과 없이는 머지 불가, 리포 소유자도 예외 없음". 이 설정 화면은 공개되지 않아 스크린샷이 없습니다. 지금 필수 검사인 QA(e2e)는 그때는 없었고, 코스 ⑤의 장애 뒤에 추가되었습니다.</p>
-<h3>이렇게 합니다</h3><p>조건이 갖춰지면 PR 아래쪽에 초록색 <b>Merge</b> 버튼이 켜집니다. 승인이나 검사가 모자라면 버튼이 막혀 있습니다. 이미 머지된 PR이라 지금은 버튼 대신 이 기록이 보입니다.</p>
+<tr><td><q><span lang="en">convexky merged commit b753955 into main</span></q></td><td><span lang="en">main</span>에 머지되었습니다. 승인 2초 뒤입니다.</td></tr>
+<tr><td><q>3 <span lang="en">checks passed</span></q></td><td>머지 시점에 검사 3개가 모두 통과한 상태. <span lang="en">Checks</span> 탭(8번 화면)에는 2개만 보이는데, 나머지 하나는 <span lang="en">Vercel</span>의 "미리보기 배포 완료" 표시라 <span lang="en">Checks</span> 탭이 아니라 커밋 옆 ✓에 들어 있습니다.</td></tr>
+<tr><td><q><span lang="en">deleted the infra/ci-pipeline branch</span></q></td><td>(바로 아래 줄) 다 쓴 작업 갈래를 정리. 기록은 <span lang="en">PR</span>에 그대로 남습니다.</td></tr></table>
+<h3>머지 직후: 본 코드 보호 규칙</h3><p>머지가 끝나자 박준호는 리포 <b><span lang="en">Settings</span> › <span lang="en">Branches</span></b>에서 <span lang="en">main</span> 보호 규칙을 켰습니다. "승인 1명 + <span lang="en">CI</span> 통과 없이는 머지 불가, 리포 소유자도 예외 없음". 이 설정 화면은 공개되지 않아 스크린샷이 없습니다. 지금 필수 검사인 <span lang="en">QA</span>(<span lang="en">e2e</span>)는 그때는 없었고, 코스 ⑤의 장애 뒤에 추가되었습니다.</p>
+<h3>이렇게 합니다</h3><p>조건이 갖춰지면 <span lang="en">PR</span> 아래쪽에 초록색 <b><span lang="en">Merge</span></b> 버튼이 켜집니다. 승인이나 검사가 모자라면 버튼이 막혀 있습니다. 이미 머지된 <span lang="en">PR</span>이라 지금은 버튼 대신 이 기록이 보입니다.</p>
 </div></article>
-<article id="c2-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/commits"><span class="n">15</span><span class="cap">결과: 커밋 세 개</span></a></header><div class="shot"><img src="img/2-8.jpg" alt="Commits 탭: 커밋 세 개와 각 커밋의 검사 결과" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:6.88%;top:49.67%;width:90.12%;height:27.33%"></span></div></div></div>
+<article id="c2-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/commits"><span class="n">15</span><span class="cap">결과: 커밋 세 개</span></a></header><div class="shot"><img src="img/2-8.jpg" alt="Commits 탭: 커밋 세 개와 각 커밋의 검사 결과" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:6.88%;top:49.67%;width:90.12%;height:27.33%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
-<div class="log"><span class="when">12월 5일 오전 9:03–9:08</span><p><b>박준호 · 이서연</b> · PR #9 › Commits 탭</p><p>커밋 3개, 리뷰 2번(의견·승인), 자동 검사 통과, 머지까지 약 5분</p></div>
+<div class="log" data-who="박준호 · 이서연" data-where="PR #9 › Commits 탭" data-when="12월 5일 오전 9:03–9:08"><span class="when">12월 5일 오전 9:03–9:08</span><p><b>박준호 · 이서연</b> · <span lang="en">PR</span> #9 › <span lang="en">Commits</span> 탭</p><p>커밋 3개, 리뷰 2번(의견·승인), 자동 검사 통과, 머지까지 약 5분</p></div>
 <h2>커밋 하나하나가 기록으로 남는다</h2>
-<p>이 PR에 들어간 커밋 세 개입니다. 제목만 읽어도 작업과 수정의 순서가 보입니다.</p>
+<p>이 <span lang="en">PR</span>에 들어간 커밋 세 개입니다. 제목만 읽어도 작업과 수정의 순서가 보입니다.</p>
 <table><tr><th>화면 표시</th><th>뜻</th></tr>
-<tr><td>ci:</td><td>커밋 종류 (ci = 자동화 설정, feat = 새 기능, fix = 버그 수정, docs = 문서)</td></tr>
+<tr><td><span lang="en">ci:</span></td><td>커밋 종류 (<span lang="en">ci</span> = 자동화 설정, <span lang="en">feat</span> = 새 기능, <span lang="en">fix</span> = 버그 수정, <span lang="en">docs</span> = 문서)</td></tr>
 <tr><td>✓ 2/2, ✓ 3/3</td><td>그 커밋에서 돈 검사 중 통과한 수</td></tr>
-<tr><td>cd09420 등</td><td>커밋 고유 번호. 누르면 그 커밋이 바꾼 내용이 나옵니다.</td></tr></table>
-<p>첫 커밋부터 머지까지 약 5분. 개발자 역할을 AI 에이전트가 맡아서 빠를 뿐, 사람 팀이라면 하루쯤 걸리는 일을 같은 절차로 밟았습니다.</p>
-<div class="take"><p><b>코스 ②의 핵심.</b> 작업 갈래에서 커밋하고, PR을 열고, 동료가 정확한 줄에 의견을 달고, 같은 자리에서 고치고 답하고, 승인과 자동 검사를 모두 통과해야 본 코드에 들어갑니다. 누가 무엇을 왜 바꿨는지가 전부 남습니다.</p></div>
+<tr><td><span lang="en">cd09420</span> 등</td><td>커밋 고유 번호. 누르면 그 커밋이 바꾼 내용이 나옵니다.</td></tr></table>
+<p>첫 커밋부터 머지까지 약 5분. 개발자 역할을 <span lang="en">AI</span> 에이전트가 맡아서 빠를 뿐, 사람 팀이라면 하루쯤 걸리는 일을 같은 절차로 밟았습니다.</p>
+<div class="take"><p><b>코스 ②의 핵심.</b> 작업 갈래에서 커밋하고, <span lang="en">PR</span>을 열고, 동료가 정확한 줄에 의견을 달고, 같은 자리에서 고치고 답하고, 승인과 자동 검사를 모두 통과해야 본 코드에 들어갑니다. 누가 무엇을 왜 바꿨는지가 전부 남습니다.</p></div>
 </div></article>
 </main>
 <div class="endnav"><button data-course="c1" >← 코스 ① 이슈 #3</button><button data-course="" disabled> →</button></div>
 </section>
+<footer class="ver">데모 페이지 버전 <code>b6764407be</code></footer>
 <script>{
 const keys=["c0a", "c0b", "c0", "c1", "c2"];
 const show=k=>{if(!keys.includes(k))k=keys[0];for(const s of document.querySelectorAll('.course'))s.hidden=s.id!==k;
@@ -784,7 +789,7 @@ document.getElementById('next').onclick=()=>go(keys[Math.min(keys.length-1,keys.
 document.getElementById('pick').onchange=e=>go(e.target.value);
 for(const b of document.querySelectorAll('[data-course]'))b.onclick=()=>b.dataset.course&&go(b.dataset.course);
 for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{const el=document.getElementById(b.dataset.go);const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth'})};
-document.addEventListener('keydown',e=>{if(e.target.closest('select,input,textarea'))return;if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click()});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,input,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click()});
 {const k=location.hash.slice(1);go(keys.includes(k)?k:keys[0])}
 }</script>
 </body>

@@ -1,0 +1,1384 @@
+{
+ "version": "b6764407be",
+ "screens": [
+  {
+   "course": "c0a",
+   "id": "c0a-s1",
+   "n": "1",
+   "title": "리포 첫 화면: 파일 목록",
+   "img": "r-top.jpg",
+   "alt": "GitHub 리포 첫 화면: 탭, 파일 목록, 최근 커밋",
+   "url": "https://github.com/convexky/harumarket-store",
+   "box": [
+    24,
+    236,
+    532,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    21
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s2",
+   "n": "2",
+   "title": "폴더 다섯 개",
+   "img": "r-top.jpg",
+   "alt": "리포 첫 화면의 폴더 다섯 개: .github, docs, e2e, public/products, src",
+   "url": "https://github.com/convexky/harumarket-store",
+   "box": [
+    26,
+    283,
+    531,
+    443
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s3",
+   "n": "3",
+   "title": "루트 파일 (1)",
+   "img": "r-top.jpg",
+   "alt": "리포 첫 화면의 파일들: .gitignore부터 eslint.config.mjs까지",
+   "url": "https://github.com/convexky/harumarket-store",
+   "box": [
+    26,
+    443,
+    531,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s4",
+   "n": "4",
+   "title": "루트 파일 (2)",
+   "img": "r-files2.jpg",
+   "alt": "리포 첫 화면의 나머지 파일들: next.config.ts부터 둘러보기.md까지",
+   "url": "https://github.com/convexky/harumarket-store",
+   "box": [
+    26,
+    245,
+    531,
+    533
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s5",
+   "n": "5",
+   "title": ".github 폴더",
+   "img": "f-github.jpg",
+   "alt": ".github 폴더 안: ISSUE_TEMPLATE, workflows, dependabot.yml, pull_request_template.md",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/.github",
+   "box": [
+    264,
+    292,
+    788,
+    422
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s6",
+   "n": "6",
+   "title": "workflows: 자동화 작업 다섯 개",
+   "img": "f-workflows.jpg",
+   "alt": "workflows 폴더의 파일 다섯 개",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/.github/workflows",
+   "box": [
+    264,
+    292,
+    788,
+    454
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s7",
+   "n": "7",
+   "title": "ISSUE_TEMPLATE: 이슈 양식",
+   "img": "f-issue.jpg",
+   "alt": "ISSUE_TEMPLATE 폴더의 양식 파일 네 개",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/.github/ISSUE_TEMPLATE",
+   "box": [
+    264,
+    292,
+    788,
+    422
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s8",
+   "n": "8",
+   "title": "e2e: 브라우저 자동 검사",
+   "img": "f-e2e.jpg",
+   "alt": "e2e 폴더의 smoke.spec.ts",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/e2e",
+   "box": [
+    264,
+    292,
+    788,
+    326
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s9",
+   "n": "9",
+   "title": "public/products: 상품 그림",
+   "img": "f-products.jpg",
+   "alt": "public/products 폴더의 상품 그림 파일들",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/public/products",
+   "box": [
+    264,
+    292,
+    788,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s10",
+   "n": "10",
+   "title": "src: 쇼핑몰 코드",
+   "img": "f-src.jpg",
+   "alt": "src 폴더 안: app, components, lib, instrumentation 파일 두 개",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/src",
+   "box": [
+    264,
+    292,
+    788,
+    454
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s11",
+   "n": "11",
+   "title": "src/app: 페이지",
+   "img": "f-app.jpg",
+   "alt": "src/app 폴더: api/checkout, cart, checkout, products/[slug], layout.tsx, page.tsx 등",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/src/app",
+   "box": [
+    264,
+    292,
+    788,
+    550
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s12",
+   "n": "12",
+   "title": "src/lib: 계산과 공용 기능",
+   "img": "f-lib.jpg",
+   "alt": "src/lib 폴더: analytics, cart, cart-display, catalog, checkout 등과 각 test 파일",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/src/lib",
+   "box": [
+    264,
+    292,
+    788,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    10,
+    16,
+    25,
+    27,
+    29
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s13",
+   "n": "13",
+   "title": "src/components: 화면 조각",
+   "img": "f-components.jpg",
+   "alt": "src/components 폴더의 화면 조각 파일 여덟 개",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/src/components",
+   "box": [
+    264,
+    292,
+    788,
+    550
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    20
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s14",
+   "n": "14",
+   "title": "리포 첫 화면: 오른쪽 정보",
+   "img": "r-top.jpg",
+   "alt": "GitHub 리포 오른쪽: About, Releases, Contributors",
+   "url": "https://github.com/convexky/harumarket-store",
+   "box": [
+    556,
+    198,
+    778,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s15",
+   "n": "15",
+   "title": "README: 리포 소개",
+   "img": "r-readme.jpg",
+   "alt": "README 첫 부분: 하루마켓 온라인 스토어 소개, 교육용 데모 안내, 둘러보기 안내 링크",
+   "url": "https://github.com/convexky/harumarket-store#readme",
+   "box": [
+    24,
+    124,
+    532,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s16",
+   "n": "16",
+   "title": "README: 팀과 기술",
+   "img": "r-stack.jpg",
+   "alt": "README의 기술 스택과 로컬에서 실행하기",
+   "url": "https://github.com/convexky/harumarket-store#readme",
+   "box": [
+    46,
+    34,
+    510,
+    214
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    32
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0a",
+   "id": "c0a-s17",
+   "n": "17",
+   "title": "README: 일하는 방식",
+   "img": "r-work.jpg",
+   "alt": "README의 일하는 방식: 이슈, 브랜치, 풀 리퀘스트, 승인 후 배포",
+   "url": "https://github.com/convexky/harumarket-store#readme",
+   "box": [
+    48,
+    178,
+    507,
+    434
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0b",
+   "id": "c0b-s1",
+   "n": "1",
+   "title": "첫 화면",
+   "img": "s-home.jpg",
+   "alt": "하루마켓 쇼핑몰 첫 화면: 연말 세일 배너와 상품 카드",
+   "url": "https://harumarket-store.vercel.app/",
+   "box": [
+    18,
+    146,
+    782,
+    282
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    8,
+    20
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0b",
+   "id": "c0b-s2",
+   "n": "2",
+   "title": "상품 상세",
+   "img": "s-detail.jpg",
+   "alt": "식기건조대 상품 상세: 가격, 할인율, 설명, 장바구니 담기 버튼",
+   "url": "https://harumarket-store.vercel.app/products/dish-rack",
+   "box": [
+    118,
+    383,
+    682,
+    553
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0b",
+   "id": "c0b-s3",
+   "n": "3",
+   "title": "장바구니",
+   "img": "s-cart.jpg",
+   "alt": "장바구니: 담은 상품, 수량 조절, 쿠폰 입력란, 금액 요약, 결제하기 버튼",
+   "url": "https://harumarket-store.vercel.app/cart",
+   "box": [
+    118,
+    246,
+    682,
+    416
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0b",
+   "id": "c0b-s4",
+   "n": "4",
+   "title": "쿠폰 적용",
+   "img": "s-coupon.jpg",
+   "alt": "WELCOME10 쿠폰 적용 후 장바구니 금액: 할인 2,690원, 결제 예정 24,210원",
+   "url": "https://harumarket-store.vercel.app/cart",
+   "box": [
+    118,
+    246,
+    682,
+    438
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    15,
+    16
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0b",
+   "id": "c0b-s5",
+   "n": "5",
+   "title": "결제 화면 (Stripe 테스트)",
+   "img": "s-stripe.jpg",
+   "alt": "Stripe 테스트 결제 화면: Sandbox 표시, 상품, WELCOME10 할인, 합계 24,210원",
+   "url": "https://harumarket-store.vercel.app/cart",
+   "box": [
+    22,
+    78,
+    348,
+    338
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    26,
+    27
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0",
+   "id": "c0-s1",
+   "n": "1",
+   "title": "안내 문서 첫 화면",
+   "img": "0-a.jpg",
+   "alt": "GitHub에 열린 둘러보기 안내 문서 첫 화면",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md",
+   "box": [
+    278,
+    310,
+    772,
+    512
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0",
+   "id": "c0-s2",
+   "n": "2",
+   "title": "누가 누구인가",
+   "img": "0-b.jpg",
+   "alt": "둘러보기 안내의 누가 누구인가 표",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#누가-누구인가",
+   "box": [
+    288,
+    212,
+    762,
+    515
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0",
+   "id": "c0-s3",
+   "n": "3",
+   "title": "꼭 필요한 용어 열 가지",
+   "img": "0-c.jpg",
+   "alt": "둘러보기 안내의 용어 표",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#꼭-필요한-용어-열-가지",
+   "box": [
+    288,
+    140,
+    762,
+    598
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0",
+   "id": "c0-s4",
+   "n": "4",
+   "title": "이 리포의 규칙",
+   "img": "0-d.jpg",
+   "alt": "둘러보기 안내의 main 브랜치 보호 규칙",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#이-리포의-규칙-main-브랜치-보호",
+   "box": [
+    288,
+    230,
+    762,
+    532
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0",
+   "id": "c0-s5",
+   "n": "5",
+   "title": "둘러보기 코스 목록",
+   "img": "0-e.jpg",
+   "alt": "둘러보기 안내의 코스 목록 ①과 ②",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#2-둘러보기-코스",
+   "box": [
+    288,
+    170,
+    762,
+    598
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c0",
+   "id": "c0-s6",
+   "n": "6",
+   "title": "알아 두면 좋은 점",
+   "img": "0-f.jpg",
+   "alt": "둘러보기 안내 3장 알아 두면 좋은 점",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#3-알아-두면-좋은-점",
+   "box": [
+    288,
+    322,
+    762,
+    588
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    24,
+    28
+   ],
+   "logs": []
+  },
+  {
+   "course": "c0",
+   "id": "c0-s7",
+   "n": "7",
+   "title": "직접 해 보기: 이슈 #21",
+   "img": "0-g.jpg",
+   "alt": "둘러보기 안내 4장 직접 해 보기",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#4-직접-해-보기-이슈-21",
+   "box": [
+    288,
+    228,
+    762,
+    542
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    21
+   ],
+   "logs": []
+  },
+  {
+   "course": "c1",
+   "id": "c1-s1",
+   "n": "1",
+   "title": "이슈를 만드는 방법: New issue",
+   "img": "h-issues.jpg",
+   "alt": "Issues 탭의 이슈 목록과 New issue 버튼",
+   "url": "https://github.com/convexky/harumarket-store/issues",
+   "box": [
+    700,
+    142,
+    788,
+    184
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [
+    3,
+    21
+   ],
+   "logs": []
+  },
+  {
+   "course": "c1",
+   "id": "c1-s2",
+   "n": "2",
+   "title": "양식을 고른다",
+   "img": "f-issue.jpg",
+   "alt": "이슈 양식 파일 세 개: 버그 리포트, 고객 요청, 기능 기획",
+   "url": "https://github.com/convexky/harumarket-store/tree/main/.github/ISSUE_TEMPLATE",
+   "box": [
+    264,
+    292,
+    788,
+    422
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [
+    3
+   ],
+   "logs": []
+  },
+  {
+   "course": "c1",
+   "id": "c1-s3",
+   "n": "3",
+   "title": "양식을 채운다",
+   "img": "h-form1.jpg",
+   "alt": "기능 기획 양식 미리보기: 목표 입력란",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/.github/ISSUE_TEMPLATE/feature-plan.yml",
+   "box": [
+    288,
+    385,
+    512,
+    560
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [
+    3
+   ],
+   "logs": []
+  },
+  {
+   "course": "c1",
+   "id": "c1-s4",
+   "n": "4",
+   "title": "이슈를 만든다",
+   "img": "1-1.jpg",
+   "alt": "이슈 #3 위쪽: 제목과 본문",
+   "url": "https://github.com/convexky/harumarket-store/issues/3",
+   "box": [
+    18,
+    138,
+    534,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3,
+    4,
+    7
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "Issues 탭 › New issue › 기능 기획 양식",
+     "when": "12월 5일 오전 8:47",
+     "start": "2026-12-05T08:47:00+09:00",
+     "end": "2026-12-05T08:47:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c1",
+   "id": "c1-s5",
+   "n": "5",
+   "title": "담당자와 라벨",
+   "img": "1-1.jpg",
+   "alt": "이슈 #3 오른쪽 사이드바의 Assignees와 Labels",
+   "url": "https://github.com/convexky/harumarket-store/issues/3",
+   "box": [
+    550,
+    222,
+    786,
+    330
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "이슈 #3 › 오른쪽 사이드바 › Assignees, Labels",
+     "when": "12월 5일 오전 8:47",
+     "start": "2026-12-05T08:47:00+09:00",
+     "end": "2026-12-05T08:47:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c1",
+   "id": "c1-s6",
+   "n": "6",
+   "title": "라벨 목록",
+   "img": "h-labels.jpg",
+   "alt": "Issues › Labels: 팀의 라벨 아홉 개와 설명",
+   "url": "https://github.com/convexky/harumarket-store/labels",
+   "box": [
+    220,
+    186,
+    780,
+    590
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [
+    3,
+    21
+   ],
+   "logs": []
+  },
+  {
+   "course": "c1",
+   "id": "c1-s7",
+   "n": "7",
+   "title": "오픈 묶음에 넣는다",
+   "img": "1-2.jpg",
+   "alt": "이슈 #3 타임라인 첫 줄과 오른쪽 Milestone",
+   "url": "https://github.com/convexky/harumarket-store/issues/3",
+   "box": [
+    18,
+    94,
+    535,
+    128
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "이슈 #3 › 오른쪽 사이드바 › Milestone",
+     "when": "12월 5일 오전 8:47",
+     "start": "2026-12-05T08:47:00+09:00",
+     "end": "2026-12-05T08:47:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c1",
+   "id": "c1-s8",
+   "n": "8",
+   "title": "마일스톤 목록",
+   "img": "h-milestones.jpg",
+   "alt": "Issues › Milestones: v1.1 연말 세일과 v1.0 오픈, 둘 다 100%",
+   "url": "https://github.com/convexky/harumarket-store/milestones?state=closed",
+   "box": [
+    220,
+    110,
+    780,
+    288
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [
+    3
+   ],
+   "logs": []
+  },
+  {
+   "course": "c1",
+   "id": "c1-s9",
+   "n": "9",
+   "title": "보드의 \"할 일\" 칸에 올린다",
+   "img": "1-2.jpg",
+   "alt": "이슈 #3 타임라인: 보드에 추가, 할 일로 이동",
+   "url": "https://github.com/convexky/harumarket-store/issues/3",
+   "box": [
+    18,
+    206,
+    535,
+    280
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "프로젝트 보드 \"하루마켓 스토어\" › Status",
+     "when": "12월 5일 오전 8:47",
+     "start": "2026-12-05T08:47:00+09:00",
+     "end": "2026-12-05T08:47:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c1",
+   "id": "c1-s10",
+   "n": "10",
+   "title": "\"Closes #3\"로 이슈와 PR을 잇는다",
+   "img": "2-2.jpg",
+   "alt": "PR #9 본문의 관련 이슈: Closes #3",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    75,
+    170,
+    495,
+    230
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [
+    3,
+    9
+   ],
+   "logs": []
+  },
+  {
+   "course": "c1",
+   "id": "c1-s11",
+   "n": "11",
+   "title": "작업이 시작된다",
+   "img": "1-2.jpg",
+   "alt": "이슈 #3 타임라인: 할 일에서 진행 중으로 이동, 오른쪽 Development의 PR",
+   "url": "https://github.com/convexky/harumarket-store/issues/3",
+   "box": [
+    18,
+    282,
+    535,
+    316
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3,
+    9
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "Pull requests › PR #9 › 본문 \"Closes #3\"",
+     "when": "12월 5일 오전 9:04",
+     "start": "2026-12-05T09:04:00+09:00",
+     "end": "2026-12-05T09:04:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c1",
+   "id": "c1-s12",
+   "n": "12",
+   "title": "PR이 머지되고 이슈가 저절로 닫힌다",
+   "img": "1-2.jpg",
+   "alt": "이슈 #3 타임라인: closed this as completed in #9",
+   "url": "https://github.com/convexky/harumarket-store/issues/3",
+   "box": [
+    18,
+    330,
+    535,
+    368
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3,
+    9
+   ],
+   "logs": [
+    {
+     "who": "GitHub (자동)",
+     "where": "이슈 #3 › 상태와 타임라인",
+     "when": "12월 5일 오전 9:08",
+     "start": "2026-12-05T09:08:00+09:00",
+     "end": "2026-12-05T09:08:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c1",
+   "id": "c1-s13",
+   "n": "13",
+   "title": "보드의 \"완료\" 칸으로",
+   "img": "1-2.jpg",
+   "alt": "이슈 #3 타임라인 마지막 줄: 진행 중에서 완료로 이동",
+   "url": "https://github.com/convexky/harumarket-store/issues/3",
+   "box": [
+    18,
+    380,
+    535,
+    416
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "프로젝트 보드 \"하루마켓 스토어\" › Status",
+     "when": "12월 5일 오전 9:08",
+     "start": "2026-12-05T09:08:00+09:00",
+     "end": "2026-12-05T09:08:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c1",
+   "id": "c1-s14",
+   "n": "14",
+   "title": "오픈 버전에 담긴다",
+   "img": "1-2.jpg",
+   "alt": "이슈 #3 오른쪽 아래 Development 칸: PR #9와 v1.0.0",
+   "url": "https://github.com/convexky/harumarket-store/issues/3",
+   "box": [
+    556,
+    322,
+    778,
+    402
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "Releases › v1.0.0 \"하루마켓 스토어 오픈\"",
+     "when": "12월 6일 오전 4:28",
+     "start": "2026-12-06T04:28:00+09:00",
+     "end": "2026-12-06T04:28:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c1",
+   "id": "c1-s15",
+   "n": "15",
+   "title": "프로젝트 보드",
+   "img": "10-board.jpg",
+   "alt": "하루마켓 스토어 프로젝트 보드: 이슈 11개의 제목, 담당자, 상태",
+   "url": "https://github.com/users/convexky/projects/1",
+   "box": [
+    0,
+    160,
+    800,
+    510
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3,
+    21
+   ],
+   "logs": [
+    {
+     "who": "박준호 · 이서연",
+     "where": "프로젝트 보드 \"하루마켓 스토어\"",
+     "when": "12월 6일 현재",
+     "start": "2026-12-06T00:00:00+09:00",
+     "end": "2026-12-06T23:59:59+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s1",
+   "n": "1",
+   "title": "작업 갈래에서 커밋 두 개",
+   "img": "2-3.jpg",
+   "alt": "PR #9 타임라인: 박준호의 커밋 두 개",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    70,
+    195,
+    512,
+    266
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "브랜치 infra/ci-pipeline › 커밋",
+     "when": "12월 5일 오전 9:03–9:04",
+     "start": "2026-12-05T09:03:00+09:00",
+     "end": "2026-12-05T09:04:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s2",
+   "n": "2",
+   "title": "PR을 여는 방법: New pull request",
+   "img": "h-pulls.jpg",
+   "alt": "Pull requests 탭 목록과 New pull request 버튼",
+   "url": "https://github.com/convexky/harumarket-store/pulls?q=is%3Apr+is%3Aclosed",
+   "box": [
+    672,
+    148,
+    784,
+    176
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [
+    9
+   ],
+   "logs": []
+  },
+  {
+   "course": "c2",
+   "id": "c2-s3",
+   "n": "3",
+   "title": "PR 양식",
+   "img": "h-prtemplate.jpg",
+   "alt": "PR 양식 파일: 변경 내용, 관련 이슈, 확인 방법, 리뷰 지적 반영",
+   "url": "https://github.com/convexky/harumarket-store/blob/main/.github/pull_request_template.md",
+   "box": [
+    288,
+    318,
+    764,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [
+    9
+   ],
+   "logs": []
+  },
+  {
+   "course": "c2",
+   "id": "c2-s4",
+   "n": "4",
+   "title": "PR #9를 연다",
+   "img": "2-1.jpg",
+   "alt": "PR #9 위쪽: 제목, 브랜치 정보, 네 개의 탭, 본문",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    20,
+    180,
+    780,
+    258
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "Pull requests › New pull request › PR #9",
+     "when": "12월 5일 오전 9:04",
+     "start": "2026-12-05T09:04:00+09:00",
+     "end": "2026-12-05T09:04:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s5",
+   "n": "5",
+   "title": "본문에 적은 것",
+   "img": "2-2.jpg",
+   "alt": "PR 본문: 관련 이슈 Closes #3, 확인 방법 체크박스, 쉽게 말하면",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    75,
+    170,
+    495,
+    365
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3,
+    9
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "PR #9 › 본문",
+     "when": "12월 5일 오전 9:04",
+     "start": "2026-12-05T09:04:00+09:00",
+     "end": "2026-12-05T09:04:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s6",
+   "n": "6",
+   "title": "이서연에게 리뷰를 요청한다",
+   "img": "2-3.jpg",
+   "alt": "PR #9 타임라인: requested a review from seoyeon-lee-bot",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    70,
+    284,
+    512,
+    318
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "PR #9 › 오른쪽 사이드바 › Reviewers",
+     "when": "12월 5일 오전 9:04",
+     "start": "2026-12-05T09:04:00+09:00",
+     "end": "2026-12-05T09:04:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s7",
+   "n": "7",
+   "title": "미리보기 사이트가 생긴다",
+   "img": "2-3.jpg",
+   "alt": "Vercel 봇의 미리보기 표: harumarket-store, Ready, Preview",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    68,
+    338,
+    506,
+    494
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "vercel[bot] (자동)",
+     "where": "PR #9 › Conversation › 코멘트",
+     "when": "12월 5일 오전 9:04",
+     "start": "2026-12-05T09:04:00+09:00",
+     "end": "2026-12-05T09:04:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s8",
+   "n": "8",
+   "title": "자동 검사가 돈다",
+   "img": "2-9.jpg",
+   "alt": "Checks 탭: Vercel 미리보기 코멘트와 CI의 lint · typecheck · test · build",
+   "url": "https://github.com/convexky/harumarket-store/pull/9/checks",
+   "box": [
+    25,
+    395,
+    276,
+    482
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "GitHub Actions (자동)",
+     "where": "PR #9 › Checks 탭",
+     "when": "12월 5일 오전 9:04–9:07",
+     "start": "2026-12-05T09:04:00+09:00",
+     "end": "2026-12-05T09:07:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s9",
+   "n": "9",
+   "title": "이서연의 리뷰",
+   "img": "2-4.jpg",
+   "alt": "이서연의 리뷰 총평과 ci.yml의 줄 코멘트",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    100,
+    400,
+    506,
+    598
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "이서연",
+     "where": "PR #9 › Files changed › ci.yml 28번 줄 + 리뷰 총평",
+     "when": "12월 5일 오전 9:06",
+     "start": "2026-12-05T09:06:00+09:00",
+     "end": "2026-12-05T09:06:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s10",
+   "n": "10",
+   "title": "줄 코멘트를 다는 방법",
+   "img": "2-10.jpg",
+   "alt": "Files changed 탭: 바뀐 파일 목록과 ci.yml의 줄들",
+   "url": "https://github.com/convexky/harumarket-store/pull/9/files",
+   "box": [
+    268,
+    340,
+    776,
+    600
+   ],
+   "capture_date": "2026-12-06",
+   "howto": true,
+   "refs": [],
+   "logs": []
+  },
+  {
+   "course": "c2",
+   "id": "c2-s11",
+   "n": "11",
+   "title": "두 번째 줄 코멘트: 질문",
+   "img": "2-5.jpg",
+   "alt": "운영 배포 파일의 production 줄에 달린 승인자 질문",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    100,
+    385,
+    506,
+    598
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "이서연",
+     "where": "PR #9 › Files changed › deploy-production.yml 24번 줄",
+     "when": "12월 5일 오전 9:06",
+     "start": "2026-12-05T09:06:00+09:00",
+     "end": "2026-12-05T09:06:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s12",
+   "n": "12",
+   "title": "고치고, 답한다",
+   "img": "2-6.jpg",
+   "alt": "새 커밋 ci: Node 버전을 .nvmrc로 통일과 박준호의 답변",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    70,
+    350,
+    512,
+    520
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "브랜치 infra/ci-pipeline › 커밋, PR #9 › Conversation › 코멘트",
+     "when": "12월 5일 오전 9:07",
+     "start": "2026-12-05T09:07:00+09:00",
+     "end": "2026-12-05T09:07:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s13",
+   "n": "13",
+   "title": "승인",
+   "img": "2-7.jpg",
+   "alt": "이서연의 승인: approved these changes",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    20,
+    272,
+    510,
+    492
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "이서연",
+     "where": "PR #9 › Review changes › Approve",
+     "when": "12월 5일 오전 9:08",
+     "start": "2026-12-05T09:08:00+09:00",
+     "end": "2026-12-05T09:08:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s14",
+   "n": "14",
+   "title": "머지",
+   "img": "2-7.jpg",
+   "alt": "박준호의 머지: merged commit into main, 3 checks passed",
+   "url": "https://github.com/convexky/harumarket-store/pull/9",
+   "box": [
+    20,
+    506,
+    510,
+    556
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    3,
+    9
+   ],
+   "logs": [
+    {
+     "who": "박준호",
+     "where": "PR #9 › Merge 버튼",
+     "when": "12월 5일 오전 9:08",
+     "start": "2026-12-05T09:08:00+09:00",
+     "end": "2026-12-05T09:08:00+09:00"
+    }
+   ]
+  },
+  {
+   "course": "c2",
+   "id": "c2-s15",
+   "n": "15",
+   "title": "결과: 커밋 세 개",
+   "img": "2-8.jpg",
+   "alt": "Commits 탭: 커밋 세 개와 각 커밋의 검사 결과",
+   "url": "https://github.com/convexky/harumarket-store/pull/9/commits",
+   "box": [
+    55,
+    298,
+    776,
+    462
+   ],
+   "capture_date": "2026-12-06",
+   "howto": false,
+   "refs": [
+    9
+   ],
+   "logs": [
+    {
+     "who": "박준호 · 이서연",
+     "where": "PR #9 › Commits 탭",
+     "when": "12월 5일 오전 9:03–9:08",
+     "start": "2026-12-05T09:03:00+09:00",
+     "end": "2026-12-05T09:08:00+09:00"
+    }
+   ]
+  }
+ ]
+}

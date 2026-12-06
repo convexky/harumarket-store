@@ -17,6 +17,7 @@ const POLICY: PolicyValues = {
 const CI = "jobs:\n  ci:\n    name: lint · typecheck · test · build\n";
 const QA = "jobs:\n  e2e:\n    name: e2e\n";
 const DEPLOY = "jobs:\n  deploy:\n    name: Vercel 운영 배포\n    environment:\n      name: production\n";
+const TEMPLATE = "## 변경 내용\n\n## 리뷰 지적 반영\n";
 const GUIDE = "브랜치 → 풀 리퀘스트 → 승인 1명 → 머지. 규칙은 개발-정책.md를 따른다.";
 
 describe("정책 값 읽기", () => {
@@ -43,22 +44,31 @@ describe("정책과 설정 대조", () => {
   });
 
   it("모두 맞으면 문제가 없다", () => {
-    expect(checkPolicy(POLICY, { workflows: { "ci.yml": CI, "qa.yml": QA, "deploy.yml": DEPLOY }, guide: GUIDE })).toEqual([]);
+    expect(checkPolicy(POLICY, { workflows: { "ci.yml": CI, "qa.yml": QA, "deploy.yml": DEPLOY }, guide: GUIDE, template: TEMPLATE })).toEqual([]);
   });
 
   it("필수 검사 작업이 없으면 알려 준다", () => {
-    const problems = checkPolicy(POLICY, { workflows: { "ci.yml": CI, "deploy.yml": DEPLOY }, guide: GUIDE });
+    const problems = checkPolicy(POLICY, { workflows: { "ci.yml": CI, "deploy.yml": DEPLOY }, guide: GUIDE, template: TEMPLATE });
     expect(problems).toEqual(['필수 검사 "e2e"를 실행하는 워크플로 작업이 없습니다']);
   });
 
   it("운영 배포 승인이 없으면 알려 준다", () => {
-    const problems = checkPolicy(POLICY, { workflows: { "ci.yml": CI, "qa.yml": QA }, guide: GUIDE });
+    const problems = checkPolicy(POLICY, { workflows: { "ci.yml": CI, "qa.yml": QA }, guide: GUIDE, template: TEMPLATE });
     expect(problems).toContain("운영 배포 워크플로에 production 환경 승인이 없습니다");
   });
 
   it("작업 안내의 승인 수가 다르면 알려 준다", () => {
-    const problems = checkPolicy({ ...POLICY, required_approvals: 2 }, { workflows: { "ci.yml": CI, "qa.yml": QA, "deploy.yml": DEPLOY }, guide: GUIDE });
+    const problems = checkPolicy({ ...POLICY, required_approvals: 2 }, { workflows: { "ci.yml": CI, "qa.yml": QA, "deploy.yml": DEPLOY }, guide: GUIDE, template: TEMPLATE });
     expect(problems).toEqual(['작업 안내(CLAUDE.md)에 "승인 2명"이 없습니다']);
+  });
+
+  it("PR 템플릿에 리뷰 지적 반영 항목이 없으면 알려 준다", () => {
+    const problems = checkPolicy(POLICY, {
+      workflows: { "ci.yml": CI, "qa.yml": QA, "deploy.yml": DEPLOY },
+      guide: GUIDE,
+      template: "## 변경 내용\n\n## 관련 이슈\n",
+    });
+    expect(problems).toEqual(['PR 템플릿(.github/pull_request_template.md)에 "리뷰 지적 반영" 항목이 없습니다']);
   });
 });
 
@@ -69,6 +79,6 @@ describe("실제 리포", () => {
         .filter((f) => f.endsWith(".yml"))
         .map((f) => [f, read(`.github/workflows/${f}`)]),
     );
-    expect(checkPolicy(parsePolicyValues(read("개발-정책.md")), { workflows, guide: read("CLAUDE.md") })).toEqual([]);
+    expect(checkPolicy(parsePolicyValues(read("개발-정책.md")), { workflows, guide: read("CLAUDE.md"), template: read(".github/pull_request_template.md") })).toEqual([]);
   });
 });

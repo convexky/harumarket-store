@@ -98,30 +98,31 @@ q{font-style:italic}
 <main><article id="c0a-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">1</span><span class="cap">리포 첫 화면: 파일 목록</span></a></header><div class="shot multi"><img src="img/r-top.jpg" alt="GitHub 리포 첫 화면: 탭, 파일 목록, 최근 커밋" width="800" height="600" loading="eager" decoding="async"><svg class="dim" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H800V600H0ZM24 236H532V600H24ZM10 96H658V130H10Z"/></svg><span class="hl" style="left:3.00%;top:39.33%;width:63.50%;height:60.67%"><span class="tag" aria-hidden="true">여기</span></span><span class="hl" style="left:1.25%;top:16.00%;width:81.00%;height:5.67%"><span class="tag" aria-hidden="true">여기</span></span></div></div></div>
 <div class="txt">
 <h2>리포는 코드와 작업 기록을 담는 곳</h2>
-<p><a href="https://github.com/convexky/harumarket-store"><span lang="en">github.com/convexky/harumarket-store</span></a>를 열면 나오는 첫 화면입니다. 온라인 쇼핑몰 웹사이트에 관련된 모든 코드와 그 코드를 만든 개발팀의 작업 기록이 리포 페이지에 있습니다. 리포(<span lang="en">repo</span>)는 <span lang="en">repository</span>(저장소)의 줄임말입니다.</p>
+<p>이 화면은 <a href="https://github.com/convexky/harumarket-store"><span lang="en">github.com/convexky/harumarket-store</span></a>를 열면 나오는 웹 페이지입니다. 온라인 쇼핑몰 하루마켓의 웹사이트를 이루는 코드와, 그 코드를 만든 개발팀의 작업 기록이 이곳에 모여 있습니다.</p>
+<p>개발자들은 이렇게 코드와 그 변경 이력을 함께 담은 묶음을 리포(<span lang="en">repo</span>)라고 부릅니다. 리포는 <span lang="en">repository</span>(저장소)의 줄임말입니다. 리포는 물리적인 저장 장치나 프로그램이 아니라, 폴더 하나와 그 폴더의 이력을 담은 데이터를 의미합니다.</p>
 <h3><span lang="en">Git</span>이란</h3>
-<p><b><span lang="en">Git</span></b>은 파일이 바뀌어 온 과정을 기록하는 프로그램입니다. 개발자의 컴퓨터에 설치해 쓰며, 누가 언제 무엇을 바꿨는지 하나하나 남기고, 필요하면 예전 상태로 되돌리거나 두 시점을 비교할 수 있게 해 줍니다. 여러 사람이 같은 코드를 동시에 고쳐도 각자의 변경을 합칠 수 있게 해 주는 것도 <span lang="en">Git</span>입니다. 2005년 리눅스 개발자들을 위해 만들어졌고, 지금은 거의 모든 개발팀이 쓰는 무료 도구입니다.</p>
+<p><b><span lang="en">Git</span></b>은 리포가 변해 가는 역사를 기록하고 관리하는 프로그램입니다. 개발자의 <span lang="en">PC</span>에 설치해 쓰며, 언제 파일의 어느 부분을 바꿨는지 하나하나 남기고, 필요하면 파일을 예전 상태로 되돌리거나 두 시점의 파일 상태를 비교할 수 있게 해 줍니다. 2005년 리눅스 개발자들을 위해 만들어졌고, 지금은 거의 모든 개발자들이 쓰는 무료 도구입니다.</p>
 <h3><span lang="en">GitHub</span>란</h3>
-<p><b><span lang="en">GitHub</span></b>는 리포를 인터넷에 올려 두고, 팀이 그 리포를 함께 쓰며 일하게 해 주는 웹 서비스입니다.</p>
-<p><span lang="en">Git</span>만 쓰면 리포는 각 개발자의 컴퓨터 안에 있습니다. 여러 사람이 함께 일하려면 모두가 기준으로 삼을 <b>공용 리포</b>가 하나 있어야 하는데, <span lang="en">GitHub</span>는 그 공용 리포를 인터넷(클라우드)에 두는 곳입니다. 개발자는 자기 컴퓨터의 리포에서 코드를 고치고 커밋한 뒤, 그 커밋을 <span lang="en">GitHub</span>의 공용 리포로 올립니다(푸시). 다른 사람이 올린 커밋은 자기 컴퓨터로 받아 옵니다(풀). 그래서 개발자 컴퓨터의 리포와 <span lang="en">GitHub</span>의 리포는 같은 기록을 나눠 가진 사본이고, 팀은 <span lang="en">GitHub</span> 쪽을 기준으로 삼습니다.</p>
-<p>정리하면 <span lang="en">Git</span>은 변경을 커밋으로 기록하고 이력을 관리하는 프로그램이고, <span lang="en">GitHub</span>는 그 기록을 한곳에 모아 두고 함께 일하는 장소입니다. 코드를 실제로 쓰는 일은 대개 각자의 컴퓨터에서 하고, <span lang="en">GitHub</span>에서는 서로의 변경을 보고, 의견을 나누고, 공용 리포에 합칩니다.</p>
+<p><b><span lang="en">GitHub</span></b>는 리포를 인터넷(클라우드)에 올려 두고, 팀이 그 리포를 함께 쓰며 일하게 해 주는 웹 서비스입니다. <span lang="en">GitHub</span>도 리포 관리를 위해 <span lang="en">Git</span>을 내부적으로 사용하지만 <span lang="en">Git</span>보다 훨씬 더 강력한 기능을 제공합니다.</p>
+<p><span lang="en">Git</span>만 쓰면 리포는 각 개발자의 <span lang="en">PC</span> 안에 있습니다. 여러 사람이 함께 일하려면 모두가 기준으로 삼을 <b>공용 리포</b>가 하나 있어야 하는데, <span lang="en">GitHub</span>는 그 공용 리포를 인터넷(클라우드)에 두는 곳입니다. 개발자는 <span lang="en">GitHub</span>를 이용해서 공용 리포를 자기 <span lang="en">PC</span>에 복사한 후, 그 리포의 코드를 변경합니다. 그 후 <span lang="en">Git</span>을 이용해서 그 변경된 코드를 커밋이라는 데이터 형태로 변환시킨 뒤, 그 커밋을 <span lang="en">GitHub</span>의 공용 리포로 올립니다(푸시, <span lang="en">push</span>). 다른 사람이 공용 리포에 올린 커밋을 자기 <span lang="en">PC</span>로 받아 오기도 합니다(풀, <span lang="en">pull</span>).</p>
+<p>정리하면 <span lang="en">Git</span>은 변경을 커밋으로 기록하고 이력을 관리하는 프로그램이고, <span lang="en">GitHub</span>는 그 기록을 한곳에 모아 두고 팀이 함께 일하는 웹 공간입니다. 개발자 각각이 코드를 실제로 작성하는 일은 대개 각자의 <span lang="en">PC</span>에서 하고, <span lang="en">GitHub</span>에서는 다른 팀원이 만들어 낸 코드의 변경을 보고, 리뷰를 하고, 의견을 나누고, 공용 리포에 합칩니다.</p>
 <table><tr><th><span lang="en">GitHub</span>가 <span lang="en">Git</span> 위에 더한 것</th><th>하는 일</th></tr>
 <tr><td>웹 화면</td><td>브라우저에서 파일, 커밋, 이력을 봅니다. 지금 보는 이 화면입니다.</td></tr>
 <tr><td>이슈 (<span lang="en">Issues</span> 탭)</td><td>할 일 카드. 무엇을, 왜, 누가 할지 적습니다.</td></tr>
 <tr><td><span lang="en">PR</span> (<span lang="en">Pull requests</span> 탭)</td><td>코드 변경 요청. 동료가 검토하고 승인해야 공용 리포의 <span lang="en">main</span>에 합쳐집니다.</td></tr>
 <tr><td>자동 검사와 배포 (<span lang="en">Actions</span> 탭)</td><td>커밋이 올라올 때마다 테스트를 돌리고, 승인되면 실제 사이트에 내보냅니다.</td></tr>
 <tr><td>권한과 보호 규칙</td><td>누가 보고 고칠 수 있는지, <span lang="en">main</span>에 무엇을 거쳐야 들어가는지 정합니다.</td></tr></table>
-<p>이 기능들은 <span lang="en">Git</span> 자체에는 없고 <span lang="en">GitHub</span>가 더한 것입니다. 비슷한 서비스가 몇 가지 더 있지만 <span lang="en">GitHub</span>가 가장 널리 쓰입니다. 2008년에 시작했고, 2018년부터 마이크로소프트가 운영합니다.</p>
+<p>이 기능들은 <span lang="en">Git</span> 자체에는 없고 <span lang="en">GitHub</span>가 더한 것입니다. 비슷한 웹 서비스가 몇 가지 더 있지만 <span lang="en">GitHub</span>가 가장 널리 쓰입니다. 2008년에 시작했고, 2018년부터 마이크로소프트가 운영합니다.</p>
 <h3>커밋이란</h3>
-<p><b>커밋</b>은 <span lang="en">Git</span>에서 쓰는 기본 개념으로, 변경을 한 번 기록한 것입니다. 실제로 저장된 기록이지만, 폴더에서 보이는 파일은 아닙니다. <span lang="en">Git</span>이 따로 관리하는 기록 저장소의 한 항목이고, 세 가지를 담습니다.</p>
+<p><b>커밋(<span lang="en">commit</span>)</b>은 <span lang="en">Git</span>에서 쓰는 기본 개념으로, 변경을 한 번 기록한 것입니다. 실제로 저장된 기록이지만, 폴더에서 보이는 파일은 아닙니다. <span lang="en">Git</span>이 따로 관리하는 리포의 한 항목이고, 세 가지를 담습니다.</p>
 <table><tr><th>담는 것</th><th>뜻</th></tr>
 <tr><td>그 순간 파일들의 모습(스냅샷)</td><td>바꾼 직후 모든 파일의 내용입니다. 그래서 커밋을 누르면 <span lang="en">GitHub</span>가 무엇이 바뀌었는지(초록은 더한 줄, 빨강은 지운 줄) 정확히 보여 줄 수 있습니다.</td></tr>
 <tr><td>꼬리표</td><td>누가, 언제, 그리고 커밋 메시지("<span lang="en">docs:</span> 그림으로 보는 데모…" 같은 글). 메시지는 커밋에 붙은 꼬리표일 뿐, 커밋 자체는 아닙니다.</td></tr>
 <tr><td>바로 앞 커밋으로 이어지는 연결</td><td>이 연결로 커밋들이 한 줄로 이어져 역사가 됩니다. "20 <span lang="en">Commits</span>"가 그 줄의 길이입니다.</td></tr></table>
-<p>커밋마다 가리킬 수 있는 번호(<span lang="en">e4e974a</span> 같은 것)가 붙습니다. 저장 위치는 리포의 숨겨진 <code>.git</code> 데이터이고, 평소 여는 파일 형태는 아닙니다.</p>
+<p>커밋마다 고유한 번호(<span lang="en">e4e974a</span> 같은 것)가 붙습니다. 커밋의 저장 위치는 리포의 숨겨진 <code>.git</code> 데이터입니다. 이 파일은 평소에 우리가 열어보는 형태의 파일이 아닙니다.</p>
 <p>일상의 비유로는, 문서에서 "저장"을 누를 때마다 문서 전체를 찍은 사진이 날짜와 함께 남고, 누가 왜 저장했는지 쓴 메모가 붙는 것과 같습니다. 어느 사진으로든 돌아갈 수 있고, 두 사진을 비교해 무엇이 바뀌었는지 볼 수 있습니다.</p>
 <h3>보라색 테두리: 파일 목록</h3>
-<p>파일 목록 맨 위 회색 줄은 리포 전체에서 가장 최근 커밋(누가, 커밋 메시지, 언제)이고, 오른쪽 <b><span data-claim="commits_main" data-value="20">20 <span lang="en">Commits</span></span></b>는 그때까지 <span lang="en">main</span>에 쌓인 커밋 수입니다(촬영 당시). 그 아래는 폴더와 파일이 한 줄씩이고, 가운데는 그 파일을 마지막으로 바꾼 커밋의 메시지, 오른쪽은 그때입니다. 커밋 하나가 여러 파일을 한꺼번에 바꾸기도 해서, 같은 메시지가 여러 줄에 보일 수 있습니다.</p>
+<p>파일 목록 맨 위 회색 줄은 리포 전체에서 가장 최근 커밋(누가, 커밋 메시지, 언제)이고, 오른쪽 <b><span data-claim="commits_main" data-value="20">20 <span lang="en">Commits</span></span></b>는 그때까지 공용 리포의 <span lang="en">main</span> 브랜치에 쌓인 커밋 수입니다(촬영 당시). 그 아래는 폴더와 파일이 한 줄씩이고, 가운데는 그 파일을 마지막으로 바꾼 커밋의 메시지, 오른쪽은 커밋이 만들어진 시각입니다. 커밋 작업 하나가 여러 파일을 한꺼번에 바꾸기도 해서, 같은 메시지가 여러 줄에 보일 수 있습니다.</p>
 <h3>보라색 테두리: 맨 위 탭</h3>
 <p><b><span lang="en">Code</span></b>(지금 화면), <b><span lang="en">Issues</span></b>(할 일), <b><span lang="en">Pull requests</span></b>(<span lang="en">PR</span>, 코드 변경 요청), <b><span lang="en">Actions</span></b>(자동 검사와 배포), <b><span lang="en">Projects</span></b>(프로젝트 보드). <span lang="en">Issues</span> 옆 <b><span data-claim="issues_open" data-value="1">1</span></b>은 아직 열려 있는 이슈 수입니다(#21).</p>
 </div></article>
@@ -314,9 +315,10 @@ q{font-style:italic}
 <h2>팀의 작업 순서 네 단계</h2>
 <table><tr><th>단계</th><th>뜻</th></tr>
 <tr><td>1. 이슈</td><td>모든 작업은 할 일 카드에서 시작. 고객 요청은 전용 양식으로 접수</td></tr>
-<tr><td>2. 브랜치</td><td>본 코드(<span lang="en">main</span>)에서 갈래를 만들어 작업. 이름으로 종류 표시(<span lang="en">feature</span> 기능, <span lang="en">fix</span> 수정, <span lang="en">hotfix</span> 긴급 수정, <span lang="en">infra</span> 설비)</td></tr>
+<tr><td>2. 브랜치</td><td>본 코드(<span lang="en">main branch</span>)에서 갈래를 만들어 작업. 이름으로 종류 표시(<span lang="en">feature</span> 기능, <span lang="en">fix</span> 수정, <span lang="en">hotfix</span> 긴급 수정, <span lang="en">infra</span> 설비)</td></tr>
 <tr><td>3. <span lang="en">PR</span>(풀 리퀘스트)</td><td>자동 검사 통과 + 동료 1명 승인이 있어야 머지</td></tr>
 <tr><td>4. 승인 후 배포</td><td>머지된 뒤에도 승인을 받아야 실제 사이트에 반영. <span lang="en">PR</span>마다 미리보기 주소가 생겨 미리 확인</td></tr></table>
+<p><span lang="en">GitHub</span>의 브랜치의 컨셉에 대한 설명은 클로드 등에게 물어보며 배우는 걸 추천합니다. <span lang="en">Git</span>에서 중요한 컨셉이지만 이 데모에서는 필요하지는 않아서 지면 관계상 설명을 생략했습니다.</p>
 <div class="take"><p><b>정리.</b> 리포 첫 화면은 코드, 기록, 버전, 참여자, 소개문을 한곳에 모아 둡니다. 다음 코스에서는 이 코드로 만들어진 실제 사이트를 봅니다.</p></div>
 </div></article>
 </main>
@@ -1110,7 +1112,7 @@ q{font-style:italic}
 </main>
 <div class="endnav"><button data-course="c3" >← 코스 ③ <span lang="en">PR</span> #10, #11</button><button data-course="" disabled> →</button></div>
 </section>
-<footer class="ver">데모 페이지 버전 <code>4fdda6df62</code></footer>
+<footer class="ver">데모 페이지 버전 <code>717f97b827</code></footer>
 <script>{
 const keys=["c0a", "c0b", "c0", "c1", "c2", "c3", "c4"];
 const show=k=>{if(!keys.includes(k))k=keys[0];for(const s of document.querySelectorAll('.course'))s.hidden=s.id!==k;

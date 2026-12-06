@@ -22,7 +22,10 @@
 ## 기술 스택
 
 - Next.js (App Router) + TypeScript + Tailwind CSS
-- Vitest (단위 테스트)
+- Vitest (단위 테스트), Playwright (브라우저 자동 검사, e2e)
+- Neon (Postgres 데이터베이스)
+- Stripe (결제, 테스트 모드)
+- GA4 (방문·구매 분석), Sentry (오류 감시)
 - GitHub Actions (CI/CD), Vercel (호스팅)
 
 ## 로컬에서 실행하기

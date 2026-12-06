@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:policy": "vitest run src/lib/policy"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

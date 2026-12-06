@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import { trackBeginCheckout } from "@/lib/analytics";
 import { calculateTotals, normalizeCouponCode } from "@/lib/cart";
 import { calculateDisplayTotal } from "@/lib/cart-display";
 import { formatKRW } from "@/lib/format";
+import { onPageRestore } from "@/lib/page-restore";
 
 const PAY_ERROR_MESSAGE = "결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.";
 
@@ -18,6 +19,14 @@ export default function CartPage() {
   const [message, setMessage] = useState("");
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState("");
+
+  // 결제 페이지에서 뒤로 가기로 돌아오면(bfcache) 결제 버튼 상태를 되돌린다
+  useEffect(() => {
+    return onPageRestore(() => {
+      setPaying(false);
+      setPayError("");
+    });
+  }, []);
 
   const { subtotal, discount } = calculateTotals(items, couponCode);
   // 화면에 보여줄 결제 예정 금액 (원 단위로 맞춘다)

@@ -28,6 +28,8 @@
 
 ## 브랜치와 커밋
 
+개발·테스트·배포의 원칙과 규칙은 [개발-정책.md](개발-정책.md)를 따른다. 정책을 바꾸면 그 문서의 정책 값과 실제 설정을 함께 고친다 (`npm run check:policy`).
+
 - `main`에 직접 푸시하지 않는다. 브랜치 → 풀 리퀘스트 → 승인 1명 → 머지.
 - 브랜치 이름: `feature/…`, `fix/…`, `hotfix/…`, `infra/…`, `chore/…`
 - 커밋 메시지: Conventional Commits (`feat:`, `fix:`, `test:`, `chore:`, `ci:`, `docs:`)

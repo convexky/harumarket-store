@@ -14,6 +14,8 @@ export type RepoFiles = {
   workflows: Record<string, string>;
   /** 작업 안내 (CLAUDE.md) */
   guide: string;
+  /** PR 템플릿 (.github/pull_request_template.md) */
+  template: string;
 };
 
 const BLOCK = /```yaml policy-values\n([\s\S]*?)```/g;
@@ -64,6 +66,9 @@ export function checkPolicy(policy: PolicyValues, files: RepoFiles): string[] {
   }
   if (!files.guide.includes("개발-정책.md")) {
     problems.push("작업 안내(CLAUDE.md)가 개발-정책.md를 가리키지 않습니다");
+  }
+  if (!files.template.includes("리뷰 지적 반영")) {
+    problems.push('PR 템플릿(.github/pull_request_template.md)에 "리뷰 지적 반영" 항목이 없습니다');
   }
   return problems;
 }

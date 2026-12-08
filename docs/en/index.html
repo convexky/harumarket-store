@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harumarket Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm guided walkthrough for a non-developer CEO
+   IDEA: a study handout with the screenshot pinned beside the notes
+   PICTURE: the real GitHub screen, held in view while the explanation scrolls
+   COLOUR and TYPE: warm grey ground, ink, GitHub-purple accent; Noto Sans KR
+   LAYOUT: two columns per screen, sticky screenshot left, text right; stacked with sticky screenshot on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#16151a);--card:light-dark(#fff,#211f26);--ink:light-dark(#1c1b1f,#ecebef);--mut:light-dark(#6b6873,#a19eab);--acc:light-dark(#6e40c9,#b69cf5);--line:light-dark(#dedad2,#34313b);--soft:light-dark(#f2eefa,#2a2533)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hlink{display:flex;align-items:baseline;gap:10px;color:inherit;text-decoration:none}.hlink .cap{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.hlink:hover .cap,.hlink:focus-visible .cap{color:var(--acc);text-decoration-color:var(--acc)}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1400px;margin:0 auto;padding:clamp(24px,4vw,48px) 20px 8px}
+h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--mut);margin:0;max-width:80ch}.lede a{color:var(--acc)}
+.jump{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.jump div{max-width:1400px;margin:0 auto;padding:6px 20px;display:flex;gap:4px;overflow-x:auto}
+.jump a{flex:none;font-size:13px;color:var(--mut);text-decoration:none;padding:6px 8px;border-radius:6px}.jump a:hover{background:var(--line);color:var(--ink)}
+</style>
+<style>
+.top{padding-bottom:0}
+.cnav{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.cnav div{max-width:1400px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px}
+.cnav button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+.cnav button:disabled{opacity:.35;cursor:default}
+.cnav button:focus-visible,.jump button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cnav select{font:inherit;font-size:16px;min-height:44px;flex:1;min-width:0;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.jump{top:61px}
+.jump button{flex:none;font:inherit;font-size:13px;color:var(--mut);background:none;border:0;padding:6px 8px;border-radius:6px;cursor:pointer}.jump button:hover{background:var(--line);color:var(--ink)}
+.course[hidden]{display:none}
+.chead{max-width:1400px;margin:0 auto;padding:18px 20px 0}
+.chead h2{font-size:30px;margin:0 0 4px}@media(max-width:860px){.chead h2{font-size:24px}}
+.chead>p{margin:0;color:var(--mut)}.chead a{color:var(--acc)}
+.story{max-width:80ch;margin:16px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.story p{margin:0 0 12px;color:var(--ink);font-size:16px;line-height:1.8}.story p:last-child{margin:0}
+.story .next{color:var(--acc);font-weight:600}
+.log{border-left:4px solid var(--acc);background:var(--soft);border-radius:6px;padding:10px 14px;margin:0 0 16px}.log p{margin:0;font-size:15px}.howto{border-left-color:var(--mut);background:transparent;border:1px dashed var(--line);border-left:4px solid var(--mut)}.howto .when{color:var(--mut)}.log .when{display:block;font-size:13px;color:var(--acc);font-weight:600;margin-bottom:2px}
+.endnav{max-width:1400px;margin:0 auto 64px;padding:0 20px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.endnav button{font:inherit;min-height:48px;padding:0 18px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-weight:600;cursor:pointer}
+.endnav button:disabled{visibility:hidden}
+.ver{max-width:1400px;margin:0 auto 32px;padding:0 20px;color:var(--mut,#6b6b7b);font-size:13px}
+article{scroll-margin-top:172px!important}
+.log p{font-size:16px!important}
+.txt table{display:block;max-width:100%;overflow-x:auto}
+@media(max-width:860px){article{scroll-margin-top:84px!important}.jump button{min-height:44px;min-width:44px}}
+.more{margin:20px 0}.more>summary{cursor:pointer;list-style:none;font-weight:600;color:var(--acc);background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:14px 20px;min-height:48px}.more>summary::-webkit-details-marker{display:none}.more>summary::before{content:'▸ '}.more[open]>summary::before{content:'▾ '}
+.hl{border:4px solid #6e40c9!important;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #fff,0 0 0 9999px rgba(20,16,30,.28)!important}.hl .tag{position:absolute;left:-4px;bottom:calc(100% + 4px);background:#6e40c9;color:#fff;font-size:12px;line-height:18px;font-weight:700;padding:0 7px;border-radius:6px;white-space:nowrap}.hl.below .tag{bottom:auto;top:calc(100% + 4px)}.shot .dim{position:absolute;inset:0;width:100%;height:100%;fill:rgba(20,16,30,.28);pointer-events:none}.shot.multi .hl{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #fff!important}.hl.inside .tag{bottom:auto;top:0;left:0;border-radius:0 0 6px 0}
+@media(max-width:860px){.pic{position:static!important;box-shadow:none!important}.stick{position:static}.jump{position:static}}
+.stick{top:118px}
+@media(max-width:860px){.pic{top:110px}}
+</style><section class="top">
+<h1>Harumarket Demo</h1>
+<p class="lede">A guided walkthrough, using real GitHub screens, of how the development team at the digital ad agency "BridgeAd" built and ran an online store for a client.</p>
+</section>
+<nav class="cnav" aria-label="Course navigation"><div><button id="prev" aria-label="Previous course">← Previous</button><select id="pick" aria-label="Choose a course"><option value="c0a">Course 0-1 · The Repo Home Page · Where the code and the records live</option><option value="c0b">Course 0-2 · The Harumarket Store · The site built from this repo's code</option><option value="c0">Course 0-3 · The Tour Guide · What this repo is, and how to follow it</option><option value="c1">Course 1 · Issue #3 · Work starts with a written plan</option><option value="c2">Course 2 · PR #9 · How a code change gets through review and into the main code</option><option value="c3">Course 3 · PRs #10 and #11 · When a reviewer requests changes</option><option value="c4">Course 4 · Issue #8 → PR #20 · From a client request to deployment</option></select><button id="next" aria-label="Next course">Next →</button></div></nav>
+<style>
+main{max-width:1400px;margin:0 auto;padding:8px 20px 64px}
+article{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:20px 0;scroll-margin-top:52px}
+.pic{position:relative}
+.stick{position:sticky;top:56px}
+header{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.n{font-weight:700;font-size:20px;color:var(--acc)}.cap{color:var(--mut);font-size:20px}
+img{display:block;width:100%;max-width:800px;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff}
+.shot{position:relative;max-width:800px;overflow:hidden;border-radius:6px}
+.hl{position:absolute;border:3px solid var(--acc);border-radius:8px;box-shadow:0 0 0 9999px rgba(20,16,30,.28);pointer-events:none}
+.txt>*:first-child{margin-top:0}
+h2{font-size:22px;line-height:1.25;margin:0 0 12px;text-wrap:balance}
+h3{font-size:15px;font-weight:600;color:var(--acc);margin:20px 0 4px}
+p{margin:0 0 12px}
+.take{background:var(--soft);border-radius:8px;padding:12px 16px;margin-top:8px}
+.take p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:4px 0 12px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td:first-child{color:var(--acc);font-weight:600;width:38%}
+q{font-style:italic}
+@media(max-width:860px){
+ article{grid-template-columns:1fr;gap:12px;padding:14px}
+ .stick{position:static}
+ .pic{position:sticky;top:44px;z-index:2;background:var(--card);padding-bottom:8px;box-shadow:0 8px 8px -8px rgba(0,0,0,.3)}
+ td:first-child{width:auto}
+}
+</style>
+<section class="course" id="c0a" hidden>
+<div class="chead"><h2>Course 0-1 · The Repo Home Page</h2><p>Where the code and the records live · <a href="https://github.com/convexky/harumarket-store">Open the repo</a> · Screens captured December 6, 2026</p></div>
+<nav class="jump" aria-label="Jump to a screen"><div><button data-go="c0a-s1">1 Repo home page: the file list</button><button data-go="c0a-s2">2 Five folders</button><button data-go="c0a-s3">3 Top-level files (1)</button><button data-go="c0a-s4">4 Top-level files (2)</button><button data-go="c0a-s5">5 The .github folder</button><button data-go="c0a-s6">6 workflows: five automated jobs</button><button data-go="c0a-s7">7 ISSUE_TEMPLATE: issue forms</button><button data-go="c0a-s8">8 e2e: automated browser checks</button><button data-go="c0a-s9">9 public/products: product images</button><button data-go="c0a-s10">10 src: the store's code</button><button data-go="c0a-s11">11 src/app: pages</button><button data-go="c0a-s12">12 src/lib: calculations and shared functions</button><button data-go="c0a-s13">13 src/components: page pieces</button><button data-go="c0a-s14">14 Repo home page: the sidebar</button><button data-go="c0a-s15">15 README: introducing the repo</button><button data-go="c0a-s16">16 README: the team and the technology</button><button data-go="c0a-s17">17 README: how the team works</button></div></nav>
+<main><article id="c0a-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">1</span><span class="cap">Repo home page: the file list</span></a></header><div class="shot multi"><img src="../img/r-top.jpg" alt="GitHub repo home page: tabs, file list, latest commit" width="800" height="600" loading="eager" decoding="async"><svg class="dim" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M0 0H800V600H0ZM24 236H532V600H24ZM10 96H658V130H10Z"/></svg><span class="hl" style="left:3.00%;top:39.33%;width:63.50%;height:60.67%"><span class="tag" aria-hidden="true">Here</span></span><span class="hl" style="left:1.25%;top:16.00%;width:81.00%;height:5.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>A repo holds the code and the work history</h2>
+<p>This is the web page you see when you open <a href="https://github.com/convexky/harumarket-store">github.com/convexky/harumarket-store</a>. It brings together the code behind the Harumarket online store and the work records of the development team that wrote it.</p>
+<p>Developers call a bundle like this, code plus its history of changes, a repo. "Repo" is short for repository. A repo is neither a physical storage device nor a program. It is data: a folder together with that folder's history. The idea of a repository predates Git; earlier version-control programs already stored a project's change history in one. Back then the repository sat on a single company server, but Git, released in 2005, gave every developer a repo with the full history on their own PC. Today "repo" almost always means a Git repo.</p>
+<h3>What is Git?</h3>
+<p><b>Git</b> is a program that records and manages a repo's history as it changes. Developers install it on their PCs. It notes exactly which part of which file changed and when, and it lets you roll files back to an earlier state or compare the files at two points in time. It was created in 2005 for the developers of Linux, and today almost every developer uses this free tool.</p>
+<h3>What is GitHub?</h3>
+<p><b>GitHub</b> is a web service that keeps repos on the internet (in the cloud) so that a team can work on them together. GitHub uses Git internally to manage repos, but it offers far more than Git does on its own.</p>
+<p>With Git alone, each repo lives on an individual developer's PC. For several people to work together, they need one <b>shared repo</b> that everyone treats as the reference, and GitHub is where that shared repo lives, on the internet (in the cloud). A developer uses GitHub to copy the shared repo to their own PC and changes the code there. Then they use Git to record the changed code as a commit and upload that commit to the shared repo on GitHub (push). They also download commits that others have uploaded to the shared repo (pull).</p>
+<p>In short, Git is the program that records changes as commits and manages the history, and GitHub is the web space where that history is gathered in one place and the team works together. Each developer usually writes code on their own PC; on GitHub they look at the changes their teammates have made, review them, discuss them and merge them into the shared repo.</p>
+<table><tr><th>What GitHub adds on top of Git</th><th>What it does</th></tr>
+<tr><td>Web interface</td><td>Browse files, commits and history in a browser, as on this screen.</td></tr>
+<tr><td>Issues (Issues tab)</td><td>To-do cards: what needs doing, why, and who will do it.</td></tr>
+<tr><td>PRs (Pull requests tab)</td><td>Requests to change the code. A teammate must review and approve a PR before it is merged into main in the shared repo.</td></tr>
+<tr><td>Automated checks and deployment (Actions tab)</td><td>Runs the tests every time commits arrive and, once approved, ships the result to the live site.</td></tr>
+<tr><td>Permissions and protection rules</td><td>Decide who can see and change what, and what a change must pass before it reaches main.</td></tr></table>
+<p>None of these is built into Git itself; GitHub added them all. There are a few similar web services, but GitHub is the most widely used. It launched in 2008, and Microsoft has owned it since 2018.</p>
+<h3>What is a commit?</h3>
+<p>A <b>commit</b> is a basic concept in Git: a single recorded set of changes. It is a real, stored record, but it is not a file you can see in the folder. It is an entry in the repo that Git manages separately, and it contains three things.</p>
+<table><tr><th>Contents</th><th>Meaning</th></tr>
+<tr><td>What the files looked like at that moment (a snapshot)</td><td>The contents of every file right after the change. That is why, when you click a commit, GitHub can show exactly what changed (green for added lines, red for removed lines).</td></tr>
+<tr><td>A label</td><td>Who, when, and the commit message (text like "docs: 그림으로 보는 데모…"). The message is only a label attached to the commit, not the commit itself.</td></tr>
+<tr><td>A link to the commit just before it</td><td>These links chain the commits into a single line, and that line is the history. "20 Commits" is the length of that line.</td></tr></table>
+<p>Each commit gets a unique ID (something like e4e974a). Commits are stored in the repo's hidden <code>.git</code> folder, whose files are not the kind you would normally open.</p>
+<p>An everyday analogy: every time you press "Save" in a document, a snapshot of the whole document is kept with the date, along with a note saying who saved it and why. You can go back to any snapshot, and you can compare two snapshots to see what changed.</p>
+<h3>Purple box: the file list</h3>
+<p>The gray bar at the top of the file list shows the latest commit in the whole repo (who, the commit message, and when). <b><span data-claim="commits_main" data-value="20">20 Commits</span></b> on the right is the number of commits on the shared repo's main branch at the time of the screenshot. Below that, each line is a folder or a file: the middle column shows the message of the commit that last changed it, and the right column shows when that commit was made. A single commit can change several files at once, so the same message may appear on several lines.</p>
+<h3>Purple box: the tabs at the top</h3>
+<p><b>Code</b> (this screen), <b>Issues</b> (to-dos), <b>Pull requests</b> (PRs, requests to change the code), <b>Actions</b> (automated checks and deployment) and <b>Projects</b> (project boards). The <b><span data-claim="issues_open" data-value="1">1</span></b> next to Issues is the number of issues still open (#21).</p>
+</div></article>
+<details class="more" id="c0a-more"><summary>A closer look at the folders and files · 12 screens (2–13)</summary>
+<article id="c0a-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">2</span><span class="cap">Five folders</span></a></header><div class="shot"><img src="../img/r-top.jpg" alt="The five folders on the repo home page: .github, docs, e2e, public/products, src" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:47.17%;width:63.12%;height:26.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Folders are drawers, one per job</h2>
+<p>The five blue folder icons at the top of the file list are folders. Click one to go inside (the next few screens).</p>
+<table><tr><th>Folder</th><th>What it contains</th></tr>
+<tr><td>.github</td><td>Settings that GitHub reads: automation, issue forms, the PR form</td></tr>
+<tr><td>docs</td><td>This demo page. GitHub Pages publishes this folder at convexky.github.io/harumarket-store.</td></tr>
+<tr><td>e2e</td><td>Automated checks that open the site in a real browser</td></tr>
+<tr><td>public/products</td><td>The 12 product images</td></tr>
+<tr><td>src</td><td>The store's actual code (short for "source")</td></tr></table>
+<p>When two names appear joined, as in <b>public/products</b>, the public folder contains only the products folder, so GitHub shows them on one line.</p>
+</div></article>
+<article id="c0a-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">3</span><span class="cap">Top-level files (1)</span></a></header><div class="shot"><img src="../img/r-top.jpg" alt="Files on the repo home page, from .gitignore to eslint.config.mjs" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:73.83%;width:63.12%;height:26.17%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>The ending of a file name tells you its type</h2>
+<table><tr><th>Ending</th><th>Type</th></tr>
+<tr><td>.md</td><td>A document (Markdown). GitHub renders it neatly, with headings, tables and lists.</td></tr>
+<tr><td>.ts · .tsx</td><td>Code (TypeScript). A .tsx file contains pieces of the page layout.</td></tr>
+<tr><td>.json · .mjs · .yml</td><td>Configuration files: instructions read by tools rather than people</td></tr>
+<tr><td>.svg · .ico · .css</td><td>Images, icons and styling</td></tr></table>
+<p>By convention, files whose names <b>start with a dot (.)</b> are settings for development tools.</p>
+<h3>Inside the purple box</h3>
+<table><tr><th>File</th><th>What it does</th></tr>
+<tr><td>.gitignore</td><td>A list of files to keep out of the history (downloaded packages, files with secrets, and so on)</td></tr>
+<tr><td>.nvmrc</td><td>One line naming the Node version this project uses (added after a review suggestion in Course 2)</td></tr>
+<tr><td>AGENTS.md</td><td>Guidance for AI coding tools</td></tr>
+<tr><td>CLAUDE.md</td><td>The team's working rules for Claude Code (write in Korean, branch names, tests)</td></tr>
+<tr><td>README.md</td><td>The repo's introduction, shown expanded further down the page (screen 15)</td></tr>
+<tr><td>eslint.config.mjs</td><td>The rules for the code-style check (lint)</td></tr></table>
+</div></article>
+<article id="c0a-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">4</span><span class="cap">Top-level files (2)</span></a></header><div class="shot"><img src="../img/r-files2.jpg" alt="The remaining files on the repo home page, from next.config.ts to 둘러보기.md" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.25%;top:40.83%;width:63.12%;height:48.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>The rest of the top-level files</h2>
+<table><tr><th>File</th><th>What it does</th></tr>
+<tr><td>next.config.ts</td><td>Settings for Next.js, the website framework</td></tr>
+<tr><td>package.json</td><td>The project name, its run commands and the list of external packages it uses</td></tr>
+<tr><td>package-lock.json</td><td>The exact versions of those external packages. It is generated automatically and makes sure every PC installs the same packages.</td></tr>
+<tr><td>playwright.config.ts</td><td>Settings for the automated browser checks (e2e)</td></tr>
+<tr><td>tsconfig.json</td><td>Settings for TypeScript</td></tr>
+<tr><td>vercel.json</td><td>Settings for Vercel, the hosting service. It turns off automatic deployment on every merge to main, so that each release has to be approved.</td></tr>
+<tr><td>vitest.config.ts</td><td>Settings for Vitest, the unit-testing tool</td></tr>
+<tr><td>개발-정책.md</td><td>The team's principles and rules for development, testing and deployment ("Development Policy", added in Course 7)</td></tr>
+<tr><td>둘러보기.md</td><td>The guided tour of this repo ("Tour", Course 0-3)</td></tr></table>
+</div></article>
+<article id="c0a-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github"><span class="n">5</span><span class="cap">The .github folder</span></a></header><div class="shot"><img src="../img/f-github.jpg" alt="Inside the .github folder: ISSUE_TEMPLATE, workflows, dependabot.yml, pull_request_template.md" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Settings that GitHub reads</h2>
+<p>Inside a folder, the file tree on the left expands to show where you are, and <b>harumarket-store / .github /</b> at the top is your current location. Click the <b>. .</b> line to go up one level.</p>
+<table><tr><th>Item</th><th>What it does</th></tr>
+<tr><td>ISSUE_TEMPLATE</td><td>Issue forms (two screens ahead)</td></tr>
+<tr><td>workflows</td><td>Automated jobs (next screen)</td></tr>
+<tr><td>dependabot.yml</td><td>Checks weekly for new versions of external packages and automatically opens update PRs, at most two at a time.</td></tr>
+<tr><td>pull_request_template.md</td><td>The PR description form. It comes pre-filled with sections for the change, the related issue, how to verify it, and responses to review comments.</td></tr></table>
+<h3>"seoyeon-lee-bot and claude" at the top</h3>
+<p>This means that the commit that last changed this folder was written by Seoyeon Lee together with Claude (the same reason they appear under Contributors on the right).</p>
+</div></article>
+<article id="c0a-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/workflows"><span class="n">6</span><span class="cap">workflows: five automated jobs</span></a></header><div class="shot"><img src="../img/f-workflows.jpg" alt="The five files in the workflows folder" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:27.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Five automations that work in place of people</h2>
+<p>Each file here defines one automated job, and each job's run history builds up under the <b>Actions</b> tab at the top.</p>
+<table><tr><th>File</th><th>When, and what</th></tr>
+<tr><td>ci.yml</td><td><b>CI</b>. Runs lint · typecheck · test · build on every PR. Nothing can be merged until it passes.</td></tr>
+<tr><td>qa-e2e.yml</td><td><b>Automated QA</b>. Opens each PR's preview site in a real browser, checks it and posts the results on the PR. This check is also required before merging.</td></tr>
+<tr><td>deploy-production.yml</td><td><b>Production deployment</b>. Starts when something is merged into main and waits for approval; once approved, it deploys to the live site and checks it right away. If that check fails, it opens a bug issue automatically.</td></tr>
+<tr><td>client-request.yml</td><td><b>Client request intake</b>. Records the client's requests as issues.</td></tr>
+<tr><td>bot-comment.yml</td><td><b>Client reply log</b>. Records the client's replies on issues.</td></tr></table>
+<p>Thanks to the last two, the client's messages are recorded under the name <b>github-actions[bot]</b>.</p>
+</div></article>
+<article id="c0a-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/ISSUE_TEMPLATE"><span class="n">7</span><span class="cap">ISSUE_TEMPLATE: issue forms</span></a></header><div class="shot"><img src="../img/f-issue.jpg" alt="The four form files in the ISSUE_TEMPLATE folder" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Even to-do cards follow a form</h2>
+<p>These are the forms you choose from when creating a new issue. With a form, no essential information gets left out.</p>
+<table><tr><th>File</th><th>Form</th></tr>
+<tr><td>feature-plan.yml</td><td><b>Feature plan</b>: goal, scope of work, definition of done. Issue #3 in Course 1 uses this form.</td></tr>
+<tr><td>bug-report.yml</td><td><b>Bug report</b>: steps to reproduce, expected result, actual result</td></tr>
+<tr><td>client-request.yml</td><td><b>Client request</b>: intake of change requests from the client</td></tr>
+<tr><td>config.yml</td><td>A setting that prevents blank issues without a form. Every issue starts from one of the three forms above.</td></tr></table>
+</div></article>
+<article id="c0a-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/e2e"><span class="n">8</span><span class="cap">e2e: automated browser checks</span></a></header><div class="shot"><img src="../img/f-e2e.jpg" alt="smoke.spec.ts in the e2e folder" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:5.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Checks that open the site the way a person would</h2>
+<p><b>e2e</b> stands for end-to-end: a check that goes through the site from start to finish, as a customer would.</p>
+<h3>smoke.spec.ts</h3>
+<p>An automated browser opens the site and checks things like these: does the home page open and show the product cards, and do all the product images load properly?</p>
+<h3>When it runs</h3>
+<p>It runs on every PR against the preview site (the QA bot), and on the live site right after each production deployment (the smoke test). This is the check that caught the outage in which the product images broke (Course 5).</p>
+</div></article>
+<article id="c0a-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/public/products"><span class="n">9</span><span class="cap">public/products: product images</span></a></header><div class="shot"><img src="../img/f-products.jpg" alt="Product image files in the public/products folder" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:51.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Files published to the site as they are</h2>
+<p>Files in the <b>public</b> folder go onto the site untouched. This folder holds the 12 product images (scroll down for the rest).</p>
+<h3>.svg</h3>
+<p>An image file drawn with lines and shapes. It stays sharp however much you enlarge it. Each file is named after its product's address: for example, <b>dish-rack.svg</b> is the image for the dish rack (/products/dish-rack).</p>
+<h3>"revert: …" in the middle</h3>
+<p>The latest commit on every file is a <b>revert</b>. One PR moved these images to a different folder, every product image on the site broke, and the team restored them by reverting that change. This is the outage in Course 5.</p>
+</div></article>
+<article id="c0a-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src"><span class="n">10</span><span class="cap">src: the store's code</span></a></header><div class="shot"><img src="../img/f-src.jpg" alt="Inside the src folder: app, components, lib, and two instrumentation files" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:27.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Where the actual code lives</h2>
+<table><tr><th>Item</th><th>What it contains</th></tr>
+<tr><td>app</td><td>The site's pages. Each folder is one address on the site.</td></tr>
+<tr><td>components</td><td>Pieces of the page reused across several pages (product cards, banners, etc.)</td></tr>
+<tr><td>lib</td><td>Calculations and shared functions (prices, cart, coupons, checkout, reading data)</td></tr>
+<tr><td>instrumentation.ts · instrumentation-client.ts</td><td>Code that switches on <b>Sentry</b>, the error-monitoring service: one file for the server, one for the browser</td></tr></table>
+<p>The commit messages in the middle column show which piece of work last changed each folder. For example, app shows "결제 세션에 쿠폰 할인 반영" (apply the coupon discount to the checkout session), the fix from Course 7.</p>
+</div></article>
+<article id="c0a-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/app"><span class="n">11</span><span class="cap">src/app: pages</span></a></header><div class="shot"><img src="../img/f-app.jpg" alt="The src/app folder: api/checkout, cart, checkout, products/[slug], layout.tsx, page.tsx, and more" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:43.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Folder names are site addresses</h2>
+<table><tr><th>Item</th><th>On the site</th></tr>
+<tr><td>page.tsx</td><td>The home page ( / )</td></tr>
+<tr><td>products/[slug]</td><td>Product detail pages. The product's name goes where [slug] is (/products/dish-rack).</td></tr>
+<tr><td>cart</td><td>The cart (/cart)</td></tr>
+<tr><td>checkout</td><td>The page you return to after completing or canceling a payment</td></tr>
+<tr><td>api/checkout</td><td>Not a page but the <b>payment server</b>. It recalculates the amount and creates the Stripe payment page. This is where coupons were not being applied (Course 7).</td></tr>
+<tr><td>layout.tsx</td><td>The frame shared by every page (the top bar, GA4 visitor analytics)</td></tr>
+<tr><td>globals.css · favicon.ico</td><td>Shared styling, and the small icon in the browser tab</td></tr></table>
+</div></article>
+<article id="c0a-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/lib"><span class="n">12</span><span class="cap">src/lib: calculations and shared functions</span></a></header><div class="shot"><img src="../img/f-lib.jpg" alt="The src/lib folder: analytics, cart, cart-display, catalog, checkout and more, each with a test file" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:51.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Each file has a matching .test.ts partner</h2>
+<p>Like <b>cart.test.ts</b> next to <b>cart.ts</b>, every feature file has an automated test file with the same name. The team rule is "put tests for new logic in the same folder." The test step in CI runs these files.</p>
+<table><tr><th>File</th><th>What it does</th></tr>
+<tr><td>cart</td><td>Adding to the cart, quantities, removing items, coupon calculations (WELCOME10, HARU3000)</td></tr>
+<tr><td>cart-display</td><td>The amounts shown on the cart page. The double-discount hotfix (#16)</td></tr>
+<tr><td>checkout</td><td>Validating payment requests, applying coupon discounts (#27)</td></tr>
+<tr><td>price · format</td><td>Discount-rate calculations, displaying amounts in Korean won (₩26,900)</td></tr>
+<tr><td>catalog · db · products</td><td>Reading product information: from the database (Neon), or from built-in samples if that fails</td></tr>
+<tr><td>analytics</td><td>Visitor analytics (GA4) events: product views, add-to-cart, purchases</td></tr>
+<tr><td>page-restore</td><td>Fix for the bug where the checkout button froze after going back (#25)</td></tr>
+<tr><td>sentry · policy</td><td>Error-monitoring settings, the development-policy consistency check (#29)</td></tr></table>
+<p>Numbers such as #16 and #10 in the middle column let you trace right away which PR changed each file.</p>
+</div></article>
+<article id="c0a-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/src/components"><span class="n">13</span><span class="cap">src/components: page pieces</span></a></header><div class="shot"><img src="../img/f-components.jpg" alt="The eight files of page pieces in the src/components folder" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:43.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Reusable page pieces, like Lego bricks</h2>
+<table><tr><th>File</th><th>On the page</th></tr>
+<tr><td>Header</td><td>The top bar and the cart icon (showing the number of items)</td></tr>
+<tr><td>PromoBanner</td><td>The year-end sale banner (#20, Course 4)</td></tr>
+<tr><td>ProductCard</td><td>One product card on the home page</td></tr>
+<tr><td>ProductPrice</td><td>The struck-through original price, the sale price and the discount rate</td></tr>
+<tr><td>AddToCartButton</td><td>The "Add to cart" button</td></tr>
+<tr><td>CartProvider</td><td>Saves the cart in the browser so it is remembered when you move between pages or come back later (not visible on the page)</td></tr>
+<tr><td>Analytics · ViewItemTracker</td><td>Switch on GA4 visitor analytics and record product views (not visible on the page)</td></tr></table>
+<p>All 12 product cards are drawn by the single ProductCard component. Fix it in one place and every card changes with it.</p>
+</div></article>
+</details>
+<article id="c0a-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store"><span class="n">14</span><span class="cap">Repo home page: the sidebar</span></a></header><div class="shot"><img src="../img/r-top.jpg" alt="The right-hand side of the GitHub repo: About, Releases, Contributors" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:69.50%;top:33.00%;width:27.75%;height:67.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>The repo at a glance</h2>
+<table><tr><th>Item on screen</th><th>Meaning</th></tr>
+<tr><td>About</td><td>The address of the live site built from this repo's code (harumarket-store.vercel.app). We open it in the next course.</td></tr>
+<tr><td>Public</td><td>(next to the name) A public repo that anyone can view</td></tr>
+<tr><td><span data-claim="releases" data-value="5">Releases 5</span></td><td>Five versions have been released. The latest is v1.1.2 (coupon discount applied on the payment page).</td></tr>
+<tr><td><span data-claim="contributors" data-value="3">Contributors 3</span></td><td>Accounts whose names appear on commits: convexky (Junho Park), seoyeon-lee-bot (Seoyeon Lee), and <b>claude</b></td></tr></table>
+<h3>Why is claude listed?</h3>
+<p>The AI agent playing the developer used Claude Code to change the code, and those commits carry a "co-authored by Claude" note. The same thing happens when a human team uses Claude Code.</p>
+</div></article>
+<article id="c0a-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">15</span><span class="cap">README: introducing the repo</span></a></header><div class="shot"><img src="../img/r-readme.jpg" alt="The top of the README: introduction to the Harumarket online store, a note that it is an educational demo, and a link to the tour" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.00%;top:20.67%;width:63.50%;height:79.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>The README is the repo's cover page</h2>
+<p>Below the file list, the contents of <b>README.md</b> are shown automatically. It is the introduction that newcomers to the repo read first.</p>
+<h3>Inside the purple box</h3>
+<p>It explains what this repo is (the Harumarket website, built by BridgeAd's development team) and notes that it is an <b>educational demo</b>: the company and the people are fictional, and the records were created through role-play by AI agents.</p>
+<p>Below it, the <b>둘러보기 안내</b> (tour) link leads to the next course (0-3), and the <b>개발 정책</b> (development policy) link leads to the document with the team's principles and rules.</p>
+</div></article>
+<article id="c0a-s16"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">16</span><span class="cap">README: the team and the technology</span></a></header><div class="shot"><img src="../img/r-stack.jpg" alt="The README&#x27;s tech stack and how to run it locally" width="800" height="600" loading="lazy" decoding="async"><span class="hl below" style="left:5.75%;top:5.67%;width:58.00%;height:30.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Who built it, and with what</h2>
+<h3>The team (table at the bottom of the previous screen)</h3>
+<p>Junho Park (lead and PM), Seoyeon Lee (engineer), and Haneul Kim (manager at the client). The client's requests are logged on their behalf by github-actions[bot].</p>
+<h3>Purple box: the tech stack</h3>
+<table><tr><th>Tool</th><th>What it does</th></tr>
+<tr><td>Next.js, TypeScript, Tailwind CSS</td><td>A framework for building websites, a programming language that helps prevent mistakes, and a styling tool</td></tr>
+<tr><td>Vitest, Playwright</td><td>Automated tests. Vitest tests pieces of code; Playwright clicks through the site in a real browser, like a customer would (e2e).</td></tr>
+<tr><td>Neon</td><td>The database that stores products and orders</td></tr>
+<tr><td>Stripe</td><td>Payments. For now it runs in test mode, so no real money changes hands.</td></tr>
+<tr><td>GA4, Sentry</td><td>Visitor and purchase analytics, and site error monitoring</td></tr>
+<tr><td>GitHub Actions, Vercel</td><td>Automated checks and deployment, and the service that puts the site on the internet</td></tr></table>
+<p>At first, this list named only Next.js, Vitest, GitHub Actions and Vercel. On December 6, Seoyeon Lee checked it against the tools actually in use and completed it in PR #32.</p>
+<h3>The gray box below</h3>
+<p>The commands a developer uses to run the site and its checks on their own PC.</p>
+</div></article>
+<article id="c0a-s17"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store#readme"><span class="n">17</span><span class="cap">README: how the team works</span></a></header><div class="shot"><img src="../img/r-work.jpg" alt="The README&#x27;s way of working: issues, branches, pull requests, deployment after approval" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:6.00%;top:29.67%;width:57.38%;height:42.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>The team's four-step workflow</h2>
+<table><tr><th>Step</th><th>Meaning</th></tr>
+<tr><td>1. Issue</td><td>All work starts from a to-do card. Client requests come in through a dedicated form.</td></tr>
+<tr><td>2. Branch</td><td>Work happens on a branch split off from the main code (the main branch). The name shows the type of work (feature, fix, hotfix for urgent fixes, infra for infrastructure).</td></tr>
+<tr><td>3. PR (pull request)</td><td>A PR is merged only after it passes the automated checks and one teammate approves it.</td></tr>
+<tr><td>4. Deploy after approval</td><td>Even after merging, a change reaches the live site only once it is approved. Every PR gets its own preview address so it can be checked in advance.</td></tr></table>
+<p>To learn how branches work in Git, we recommend asking Claude or a similar AI assistant. Branches are an important concept in Git, but this demo doesn't depend on them, so we have left out the explanation to save space.</p>
+<div class="take"><p><b>Summary.</b> The repo home page brings together the code, its history, the versions, the contributors and the introduction. In the next course, we look at the live site built from this code.</p></div>
+</div></article>
+</main>
+<div class="endnav"><button data-course="" disabled>← </button><button data-course="c0b" >Course 0-2 · The Harumarket Store →</button></div>
+</section>
+<section class="course" id="c0b" hidden>
+<div class="chead"><h2>Course 0-2 · The Harumarket Store</h2><p>The site built from this repo's code · <a href="https://harumarket-store.vercel.app">Open the site</a> · Screens captured December 6, 2026</p></div>
+<nav class="jump" aria-label="Jump to a screen"><div><button data-go="c0b-s1">1 Home page</button><button data-go="c0b-s2">2 Product details</button><button data-go="c0b-s3">3 Cart</button><button data-go="c0b-s4">4 Applying a coupon</button><button data-go="c0b-s5">5 Payment page (Stripe test)</button></div></nav>
+<main><article id="c0b-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/"><span class="n">1</span><span class="cap">Home page</span></a></header><div class="shot"><img src="../img/s-home.jpg" alt="Harumarket store home page: the year-end sale banner and product cards" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:2.25%;top:24.33%;width:95.50%;height:22.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>The site built from the repo's code: the Harumarket online store</h2>
+<p>This is the code from the repo in the previous course, actually running. You can open it from the address under About on the right side of the repo: <a href="https://harumarket-store.vercel.app">harumarket-store.vercel.app</a></p>
+<h3>Purple box: the year-end sale banner</h3>
+<p>This banner was added at the request of Haneul Kim, a manager at the client (issue #8 → PR #20). We follow it from request to deployment in Course 4.</p>
+<h3>Product list</h3>
+<p>Twelve household products appear as cards. For discounted products, the original price is struck through and the sale price is shown with the discount rate (for example, 18%). The product information is read from the database.</p>
+<h3>The cart icon at the top right</h3>
+<p>This is the shopping cart. A red number shows how many items are in it.</p>
+</div></article>
+<article id="c0b-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/products/dish-rack"><span class="n">2</span><span class="cap">Product details</span></a></header><div class="shot"><img src="../img/s-detail.jpg" alt="Product detail page for the dish rack: price, discount rate, description, Add to cart button" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:63.83%;width:70.50%;height:28.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Click a product to see its detail page</h2>
+<p>It shows the product name, the price, a short description and an <b>Add to cart</b> button.</p>
+<h3>How the price is shown</h3>
+<p>₩32,900 is struck through, ₩26,900 is shown in large type, and <b>18%</b> appears beside it. The original price, the sale price and the discount rate can be seen at a glance.</p>
+<h3>"← Back to list" at the top</h3>
+<p>A link back to the product list.</p>
+</div></article>
+<article id="c0b-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">3</span><span class="cap">Cart</span></a></header><div class="shot"><img src="../img/s-cart.jpg" alt="The cart: items, quantity controls, coupon field, order summary, checkout button" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:41.00%;width:70.50%;height:28.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Change quantities and use coupons in the cart</h2>
+<h3>Items in the cart</h3>
+<p>Change the quantity with − / +, and remove an item with <b>Delete</b>.</p>
+<h3>Purple box: coupons and amounts</h3>
+<p>Enter a <b>coupon code</b> and click <b>Apply</b>, and the order summary below updates right away. It has three lines: the item total, the coupon discount and the amount to pay.</p>
+<p>There are two coupons: <b>WELCOME10</b> (10% off) and <b>HARU3000</b> (₩3,000 off).</p>
+</div></article>
+<article id="c0b-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">4</span><span class="cap">Applying a coupon</span></a></header><div class="shot"><img src="../img/s-coupon.jpg" alt="Cart amounts after applying the WELCOME10 coupon: ₩2,690 discount, ₩24,210 to pay" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.75%;top:41.00%;width:70.50%;height:32.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>A coupon is applied once, to the sale price</h2>
+<p>Enter WELCOME10 and the message "WELCOME10 쿠폰을 적용했어요." ("WELCOME10 coupon applied.") appears and the amounts change.</p>
+<table><tr><th>On screen</th><th>Calculation</th></tr>
+<tr><td>Item total ₩26,900</td><td>A price that already includes the 18% discount</td></tr>
+<tr><td>Coupon discount −₩2,690</td><td>10% of ₩26,900</td></tr>
+<tr><td>Amount to pay ₩24,210</td><td>26,900 − 2,690</td></tr></table>
+<h3>Why this calculation matters</h3>
+<p>At launch, there was a bug that applied the coupon discount <b>twice</b> to products already on sale. The client reported it and the team fixed it urgently (issue #15 → PR #16, Course 6).</p>
+</div></article>
+<article id="c0b-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/cart"><span class="n">5</span><span class="cap">Payment page (Stripe test)</span></a></header><div class="shot"><img src="../img/s-stripe.jpg" alt="Stripe test payment page: Sandbox label, product, WELCOME10 discount, total ₩24,210" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.75%;top:13.00%;width:40.75%;height:43.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Payments use Stripe's test mode</h2>
+<p>Click <b>결제하기</b> (Checkout) and you are taken to a page hosted by Stripe, the payment service. The <b>Sandbox</b> label at the top means test mode: no real money changes hands.</p>
+<h3>Purple box: the amount matches the cart</h3>
+<p>Product ₩26,900, WELCOME10 discount −₩2,690, total ₩24,210: exactly the amount to pay shown in the cart.</p>
+<h3>This is also the result of a fix</h3>
+<p>For a while, even when a coupon was applied in the cart, this payment page showed the full price. The client spotted it before the sale and reported it, and the payment server was fixed to apply the coupon (issue #26 → PR #27, Course 7).</p>
+<div class="take"><p><b>Summary.</b> Product list, product details, cart, coupons, test payments and the sale banner: the repo keeps the full record of how each of these features was built and fixed, and the tour in the next course is the guide to following that record.</p></div>
+</div></article>
+</main>
+<div class="endnav"><button data-course="c0a" >← Course 0-1 · The Repo Home Page</button><button data-course="c0" >Course 0-3 · The Tour Guide →</button></div>
+</section>
+<section class="course" id="c0" hidden>
+<div class="chead"><h2>Course 0-3 · The Tour Guide</h2><p>What this repo is, and how to follow it · <a href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md">Open the tour guide</a> · Screens captured December 6, 2026</p></div>
+<nav class="jump" aria-label="Jump to a screen"><div><button data-go="c0-s1">1 The guide's first page</button><button data-go="c0-s2">2 Who's who</button><button data-go="c0-s3">3 Ten terms you need</button><button data-go="c0-s4">4 This repo's rules</button><button data-go="c0-s5">5 The list of tour courses</button><button data-go="c0-s6">6 Good to know</button><button data-go="c0-s7">7 Try it yourself: issue #21</button></div></nav>
+<main><article id="c0-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md"><span class="n">1</span><span class="cap">The guide's first page</span></a></header><div class="shot"><img src="../img/0-a.jpg" alt="The first page of the tour guide document, open on GitHub" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:34.75%;top:51.67%;width:61.75%;height:33.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>What this repo is</h2>
+<p>This repo is the record of how the digital ad agency "BridgeAd" built and ran the online store for its client, the household-goods retailer "Harumarket". This document, the <b>둘러보기 안내</b> (tour guide), helps people who don't write code follow that record in order. Going through all of it takes about 30 minutes.</p>
+<h3>What is real and what is staged</h3>
+<p>All the records are real: real code, real tests, and a website that is actually running (<a href="https://harumarket-store.vercel.app">harumarket-store.vercel.app</a>). The company and the people are fictional, and AI agents played the people's roles.</p>
+<h3>📖 The illustrated demo page</h3>
+<p>The line just below the box links to the page you are reading now. The source of this page lives in the repo's <b>docs</b> folder, and GitHub Pages publishes it at a web address.</p>
+<h3>📘 In plain words</h3>
+<p>Most issues and PRs in this repo end with a "📘 쉽게 말하면" (In plain words) section. It explains the development terms in everyday language and was added afterwards. If the main text is hard to follow, you can start with that section.</p>
+<h3>The layout of the page</h3>
+<p><b>Files</b> on the left lists the files in this repo, and the document currently open is on the right. The <b>Code · Issues · Pull requests · Actions · Projects</b> tabs at the top are where the later courses take you. You can ignore <b>Sign in / Sign up</b>: you don't need a GitHub account to look around.</p>
+</div></article>
+<article id="c0-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#누가-누구인가"><span class="n">2</span><span class="cap">Who's who</span></a></header><div class="shot"><img src="../img/0-b.jpg" alt="The &quot;who&#x27;s who&quot; table in the tour guide" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:35.33%;width:59.25%;height:50.50%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>The names on screen and the real roles</h2>
+<p>GitHub shows account names rather than people's names. This table links the two.</p>
+<table><tr><th>Name on screen</th><th>Who</th></tr>
+<tr><td>convexky</td><td><b>Junho Park</b>, platform lead and PM. Plans the work, reviews code and approves production deployments.</td></tr>
+<tr><td>seoyeon-lee-bot</td><td><b>Seoyeon Lee</b>, product engineer. Builds most of the store's features.</td></tr>
+<tr><td>github-actions[bot]</td><td>Requests from <b>Haneul Kim</b>, the manager at the client, and the results of the <b>QA bot's</b> automated checks are recorded under this name.</td></tr>
+<tr><td>vercel[bot]</td><td>Vercel, the website deployment service. It reports the status of preview sites in a table.</td></tr>
+<tr><td>dependabot[bot]</td><td>A GitHub tool that automatically proposes new versions of the external packages the site uses.</td></tr></table>
+<p>Accounts with <b>[bot]</b> after the name are automated programs, not people.</p>
+</div></article>
+<article id="c0-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#꼭-필요한-용어-열-가지"><span class="n">3</span><span class="cap">Ten terms you need</span></a></header><div class="shot"><img src="../img/0-c.jpg" alt="The glossary table in the tour guide" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:23.33%;width:59.25%;height:76.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Know these ten and you can follow along</h2>
+<p>These words come up throughout the courses. There's no need to memorize them now; come back here whenever you get stuck.</p>
+<table><tr><th>Term</th><th>In one line</th></tr>
+<tr><td>Repo (repository)</td><td>Where a project's code and its entire work history are kept</td></tr>
+<tr><td>Issue</td><td>A to-do card. Plans, client requests and bug reports all start as issues.</td></tr>
+<tr><td>Commit</td><td>One recorded change to the code: who, when, what and why</td></tr>
+<tr><td>Branch</td><td>A separate line of work that leaves the main code (main) untouched</td></tr>
+<tr><td>PR</td><td>A request that says, "Please review this and merge it into main."</td></tr>
+<tr><td>Review</td><td>A teammate's verdict: approve, request changes, or comment</td></tr>
+<tr><td>Merge</td><td>Combining a reviewed branch into main</td></tr>
+<tr><td>CI</td><td>A system that automatically runs style checks, type checks, tests and a build on every PR</td></tr>
+<tr><td>Preview</td><td>A temporary site created automatically for each PR</td></tr>
+<tr><td>Release</td><td>A marker saying, "Package the code as it stands now as v1.0.0."</td></tr></table>
+</div></article>
+<article id="c0-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#이-리포의-규칙-main-브랜치-보호"><span class="n">4</span><span class="cap">This repo's rules</span></a></header><div class="shot"><img src="../img/0-d.jpg" alt="The main branch protection rules in the tour guide" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:38.33%;width:59.25%;height:50.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Safeguards against mistakes are set as rules</h2>
+<p><b>main</b> is the main code that the live site is built from. This repo protects main with the following rules, and even the repo owner is not exempt.</p>
+<table><tr><th>Rule</th><th>Meaning</th></tr>
+<tr><td>No direct pushes</td><td>Every change must go through a PR.</td></tr>
+<tr><td>One approval + two automated checks</td><td>A PR is merged only when a teammate approves it and both CI (lint · typecheck · test · build) and the QA bot (e2e: opening the preview site in a real browser) pass.</td></tr>
+<tr><td>Approval for production deployment</td><td>Merging into main does not put a change on the site right away; Junho Park must approve it once more.</td></tr>
+<tr><td>Confirming that feedback was addressed</td><td>When changes have been requested on a PR, the reviewer approves only after confirming that each point has been fixed. This rule came from a real mistake (Course 7).</td></tr></table>
+<p>The full rules, along with the principles behind them, are in the <b>개발 정책</b> (development policy) document, and an automated check fails if the document and the actual settings disagree.</p>
+</div></article>
+<article id="c0-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#2-둘러보기-코스"><span class="n">5</span><span class="cap">The list of tour courses</span></a></header><div class="shot"><img src="../img/0-e.jpg" alt="Courses 1 and 2 in the tour guide&#x27;s course list" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:28.33%;width:59.25%;height:71.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Ten courses</h2>
+<p>Chapter 2 of the guide groups the repo's main records into ten courses and presents them in order. Click the blue link in each course to open the issue or PR. The remaining courses of this demo follow the same order.</p>
+<table><tr><th>Course</th><th>What it shows</th></tr>
+<tr><td>1 Planning</td><td>Work starts with an issue</td></tr>
+<tr><td>2 Development and review</td><td>How a single PR gets merged</td></tr>
+<tr><td>3 Requested changes</td><td>When a reviewer blocks a merge</td></tr>
+<tr><td>4 A client request</td><td>From the client's check on the preview to deployment</td></tr>
+<tr><td>5 An outage</td><td>An ignored warning → an outage → a revert → a new rule</td></tr>
+<tr><td>6 A hotfix</td><td>Fixing an urgent bug, proven with a test</td></tr>
+<tr><td>7 Turning a mistake into a rule</td><td>A review approved without checking → a postmortem → the development policy</td></tr>
+<tr><td>8 Automation</td><td>Where the automated checks and deployments do their work</td></tr>
+<tr><td>9 Version history</td><td>Releases from v1.0.0 to v1.1.2</td></tr>
+<tr><td>10 The project board</td><td>The whole team's to-do board</td></tr></table>
+</div></article>
+<article id="c0-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#3-알아-두면-좋은-점"><span class="n">6</span><span class="cap">Good to know</span></a></header><div class="shot"><img src="../img/0-f.jpg" alt="Chapter 3 of the tour guide, good to know" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:53.67%;width:59.25%;height:44.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>Things that may puzzle you in the records</h2>
+<h3>Automated comments in English</h3>
+<p>Posts by Vercel and Dependabot are left in their original English, since the tools wrote them, with a Korean explanatory comment right below each one.</p>
+<h3>Traces left while making the demo</h3>
+<p>A few misplaced comments and duplicate reviews on some PRs are mistakes made by the automation that produced the demo. Rather than deleting them, the team added notes explaining what happened. Real teams don't delete GitHub records either; they add an explanation.</p>
+<h3>The "edited" label</h3>
+<p>Some PR descriptions didn't match the actual code and were corrected later. Whether a person or an AI wrote it, checking a description against the code is part of reviewing.</p>
+<h3>Text rewritten later</h3>
+<p>The bodies of issues #24 and #28 and the summaries of releases v1.1.1 and v1.1.2 were first posted empty or cut off, and were rewritten afterwards.</p>
+</div></article>
+<article id="c0-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/%EB%91%98%EB%9F%AC%EB%B3%B4%EA%B8%B0.md#4-직접-해-보기-이슈-21"><span class="n">7</span><span class="cap">Try it yourself: issue #21</span></a></header><div class="shot"><img src="../img/0-g.jpg" alt="Chapter 4 of the tour guide, try it yourself" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:38.00%;width:59.25%;height:52.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<h2>The last task has been left for you</h2>
+<p><b>Issue #21</b> was deliberately left open as an exercise: redoing, properly this time, the work that was reverted during the outage in Course 5.</p>
+<h3>How to do it with Claude Code</h3>
+<p>Connect this repo to Claude Code and ask, "Read issue #21, do the work and open a PR." The repo's <b>CLAUDE.md</b> sets out the team's rules (write in Korean, branch names, tests), and Claude Code follows them. When the PR opens, the automated checks and the QA bot run and a preview site is created.</p>
+<h3>Why you don't need to worry</h3>
+<p>Because main is protected, the live site cannot change without a review and approval from the repo owner.</p>
+<h3>What you need</h3>
+<p>To try it yourself, you need a GitHub account and an invitation to join this repo as a collaborator.</p>
+<div class="take"><p><b>The key point of Course 0.</b> This repo is a complete record of one team's work from start to finish. From the next course on, we follow that record one real screen at a time.</p></div>
+</div></article>
+</main>
+<div class="endnav"><button data-course="c0b" >← Course 0-2 · The Harumarket Store</button><button data-course="c1" >Course 1 · Issue #3 →</button></div>
+</section>
+<section class="course" id="c1" hidden>
+<div class="chead"><h2>Course 1 · Issue #3</h2><p>Work starts with a written plan · <a href="https://github.com/convexky/harumarket-store/issues/3">Open issue #3</a> · Screens captured December 6, 2026</p><div class="story"><p><b>The situation.</b> In December 2026, Harumarket, an online household-goods retailer, hired the digital ad agency BridgeAd to build its online store. The goal was to open before the year-end sale, with a site where customers could browse products, add them to a cart, use coupons and pay. Two people on the development team took it on: Junho Park, the lead, and Seoyeon Lee, the engineer.</p>
+<p><b>The first dilemma.</b> On the morning of December 5, Junho split the work into five planning issues: the product list; the cart, coupons and checkout; visitor analytics; automated QA; and the subject of this course, <b>issue #3, "CI 파이프라인과 운영 배포 구성" (set up the CI pipeline and production deployment)</b>. He was eager to start with the features customers would see, but he changed the order. The two of them would be pushing code several times a day, and if one person's mistake went straight to the live site, the store could grind to a halt in the middle of the year-end sale.</p>
+<p><b>The solution.</b> So the first task was not a feature but a <b>gate</b>: a system that automatically checks code every time it is pushed and lets only approved changes reach the live site. Junho took this task himself, put it in the "needed for launch" bundle (milestone v1.0) and wrote down five completion criteria. A few minutes later, the moment his code change (PR #9) passed review and was merged, the issue closed on its own.</p>
+<p class="next">Let's look at how the development team wrote down this first task on GitHub, and how they tracked it.</p></div></div>
+<nav class="jump" aria-label="Jump to a screen"><div><button data-go="c1-s1">1 Creating an issue: New issue</button><button data-go="c1-s2">2 Choosing a form</button><button data-go="c1-s3">3 Filling in the form</button><button data-go="c1-s4">4 Creating the issue</button><button data-go="c1-s5">5 Assignee and labels</button><button data-go="c1-s6">6 The list of labels</button><button data-go="c1-s7">7 Adding it to the launch bundle</button><button data-go="c1-s8">8 The list of milestones</button><button data-go="c1-s9">9 Putting it in the board's "to do" column</button><button data-go="c1-s10">10 Linking the issue and the PR with "Closes #3"</button><button data-go="c1-s11">11 The work begins</button><button data-go="c1-s12">12 The PR is merged and the issue closes by itself</button><button data-go="c1-s13">13 On to the board's "done" column</button><button data-go="c1-s14">14 Included in the launch version</button><button data-go="c1-s15">15 The project board</button></div></nav>
+<main><article id="c1-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues"><span class="n">1</span><span class="cap">Creating an issue: New issue</span></a></header><div class="shot"><img src="../img/h-issues.jpg" alt="The issue list on the Issues tab and the New issue button" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:87.50%;top:23.67%;width:11.00%;height:7.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="1/3"><span class="when">How to · 1/3</span><p><b>Issues</b> tab at the top → green <b>New issue</b> button at the top right</p></div>
+<h2>To-do cards are created on the Issues tab</h2>
+<p>Click the <b>Issues</b> tab to see this repo's list of issues. To create a new card, click <b>New issue</b> at the top right. Only signed-in users can click it.</p>
+<h3>How to read the list</h3>
+<table><tr><th>Item on screen</th><th>Meaning</th></tr>
+<tr><td><span data-claim="issues_open" data-value="1">Open 1</span> · <span data-claim="issues_closed" data-value="11">Closed 11</span></td><td>1 open issue (still to do) and 11 closed issues (done)</td></tr>
+<tr><td>is:issue state:open</td><td>The current filter: only open issues are shown. Click Closed to see finished issues.</td></tr>
+<tr><td>Author · Labels · Projects</td><td>Menus for filtering by author, label or board</td></tr></table>
+<p>The one card left now is #21. Issue #3, the subject of this course, is under Closed.</p>
+</div></article>
+<article id="c1-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/tree/main/.github/ISSUE_TEMPLATE"><span class="n">2</span><span class="cap">Choosing a form</span></a></header><div class="shot"><img src="../img/f-issue.jpg" alt="Three issue form files: bug report, client request, feature plan" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.00%;top:48.67%;width:65.50%;height:21.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="2/3"><span class="when">How to · 2/3</span><p>On the screen that appears after New issue, pick a form: <b>기능 기획</b> (feature plan) · 버그 리포트 (bug report) · 고객 요청 (client request)</p></div>
+<h2>This team never writes a blank issue</h2>
+<p>Clicking New issue (after signing in) brings up a screen where you choose one of three forms. Those forms are the files in this folder.</p>
+<table><tr><th>Form</th><th>When to use it</th></tr>
+<tr><td>Feature plan (feature-plan)</td><td>New features or infrastructure work. The form Junho used for issue #3</td></tr>
+<tr><td>Bug report (bug-report)</td><td>When the site is not working as it should</td></tr>
+<tr><td>Client request (client-request)</td><td>Change requests from the client</td></tr></table>
+<p>Because <b>config.yml</b> blocks blank issues without a form, every issue starts from one of the three.</p>
+</div></article>
+<article id="c1-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/.github/ISSUE_TEMPLATE/feature-plan.yml"><span class="n">3</span><span class="cap">Filling in the form</span></a></header><div class="shot"><img src="../img/h-form1.jpg" alt="Preview of the feature plan form: the goal field" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:64.17%;width:28.00%;height:29.17%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="3/3"><span class="when">How to · 3/3</span><p>Fill in the form's fields: <b>목표*</b> (goal) · <b>작업 범위*</b> (scope) · 완료 조건 (done when) → write a title and click <b>Create</b></p></div>
+<h2>The fields tell you what to write</h2>
+<p>This is a preview of the feature plan form. The same fields appear when you actually write an issue.</p>
+<table><tr><th>Field</th><th>What goes in it</th></tr>
+<tr><td>목표 (goal) *</td><td>"What will be possible once this is done?" The red asterisk means the field is required.</td></tr>
+<tr><td>작업 범위 (scope) *</td><td>A list of tasks: how far the work goes</td></tr>
+<tr><td>완료 조건 (done when)</td><td>A checklist, "- [ ] …": the criteria for calling the work finished</td></tr></table>
+<p>You can also set the assignee, labels, milestone and project in the panel on the right, or change them later in the issue's sidebar. Junho's issue #3 was written with exactly this form (next screen).</p>
+</div></article>
+<article id="c1-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">4</span><span class="cap">Creating the issue</span></a></header><div class="shot"><img src="../img/1-1.jpg" alt="The top of issue #3: title and body" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:23.00%;width:64.50%;height:77.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Issues tab › New issue › feature plan form" data-when="Dec 5, 8:47 AM"><span class="when">Dec 5, 8:47 AM</span><p><b>Junho Park</b> · Issues tab › New issue › feature plan form</p><p>Created issue #3 "[기획] CI 파이프라인과 운영 배포 구성" and wrote the goal, scope and completion criteria</p></div>
+<h2>Work starts with a written plan</h2>
+<p>An <b>issue</b> is a to-do card. Junho created this card before writing a single line of code. At the same moment he also created issues #4–#7, dividing the work leading up to launch into five cards.</p>
+<h3>Goal</h3>
+<p>Check every change automatically, and deploy to production only after approval.</p>
+<h3>Scope</h3>
+<p>Six items, including building the automated checks, protection rules for the main code, deployment after approval, and managing passwords and keys.</p>
+<h3>Completion criteria</h3>
+<p>"Done means this" is written as five checkboxes. Reviewers later check the work against this list.</p>
+</div></article>
+<article id="c1-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">5</span><span class="cap">Assignee and labels</span></a></header><div class="shot"><img src="../img/1-1.jpg" alt="Assignees and Labels in the right sidebar of issue #3" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:68.75%;top:37.00%;width:29.50%;height:18.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Issue #3 › right sidebar › Assignees, Labels" data-when="Dec 5, 8:47 AM"><span class="when">Dec 5, 8:47 AM</span><p><b>Junho Park</b> · Issue #3 › right sidebar › Assignees, Labels</p><p>Assigned himself and added the type:infra label</p></div>
+<h2>Who owns it, and what kind of work is it?</h2>
+<table><tr><th>Item on screen</th><th>Meaning</th></tr>
+<tr><td>Assignees · convexky</td><td>The person responsible. Infrastructure is the lead's job, so Junho took it himself. Everyone knows whom to ask.</td></tr>
+<tr><td>Labels · type:infra</td><td>A colored tag that classifies the work: here, infrastructure. Other labels distinguish features, bugs and client requests.</td></tr></table>
+<h3>How to do it</h3>
+<p>Click the gear next to <b>Assignees</b> on the right of the issue page → choose a person. <b>Labels</b> works the same way. Only signed-in team members can change them.</p>
+<p>The timeline also records this in two lines: <q>self-assigned this</q> and <q>added type:infra</q>.</p>
+</div></article>
+<article id="c1-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/labels"><span class="n">6</span><span class="cap">The list of labels</span></a></header><div class="shot"><img src="../img/h-labels.jpg" alt="Issues › Labels: the team&#x27;s nine labels and their descriptions" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:27.50%;top:31.00%;width:70.00%;height:67.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="Labels"><span class="when">How to · Labels</span><p><b>Labels</b> on the left of the Issues tab → the team's list of labels. Signed-in team members can create a new one with <b>New label</b>, choosing its name, color and description.</p></div>
+<h2>Labels are the whole team's filing system</h2>
+<p>The <b>type:infra</b> label on issue #3 was picked from this list. The team defines its labels in advance instead of inventing them on the spot.</p>
+<table><tr><th>Label</th><th>Meaning</th></tr>
+<tr><td>type: feature · bug · infra · deps · process</td><td>The kind of work: a new feature, a bug, infrastructure, an external package update, or development process and postmortems</td></tr>
+<tr><td>source:client</td><td>Work requested by the client</td></tr>
+<tr><td>priority:high</td><td>Handle first</td></tr>
+<tr><td>qa:auto</td><td>An issue opened automatically by the QA bot</td></tr>
+<tr><td>accessibility</td><td>A label left over from GitHub's defaults (its description is in English)</td></tr></table>
+<p>Click a label to see only the issues that carry it. The <b>1</b> on the right means there is one open issue labeled type:deps (#21).</p>
+</div></article>
+<article id="c1-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">7</span><span class="cap">Adding it to the launch bundle</span></a></header><div class="shot"><img src="../img/1-2.jpg" alt="The first line of the issue #3 timeline and the Milestone on the right" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:15.67%;width:64.62%;height:5.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Issue #3 › right sidebar › Milestone" data-when="Dec 5, 8:47 AM"><span class="when">Dec 5, 8:47 AM</span><p><b>Junho Park</b> · Issue #3 › right sidebar › Milestone</p><p>Added it to the "v1.0 오픈" (v1.0 launch) milestone, recorded as the first line of the timeline</p></div>
+<h2>Milestones: bundles of work with a deadline</h2>
+<p>The first line of the timeline reads <q>added this to the v1.0 오픈 milestone</q>. A <b>milestone</b> is a bundle of issues that share a goal and a deadline; here it is "everything needed for launch".</p>
+<h3>How to do it</h3>
+<p>Click the gear next to <b>Milestone</b> on the right → choose the bundle. The bundles themselves are created under <b>Milestones</b> on the left of the Issues tab, where you set a name and a due date.</p>
+<p>The Milestone panel on the right shows progress. Right now it reads <b>100% complete</b>: all five issues in the bundle are closed. The bundle was closed when v1.0.0 was released (screen 14).</p>
+</div></article>
+<article id="c1-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/milestones?state=closed"><span class="n">8</span><span class="cap">The list of milestones</span></a></header><div class="shot"><img src="../img/h-milestones.jpg" alt="Issues › Milestones: v1.1 연말 세일 and v1.0 오픈, both at 100%" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:27.50%;top:18.33%;width:70.00%;height:29.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="Milestones"><span class="when">How to · Milestones</span><p><b>Milestones</b> on the left of the Issues tab → the list of bundles and their progress. Signed-in team members create one with <b>New milestone</b>, setting a name, description and due date.</p></div>
+<h2>Each bundle's progress is calculated automatically</h2>
+<table><tr><th>Milestone</th><th>Meaning</th></tr>
+<tr><td>v1.0 오픈 (v1.0 launch) · 5/5</td><td>"하루마켓 스토어 첫 오픈" (the first launch of the Harumarket store). All five planning issues, including issue #3, are closed: 100%</td></tr>
+<tr><td>v1.1 연말 세일 (v1.1 year-end sale) · 2/2</td><td>"연말 프로모션 대응" (handling the year-end promotion). Two issues, including the sale banner request</td></tr></table>
+<p>The green bar fills up by itself as issues close. Nobody has to calculate the progress and report it. <b>Open 0 · Closed 2</b> at the top means both bundles are finished and closed.</p>
+<h3>A candid note</h3>
+<p>"No due date": neither bundle has a deadline set. A real team would normally enter the launch date and the start of the sale (December 20) as due dates.</p>
+</div></article>
+<article id="c1-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">9</span><span class="cap">Putting it in the board's "to do" column</span></a></header><div class="shot"><img src="../img/1-2.jpg" alt="Issue #3 timeline: added to the board, moved to 할 일 (to do)" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:34.33%;width:64.62%;height:12.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Project board &quot;하루마켓 스토어&quot; › Status" data-when="Dec 5, 8:47 AM"><span class="when">Dec 5, 8:47 AM</span><p><b>Junho Park</b> · Project board "하루마켓 스토어" › Status</p><p>Put the card on the board and set its status to "할 일" (to do)</p></div>
+<h2>Pinning the card to the project board</h2>
+<table><tr><th>Text on screen</th><th>What happened</th></tr>
+<tr><td><q>added this to 하루마켓 스토어</q></td><td>The card was added to the team's <b>project board</b>. The board gathers all of the team's to-dos by status (to do / in progress / done).</td></tr>
+<tr><td><q>moved this to 할 일</q></td><td>Marks it as not started yet ("할 일" means "to do").</td></tr></table>
+<h3>How to do it</h3>
+<p>Click the gear next to <b>Projects</b> on the right → choose the board, then pick a column under <b>Status</b>. You can also drag the card on the board itself.</p>
+<p>Everything up to this point was recorded at once, at the moment the issue was created. Now the card waits for someone to pick it up.</p>
+</div></article>
+<article id="c1-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">10</span><span class="cap">Linking the issue and the PR with "Closes #3"</span></a></header><div class="shot"><img src="../img/2-2.jpg" alt="The related issue in the body of PR #9: Closes #3" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.38%;top:28.33%;width:52.50%;height:10.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="Link"><span class="when">How to · Link</span><p>Write one line in the PR body: <b>Closes #issue-number</b> (or Fixes #number). Fixes is used for bug fixes.</p></div>
+<h2>One line ties the issue to the code</h2>
+<p>This is the body of PR #9, opened by Junho. The single line <code>Closes #3</code> under <b>관련 이슈</b> (related issue) is the key mechanism of this course.</p>
+<table><tr><th>Because of this one line</th><th>What happens</th></tr>
+<tr><td>When the PR is opened</td><td>PR #9 appears linked on issue #3 (in the Development panel).</td></tr>
+<tr><td>When the PR is merged</td><td>Issue #3 closes by itself.</td></tr></table>
+<p>The team's PR form has a "related issue" section built in, so this line is hard to forget. This screen appears again when we look at PR #9 in Course 2.</p>
+</div></article>
+<article id="c1-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">11</span><span class="cap">The work begins</span></a></header><div class="shot"><img src="../img/1-2.jpg" alt="Issue #3 timeline: moved from to do to in progress, with the PR under Development on the right" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:47.00%;width:64.62%;height:5.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Pull requests › PR #9 › body &quot;Closes #3&quot;" data-when="Dec 5, 9:04 AM"><span class="when">Dec 5, 9:04 AM</span><p><b>Junho Park</b> · Pull requests › PR #9 › body "Closes #3"</p><p>Pushed the CI and deployment code as two commits and opened PR #9. It was linked to issue #3 automatically, and the board card moved to "진행 중" (in progress)</p></div>
+<h2>When a PR arrives, the card moves</h2>
+<p>Seventeen minutes after creating the issue, Junho opened <b>PR #9</b> containing the actual code. Because the PR body says <code>Closes #3</code>, GitHub links the two.</p>
+<table><tr><th>Text on screen</th><th>What happened</th></tr>
+<tr><td><q>moved this from 할 일 to 진행 중</q></td><td>The card moved to the "in progress" column on the board.</td></tr></table>
+<p>When you are signed in, you see one more line just above this one: <q>mentioned this … #9</q>. The same link also appears in the <b>Development</b> panel at the bottom right.</p>
+<p>We follow the review and the fixes inside PR #9 in Course 2.</p>
+</div></article>
+<article id="c1-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">12</span><span class="cap">The PR is merged and the issue closes by itself</span></a></header><div class="shot"><img src="../img/1-2.jpg" alt="Issue #3 timeline: closed this as completed in #9" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:55.00%;width:64.62%;height:6.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="GitHub (automatic)" data-where="Issue #3 › status and timeline" data-when="Dec 5, 9:08 AM"><span class="when">Dec 5, 9:08 AM</span><p><b>GitHub (automatic)</b> · Issue #3 › status and timeline</p><p>When PR #9 was merged, closed the issue as completed because of "Closes #3". The badge under the title changed to Done</p></div>
+<h2>Nobody closed it by hand</h2>
+<p><q>closed this as completed in #9</q>. The moment PR #9 was <b>merged</b> into main, after Seoyeon's review and approval, GitHub closed this issue by itself. This means an issue cannot be marked complete unless the code has actually gone in.</p>
+<h3>A candid note</h3>
+<p>The five completion-criteria checkboxes in the issue body are still empty. The work was finished in PR #9, but nobody came back to check them off, and GitHub doesn't check them off automatically. This happens a lot in real teams too. Checking them off is simple: any team member with write access can click the checkboxes in the issue body.</p>
+</div></article>
+<article id="c1-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">13</span><span class="cap">On to the board's "done" column</span></a></header><div class="shot"><img src="../img/1-2.jpg" alt="Last line of the issue #3 timeline: moved from in progress to done" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:63.33%;width:64.62%;height:6.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Project board &quot;하루마켓 스토어&quot; › Status" data-when="Dec 5, 9:08 AM"><span class="when">Dec 5, 9:08 AM</span><p><b>Junho Park</b> · Project board "하루마켓 스토어" › Status</p><p>Moved the card to "완료" (done) once the issue closed</p></div>
+<h2>To do → in progress → done</h2>
+<p><q>moved this from 진행 중 to 완료</q>. At the same moment the issue closed, the card moved to the "done" column on the board. The Status in the <b>Projects</b> panel on the right also says "완료" (done).</p>
+<p>In 21 minutes the card passed through all three columns. A team lead or a client can see how far each piece of work has come just by looking at the board, and nobody had to write a separate progress report.</p>
+</div></article>
+<article id="c1-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/3"><span class="n">14</span><span class="cap">Included in the launch version</span></a></header><div class="shot"><img src="../img/1-2.jpg" alt="The Development panel at the bottom right of issue #3: PR #9 and v1.0.0" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:69.50%;top:53.67%;width:27.75%;height:13.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Releases › v1.0.0 &quot;하루마켓 스토어 오픈&quot;" data-when="Dec 6, 4:28 AM"><span class="when">Dec 6, 4:28 AM</span><p><b>Junho Park</b> · Releases › v1.0.0 "하루마켓 스토어 오픈"</p><p>Published the launch version v1.0.0 and closed the "v1.0 오픈" milestone (5 of 5 issues done)</p></div>
+<h2>From a to-do card to the code and the released version</h2>
+<p>The <b>Development</b> panel at the bottom right shows both the PR that closed this issue and <b>v1.0.0</b>, the release that shipped that code.</p>
+<p>The "gate" that began with issue #3 went out that night in the launch version, together with the other four features. It works the other way around too: from any piece of code on the live site you can follow these links back to "why it exists".</p>
+</div></article>
+<article id="c1-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/users/convexky/projects/1"><span class="n">15</span><span class="cap">The project board</span></a></header><div class="shot"><img src="../img/10-board.jpg" alt="The 하루마켓 스토어 project board: titles, assignees and status of 11 issues" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:0.00%;top:26.67%;width:100.00%;height:58.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park · Seoyeon Lee" data-where="Project board &quot;하루마켓 스토어&quot;" data-when="As of Dec 6"><span class="when">As of Dec 6</span><p><b>Junho Park · Seoyeon Lee</b> · Project board "하루마켓 스토어"</p><p>Over two days, 11 issues followed the same path (to do → in progress → done). Only #21 remains</p></div>
+<h2>The whole team's to-dos in one table</h2>
+<p>Open it by clicking <b>하루마켓 스토어</b> in the sidebar or timeline of issue #3. The first row is issue #3, the one we have just followed.</p>
+<p><b>Title</b> is the issue title, <b>Assignees</b> the person responsible and <b>Status</b> the current state. Ten of the eleven are "완료" (done), and only #21 is "할 일" (to do). #21 is an exercise left for you to pick up and try yourself.</p>
+<div class="take"><p><b>The key point of Course 1.</b> The issue is created, assigned, classified and put on the board; it closes by itself when the PR is merged, and it ends up in a released version. Each step was recorded automatically, along with who did it and when.</p></div>
+</div></article>
+</main>
+<div class="endnav"><button data-course="c0" >← Course 0-3 · The Tour Guide</button><button data-course="c2" >Course 2 · PR #9 →</button></div>
+</section>
+<section class="course" id="c2" hidden>
+<div class="chead"><h2>Course 2 · PR #9</h2><p>How a code change gets through review and into the main code · <a href="https://github.com/convexky/harumarket-store/pull/9">Open PR #9</a> · Screens captured December 6, 2026</p><div class="story"><p><b>The situation.</b> This is where the job Junho took on in Course 1, "a gate that checks code automatically and deploys only after approval", actually gets built. Junho created a separate line of work called <code>infra/ci-pipeline</code> and worked there, leaving the main code untouched. In two commits he built the automated checks and an approval-based deployment, and he switched off the hosting service's feature that deployed every change immediately on its own.</p>
+<p><b>The concern.</b> Even the code that builds the gate has to go through a gate. Junho asked Seoyeon to review it, and she pointed out two things. One was a setting that said "always use whatever version is newest": as written, the checks could suddenly break one day even though nobody had changed anything. The other was a question: "If the person who approves production deployments is on vacation, how do we ship an urgent deployment?"</p>
+<p><b>The resolution.</b> Junho pushed one more commit to the same PR to pin the version, and replied that he would handle approvals himself for the time being and that every deployment would leave a record. Seoyeon confirmed the change and approved, and all the automated checks were green. When Junho merged, issue #3 from Course 1 closed automatically. Junho then immediately switched on the protection rules for the main code. From that point on, every line of code in this repo has to pass one teammate's approval and the automated checks he had just built (CI) before it can enter main, and Junho, the repo owner, is no exception. It took about five minutes from the first commit to the merge. It was this fast only because AI agents played the developers; they followed the same procedure as a human team, which would typically take about a day.</p>
+<p class="next">Let's look at how the development team pushed, reviewed and merged a single code change on GitHub.</p></div></div>
+<nav class="jump" aria-label="Jump to a screen"><div><button data-go="c2-s1">1 Two commits on a separate branch</button><button data-go="c2-s2">2 How to open a PR: New pull request</button><button data-go="c2-s3">3 The PR form</button><button data-go="c2-s4">4 Opening PR #9</button><button data-go="c2-s5">5 What the description says</button><button data-go="c2-s6">6 Asking Seoyeon for a review</button><button data-go="c2-s7">7 A preview site appears</button><button data-go="c2-s8">8 The automated checks run</button><button data-go="c2-s9">9 Seoyeon's review</button><button data-go="c2-s10">10 How to leave a line comment</button><button data-go="c2-s11">11 The second line comment: a question</button><button data-go="c2-s12">12 Fix, then reply</button><button data-go="c2-s13">13 Approval</button><button data-go="c2-s14">14 The merge</button><button data-go="c2-s15">15 The result: three commits</button></div></nav>
+<main><article id="c2-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">1</span><span class="cap">Two commits on a separate branch</span></a></header><div class="shot"><img src="../img/2-3.jpg" alt="PR #9 timeline: Junho Park&#x27;s two commits" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:8.75%;top:32.50%;width:55.25%;height:11.83%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Branch infra/ci-pipeline › commits" data-when="Dec 5, 9:03–9:04 AM"><span class="when">Dec 5, 9:03–9:04 AM</span><p><b>Junho Park</b> · Branch infra/ci-pipeline › commits</p><p>Pushed two commits, "ci: CI 워크플로 추가" (add the CI workflow) and "ci: 운영 배포 워크플로 추가" (add the production deployment workflow)</p></div>
+<h2>Work happens separately, without touching the main code</h2>
+<p>Junho split a line of work off <b>main</b> (the main code the live site is built from), creating a <b>branch</b> called <b>infra/ci-pipeline</b>, and worked there. The infra/ prefix follows the team rule for infrastructure work.</p>
+<p>He pushed two commits to that branch, 30 seconds apart.</p>
+<table><tr><th>Commit</th><th>What it changed</th></tr>
+<tr><td>ci: CI 워크플로 추가 (add the CI workflow)</td><td>A system that automatically runs style checks, type checks, tests and a build every time code is pushed</td></tr>
+<tr><td>ci: 운영 배포 워크플로 추가 (add the production deployment workflow)</td><td>A system that deploys to the live site only after approval, once a change is merged into main</td></tr></table>
+<p>The green ✓ and the IDs on the right (cd09420, 8f12843) show that each commit passed its automated checks, followed by each commit's ID.</p>
+<h3>How to do it</h3>
+<p>Branches and commits are usually created on a developer's PC (or with Claude Code) and then pushed to GitHub. You can also edit a file directly on GitHub and commit it there.</p>
+</div></article>
+<article id="c2-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pulls?q=is%3Apr+is%3Aclosed"><span class="n">2</span><span class="cap">How to open a PR: New pull request</span></a></header><div class="shot"><img src="../img/h-pulls.jpg" alt="The list on the Pull requests tab and the New pull request button" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:84.00%;top:24.67%;width:14.00%;height:4.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="1/2"><span class="when">How to · 1/2</span><p><b>Pull requests</b> tab at the top → <b>New pull request</b> at the top right → choose the branches to merge (infra/ci-pipeline → main)</p></div>
+<h2>PRs live on the Pull requests tab</h2>
+<p>When you push a branch, GitHub also pops up a prompt asking whether you want to open a PR from it. Only signed-in team members can open PRs.</p>
+<h3>How to read the list</h3>
+<table><tr><th>Item on screen</th><th>Meaning</th></tr>
+<tr><td>Open 0 · Closed 18</td><td>0 PRs under review, 18 finished</td></tr>
+<tr><td>Purple icon</td><td>Merged. A PR that was closed without being merged has a red icon.</td></tr>
+<tr><td>Approved · ✓ 4/4</td><td>Approved, and all 4 automated checks passed</td></tr>
+<tr><td>Owner · Collaborator</td><td>Whether the author is the repo owner (Junho Park) or a collaborator (Seoyeon Lee)</td></tr></table>
+<p>PR #9 is further down this list.</p>
+</div></article>
+<article id="c2-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/.github/pull_request_template.md"><span class="n">3</span><span class="cap">The PR form</span></a></header><div class="shot"><img src="../img/h-prtemplate.jpg" alt="The PR form file: changes, related issue, how to verify, responses to review comments" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:36.00%;top:53.00%;width:59.50%;height:47.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="2/2"><span class="when">How to · 2/2</span><p>Click New pull request and the body is pre-filled with this form → fill in the sections, choose a reviewer under <b>Reviewers</b> on the right, then click <b>Create pull request</b></p></div>
+<h2>The PR description has a form too</h2>
+<table><tr><th>Section</th><th>What goes in it</th></tr>
+<tr><td>변경 내용 (changes)</td><td>What was changed and why</td></tr>
+<tr><td>관련 이슈 (related issue)</td><td><code>Closes #number</code>. When the PR is merged, that issue closes by itself (Course 1).</td></tr>
+<tr><td>확인 방법 (how to verify)</td><td>A checklist for the reviewer: the automated checks pass, and the page looks right on the preview site</td></tr>
+<tr><td>리뷰 지적 반영 (review responses)</td><td>When changes are requested, how each point was fixed</td></tr></table>
+<p>The last section, "review responses", didn't exist at the time of PR #9. It was added a day later, after a review mistake (Course 7).</p>
+</div></article>
+<article id="c2-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">4</span><span class="cap">Opening PR #9</span></a></header><div class="shot"><img src="../img/2-1.jpg" alt="The top of PR #9: title, branch information, four tabs, body" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:30.00%;width:95.00%;height:13.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Pull requests › New pull request › PR #9" data-when="Dec 5, 9:04 AM"><span class="when">Dec 5, 9:04 AM</span><p><b>Junho Park</b> · Pull requests › New pull request › PR #9</p><p>Opened PR #9, "ci: CI 파이프라인과 운영 배포 워크플로 구성" (set up the CI pipeline and production deployment workflows), asking to merge infra/ci-pipeline into main</p></div>
+<h2>A PR is a request: "Please review this, then merge it"</h2>
+<p>Below the title, <q>convexky merged 3 commits into main from infra/ci-pipeline</q> shows the current state. When the PR was first opened, it had two commits and its status was a green <b>Open</b>. One more commit was added during the review (screen 12).</p>
+<h3>The four tabs</h3>
+<table><tr><th>Tab</th><th>What you see</th></tr>
+<tr><td>Conversation</td><td>The description, reviews and comments, in time order. Most of this course happens here.</td></tr>
+<tr><td>Commits</td><td>The list of commits in this PR (screen 15)</td></tr>
+<tr><td>Checks</td><td>The results of the automated checks (screen 8)</td></tr>
+<tr><td>Files changed</td><td>The code that actually changed (screen 10). <b>+91</b> on the right means 91 lines were added.</td></tr></table>
+</div></article>
+<article id="c2-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">5</span><span class="cap">What the description says</span></a></header><div class="shot"><img src="../img/2-2.jpg" alt="PR description: related issue Closes #3, verification checkboxes, In plain words" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.38%;top:28.33%;width:52.50%;height:32.50%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #9 › description" data-when="Dec 5, 9:04 AM"><span class="when">Dec 5, 9:04 AM</span><p><b>Junho Park</b> · PR #9 › description</p><p>Following the form, wrote the changes, Closes #3, and three verification steps. At this moment the PR was linked to issue #3 and the board card moved to "진행 중" (in progress)</p></div>
+<h2>What changed, and how to verify it</h2>
+<h3>Related issue: Closes #3</h3>
+<p>This single line links the PR to issue #3 from Course 1. Once the PR is merged, issue #3 closes.</p>
+<h3>How to verify</h3>
+<p>Three things the reviewer is asked to check: that the automated checks run, that a preview site is created, and that after the merge the production deployment waits for approval.</p>
+<h3>📘 In plain words</h3>
+<p>An explanation added later for readers who don't write code.</p>
+</div></article>
+<article id="c2-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">6</span><span class="cap">Asking Seoyeon for a review</span></a></header><div class="shot"><img src="../img/2-3.jpg" alt="PR #9 timeline: requested a review from seoyeon-lee-bot" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.75%;top:47.33%;width:55.25%;height:5.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #9 › right sidebar › Reviewers" data-when="Dec 5, 9:04 AM"><span class="when">Dec 5, 9:04 AM</span><p><b>Junho Park</b> · PR #9 › right sidebar › Reviewers</p><p>Assigned Seoyeon Lee as reviewer, recorded on the timeline as "requested a review"</p></div>
+<h2>In this repo, nothing is merged without one teammate's approval</h2>
+<p><q>convexky requested a review from seoyeon-lee-bot</q>. Junho asked Seoyeon to review the change, and a "review requested" notification appeared on her screen.</p>
+<h3>How to do it</h3>
+<p>Click the gear next to <b>Reviewers</b> on the right of the PR page → choose a person. When the review is done, the result (✓ for approved, and so on) appears next to their name (top right of screen 4).</p>
+</div></article>
+<article id="c2-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">7</span><span class="cap">A preview site appears</span></a></header><div class="shot"><img src="../img/2-3.jpg" alt="The Vercel bot&#x27;s preview table: harumarket-store, Ready, Preview" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.50%;top:56.33%;width:54.75%;height:26.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="vercel[bot] (automatic)" data-where="PR #9 › Conversation › comment" data-when="Dec 5, 9:04 AM"><span class="when">Dec 5, 9:04 AM</span><p><b>vercel[bot] (automatic)</b> · PR #9 › Conversation › comment</p><p>Built a preview site from this PR's code and posted a status table</p></div>
+<h2>You can see the real pages before merging</h2>
+<p>As soon as the PR was opened, Vercel, the hosting service, posted a comment automatically. It points to a temporary site built from this PR's code alone.</p>
+<table><tr><th>Item on screen</th><th>Meaning</th></tr>
+<tr><td>Ready</td><td>The preview site is ready.</td></tr>
+<tr><td>Preview</td><td>Click to open that site.</td></tr>
+<tr><td>Updated</td><td>When it was last updated. It is rebuilt every time a commit is pushed.</td></tr></table>
+<p>Because the tool wrote this comment, it was left in English, with a separate Korean comment explaining it. The same address is used to show the client the results in advance (Course 4).</p>
+</div></article>
+<article id="c2-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/checks"><span class="n">8</span><span class="cap">The automated checks run</span></a></header><div class="shot"><img src="../img/2-9.jpg" alt="Checks tab: the Vercel preview comment and CI&#x27;s lint · typecheck · test · build" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.12%;top:65.83%;width:31.38%;height:14.50%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="GitHub Actions (automatic)" data-where="PR #9 › Checks tab" data-when="Dec 5, 9:04–9:07 AM"><span class="when">Dec 5, 9:04–9:07 AM</span><p><b>GitHub Actions (automatic)</b> · PR #9 › Checks tab</p><p>CI (lint · typecheck · test · build) ran and passed on every pushed commit</p></div>
+<h2>The checks he had just built ran for the first time, on this very PR</h2>
+<p>The automated checks Junho built faced their first test on the PR that contained them. Every result was green.</p>
+<table><tr><th>Check</th><th>What it does</th></tr>
+<tr><td>lint</td><td>Checks the code-style rules</td></tr>
+<tr><td>typecheck</td><td>Checks that each kind of data is used correctly</td></tr>
+<tr><td>test</td><td>Runs the automated tests</td></tr>
+<tr><td>build</td><td>Confirms that the code builds into a working site</td></tr></table>
+<h3>How to do it</h3>
+<p>Open the PR's <b>Checks</b> tab → expand the CI group on the left to see the names of the checks, and click one to see its run log. Right after PR #9 was merged, these checks became a <b>required condition for merging</b> (screen 14).</p>
+</div></article>
+<article id="c2-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">9</span><span class="cap">Seoyeon's review</span></a></header><div class="shot"><img src="../img/2-4.jpg" alt="Seoyeon Lee&#x27;s review summary and a line comment on ci.yml" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:12.50%;top:66.67%;width:50.75%;height:33.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #9 › Files changed › ci.yml line 28 + review summary" data-when="Dec 5, 9:06 AM"><span class="when">Dec 5, 9:06 AM</span><p><b>Seoyeon Lee</b> · PR #9 › Files changed › ci.yml line 28 + review summary</p><p>Started with what was done well, then left a line comment on node-version: lts/* suggesting the version be pinned. Verdict: Comment</p></div>
+<h2>Reviews are attached to the exact line of code</h2>
+<p>Two minutes after the review request, Seoyeon posted her review.</p>
+<h3>The summary</h3>
+<p>"CI와 운영 배포를 분리하고 … 깔끔하게 구성해 주셨어요." ("You've separated CI from production deployment … and set it all up neatly.") She sums up by saying she has left one suggestion and one question.</p>
+<h3>Purple box: the line comment</h3>
+<p>Green lines are code newly added in this PR. <code>node-version: lts/*</code> is a setting that says "always use the newest version", so her point is that the checks could break on the day a new version comes out, even though nobody has changed any code.</p>
+<p>The <b>Outdated</b> label means this line was changed later and no longer matches the current code: a sign that the suggestion was taken.</p>
+</div></article>
+<article id="c2-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/files"><span class="n">10</span><span class="cap">How to leave a line comment</span></a></header><div class="shot"><img src="../img/2-10.jpg" alt="Files changed tab: the list of changed files and lines of ci.yml" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:33.50%;top:56.67%;width:63.50%;height:43.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="Review"><span class="when">How to · Review</span><p>The PR's <b>Files changed</b> tab → hover over a line number and click the <b>+</b> that appears → write a comment → when you have read everything, choose a verdict under <b>Review changes</b> at the top right</p></div>
+<h2>This is where the reviewer reads, line by line</h2>
+<p>The Files changed tab shows all the code the PR changed. Green lines are additions and red lines are deletions. The Korean lines starting with <code>#</code> are explanations of the code (comments).</p>
+<h3>Three review verdicts</h3>
+<table><tr><th>Verdict</th><th>Meaning</th></tr>
+<tr><td>Comment</td><td>Leaves suggestions and questions only. Does not block the merge.</td></tr>
+<tr><td>Approve</td><td>OK to merge</td></tr>
+<tr><td>Request changes</td><td>Do not merge until this is fixed. The merge button is blocked.</td></tr></table>
+<p>This time Seoyeon chose <b>Comment</b>, because her points were suggestions for improvement rather than serious problems.</p>
+</div></article>
+<article id="c2-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">11</span><span class="cap">The second line comment: a question</span></a></header><div class="shot"><img src="../img/2-5.jpg" alt="A question about the approver on the production line of the deployment file" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:12.50%;top:64.17%;width:50.75%;height:35.50%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #9 › Files changed › deploy-production.yml line 24" data-when="Dec 5, 9:06 AM"><span class="when">Dec 5, 9:06 AM</span><p><b>Seoyeon Lee</b> · PR #9 › Files changed › deploy-production.yml line 24</p><p>Asked, "Who approves production, and if they are on vacation, how do we ship an urgent deployment?"</p></div>
+<h2>Reviews ask questions, not only point out problems</h2>
+<p>This is the second line comment in the same review, attached to the <code>environment: name: production</code> line of the production deployment file.</p>
+<h3>Why it matters</h3>
+<p>If there is only one approver, even an urgent fix can't go out while that person is away. It is a practical question about the <b>operating procedure</b> rather than the code itself.</p>
+</div></article>
+<article id="c2-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">12</span><span class="cap">Fix, then reply</span></a></header><div class="shot"><img src="../img/2-6.jpg" alt="The new commit ci: Node 버전을 .nvmrc로 통일, and Junho Park&#x27;s reply" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:8.75%;top:58.33%;width:55.25%;height:28.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Branch infra/ci-pipeline › commit, PR #9 › Conversation › comment" data-when="Dec 5, 9:07 AM"><span class="when">Dec 5, 9:07 AM</span><p><b>Junho Park</b> · Branch infra/ci-pipeline › commit, PR #9 › Conversation › comment</p><p>Added a commit pinning the version in an .nvmrc file, and replied, "I'll be the approver for now, and every deployment leaves a record"</p></div>
+<h2>Add a commit to the same PR, not a new PR</h2>
+<table><tr><th>Text on screen</th><th>What happened</th></tr>
+<tr><td><q>ci: Node 버전을 .nvmrc로 통일</q></td><td>Pinned the version in a file, as suggested ("use one Node version via .nvmrc"). Pushed to the same branch, it attaches to the PR automatically, and the automated checks and the preview run again.</td></tr>
+<tr><td>Junho's comment</td><td>Said the suggestion had been applied, and answered the question.</td></tr></table>
+<p>As a result, the point raised, the fix and the reply are all recorded in order on one page. This happened one minute after the review.</p>
+</div></article>
+<article id="c2-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">13</span><span class="cap">Approval</span></a></header><div class="shot"><img src="../img/2-7.jpg" alt="Seoyeon Lee&#x27;s approval: approved these changes" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:45.33%;width:61.25%;height:36.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #9 › Review changes › Approve" data-when="Dec 5, 9:08 AM"><span class="when">Dec 5, 9:08 AM</span><p><b>Seoyeon Lee</b> · PR #9 › Review changes › Approve</p><p>Confirmed the change and approved ("반영 확인했습니다! 승인할게요" — "Confirmed, approving!")</p></div>
+<h2>Approve after seeing that the feedback was addressed</h2>
+<p><q>seoyeon-lee-bot approved these changes</q>. The green check icon marks an approval. In this repo, a PR needs at least one approval before it can be merged.</p>
+<p>Seoyeon saw in the new commit that the version had been pinned, and approved. What happened when this "confirm that the feedback was actually fixed, then approve" step was skipped on another PR is the subject of Course 7.</p>
+</div></article>
+<article id="c2-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9"><span class="n">14</span><span class="cap">The merge</span></a></header><div class="shot"><img src="../img/2-7.jpg" alt="Junho Park&#x27;s merge: merged commit into main, 3 checks passed" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.50%;top:84.33%;width:61.25%;height:8.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #9 › Merge button" data-when="Dec 5, 9:08 AM"><span class="when">Dec 5, 9:08 AM</span><p><b>Junho Park</b> · PR #9 › Merge button</p><p>Merged the PR into main and deleted the working branch. Issue #3 closed automatically</p></div>
+<h2>One approval + passing checks = merge</h2>
+<table><tr><th>Text on screen</th><th>What happened</th></tr>
+<tr><td><q>convexky merged commit b753955 into main</q></td><td>The PR was merged into main, two seconds after the approval.</td></tr>
+<tr><td><q>3 checks passed</q></td><td>At the time of the merge, all three checks had passed. The Checks tab (screen 8) shows only two: the third is Vercel's "preview deployed" status, which sits in the ✓ next to the commit rather than on the Checks tab.</td></tr>
+<tr><td><q>deleted the infra/ci-pipeline branch</q></td><td>(the line just below) The finished branch was tidied away. The record stays in the PR.</td></tr></table>
+<h3>Right after the merge: protecting the main code</h3>
+<p>Once the merge was done, Junho switched on the protection rules for main under the repo's <b>Settings › Branches</b>: "No merge without one approval and passing CI, and no exception for the repo owner." That settings page is not public, so there is no screenshot of it. QA (e2e), now a required check, didn't exist then; it was added after the outage in Course 5.</p>
+<h3>How to do it</h3>
+<p>When the conditions are met, a green <b>Merge</b> button lights up at the bottom of the PR. If an approval or a check is missing, the button stays blocked. This PR has already been merged, so you see this record instead of the button.</p>
+</div></article>
+<article id="c2-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/9/commits"><span class="n">15</span><span class="cap">The result: three commits</span></a></header><div class="shot"><img src="../img/2-8.jpg" alt="Commits tab: three commits and the check results for each" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:6.88%;top:49.67%;width:90.12%;height:27.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park · Seoyeon Lee" data-where="PR #9 › Commits tab" data-when="Dec 5, 9:03–9:08 AM"><span class="when">Dec 5, 9:03–9:08 AM</span><p><b>Junho Park · Seoyeon Lee</b> · PR #9 › Commits tab</p><p>3 commits, 2 reviews (comment and approval), passing checks, about 5 minutes to merge</p></div>
+<h2>Every commit stays on the record</h2>
+<p>These are the three commits in this PR. Reading the titles alone shows the order of the work and the fix.</p>
+<table><tr><th>On screen</th><th>Meaning</th></tr>
+<tr><td>ci:</td><td>The type of commit (ci = automation settings, feat = new feature, fix = bug fix, docs = documentation)</td></tr>
+<tr><td>✓ 2/2, ✓ 3/3</td><td>How many of the checks that ran on that commit passed</td></tr>
+<tr><td>cd09420, etc.</td><td>The commit's unique ID. Click it to see what that commit changed.</td></tr></table>
+<p>It took about five minutes from the first commit to the merge. It was this fast only because AI agents played the developers; they followed the same procedure as a human team, which would typically take about a day.</p>
+<div class="take"><p><b>The key point of Course 2.</b> You commit on a branch and open a PR; a teammate comments on the exact lines; you fix and reply in the same place; and the change enters the main code only after it passes both approval and the automated checks. Who changed what, and why, is all on the record.</p></div>
+</div></article>
+</main>
+<div class="endnav"><button data-course="c1" >← Course 1 · Issue #3</button><button data-course="c3" >Course 3 · PRs #10 and #11 →</button></div>
+</section>
+<section class="course" id="c3" hidden>
+<div class="chead"><h2>Course 3 · PRs #10 and #11</h2><p>When a reviewer requests changes · <a href="https://github.com/convexky/harumarket-store/pull/10">Open PR #10</a> · Screens captured December 6, 2026</p><div class="story"><p><b>The situation.</b> With the gate in place, the first features start coming in. This time Seoyeon builds them and Junho reviews. First comes the part customers see before anything else, the <b>product list and product detail pages</b> (PR #10); second, the part where money changes hands, the <b>cart, coupons and checkout</b> (PR #11).</p>
+<p><b>The problem.</b> Junho <b>requested changes</b> on both PRs. That review verdict means "this must not be merged as it is", and the merge button stays blocked until the problems are fixed. On PR #10 he pointed to the image descriptions and the discount-rate tests; on PR #11, to two places where amounts were calculated, each time on the exact line.</p>
+<p><b>Two different endings.</b> PR #10 goes by the book. Seoyeon fixed each point, said what she had fixed, and Junho approved after checking the preview site as well. PR #11 seemed to follow the same procedure, but the commit that came in was a wording change unrelated to the feedback, and Junho approved with a single "확인했습니다" ("Checked."). Both money problems went out to production as they were, and the team later turned this incident into a rule (Course 7).</p>
+<p class="next">Let's look at the two PRs side by side: how the team requested changes on GitHub, fixed them, and approved again.</p></div></div>
+<nav class="jump" aria-label="Jump to a screen"><div><button data-go="c3-s1">1 Opening PR #10</button><button data-go="c3-s2">2 Requesting changes</button><button data-go="c3-s3">3 Pointing to the line: the image description</button><button data-go="c3-s4">4 Pointing to the line: the tests</button><button data-go="c3-s5">5 Two fixing commits</button><button data-go="c3-s6">6 Asking for another look, and getting approval</button><button data-go="c3-s7">7 The merge, and a failed-deployment notice</button><button data-go="c3-s8">8 PR #11: the feature where money changes hands</button><button data-go="c3-s9">9 Requesting changes for two money problems</button><button data-go="c3-s10">10 The line with the double discount</button><button data-go="c3-s11">11 The line with the server's payment amount</button><button data-go="c3-s12">12 One fixing commit, but…</button><button data-go="c3-s13">13 Approved with "Checked.", then merged</button><button data-go="c3-s14">14 A postmortem added afterwards</button></div></nav>
+<main><article id="c3-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/10"><span class="n">1</span><span class="cap">Opening PR #10</span></a></header><div class="shot"><img src="../img/3-1.jpg" alt="The header of PR #10: title &quot;feat: 상품 목록·상세 페이지 추가&quot;, Merged, author seoyeon-lee-bot" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:2.00%;top:28.33%;width:59.50%;height:8.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #10 › description" data-when="Dec 5, 9:09 AM"><span class="when">Dec 5, 9:09 AM</span><p><b>Seoyeon Lee</b> · PR #10 › description</p><p>Opened the product list and detail PR and asked Junho Park for a review. The description contains "Closes #4" and three verification steps</p></div>
+<h2>This time Seoyeon builds and Junho reviews</h2>
+<p>The roles are reversed from Course 2. Seoyeon built the store's first pages, the <b>product list and the product detail page</b>, opened PR #10 and asked Junho, the lead, to review it. The title means "add the product list and detail pages".</p>
+<table><tr><th>Item on screen</th><th>Meaning</th></tr>
+<tr><td><q>Merged</q></td><td>This PR has now been merged. This course follows what happened before that.</td></tr>
+<tr><td><q>4 commits</q></td><td>The two commits pushed first, plus two commits fixing things after the review</td></tr>
+<tr><td>Conversation · Commits · Checks · Files changed</td><td>The four PR tabs we saw in Course 2</td></tr></table>
+<p><b>Closes #4</b> in the description means that when this PR is merged, planning issue #4 (the product list) should close by itself.</p>
+</div></article>
+<article id="c3-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/10#pullrequestreview-6198759308"><span class="n">2</span><span class="cap">Requesting changes</span></a></header><div class="shot"><img src="../img/3-2.jpg" alt="Junho Park&#x27;s review: requested changes, for missing image alt text and missing discount-rate edge-case tests" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.25%;top:10.67%;width:53.50%;height:89.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #10 › review (Request changes)" data-when="Dec 5, 9:09 AM"><span class="when">Dec 5, 9:09 AM</span><p><b>Junho Park</b> · PR #10 › review (Request changes)</p><p>"Please fix two things, the missing product image alt text and the missing edge-case tests for calcDiscountRate, and I'll check again"</p></div>
+<div class="log howto" data-howto="1/2"><span class="when">How to · 1/2</span><p>The PR's <b>Files changed</b> tab → <b>Review changes</b> at the top right → write your comments and choose a verdict: Comment · Approve · <b>Request changes</b> → <q>Submit review</q> (signed-in reviewers only)</p></div>
+<h2>The verdict: "This must not be merged as it is"</h2>
+<p>At the end of a review, the reviewer picks a verdict. Junho chose <b>Request changes</b>. The red icon and <q>requested changes</q> mark it.</p>
+<table><tr><th>Review verdict</th><th>Meaning</th></tr>
+<tr><td>Comment</td><td>Leaves comments only. No effect on merging</td></tr>
+<tr><td>Approve</td><td>OK to merge</td></tr>
+<tr><td>Request changes</td><td>Do not merge until this is fixed</td></tr></table>
+<p>This repo needs one approval to merge, and while a change request is outstanding, <b>the merge button is blocked</b>. It is unblocked only when the author has made the fixes and the same reviewer approves.</p>
+<p>The review body states only the verdict, briefly; the things to fix are pointed out in line comments below (the next two screens).</p>
+</div></article>
+<article id="c3-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/10#discussion_r4807613471"><span class="n">3</span><span class="cap">Pointing to the line: the image description</span></a></header><div class="shot"><img src="../img/3-3.jpg" alt="Line comment on the image line in ProductCard.tsx: if alt is empty, screen readers skip the image" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.38%;top:19.00%;width:48.25%;height:65.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #10 › Files changed › line comment on src/components/ProductCard.tsx" data-when="Dec 5, 9:09 AM"><span class="when">Dec 5, 9:09 AM</span><p><b>Junho Park</b> · PR #10 › Files changed › line comment on src/components/ProductCard.tsx</p><p>"Please put the product name in with alt={product.name}"</p></div>
+<div class="log howto" data-howto="2/2"><span class="when">How to · 2/2</span><p>On the <b>Files changed</b> tab, hover over the number of the line to fix and click the <b>+</b> that appears → write a comment → <q>Start a review</q> (adds it to your review). Point out several lines, then submit them together</p></div>
+<h2>A line comment says where, why and how</h2>
+<p>Reviewers comment directly on the <b>line of code</b> with the problem. The green line at the top is the code being pointed at, and the comment is below it.</p>
+<p>This comment covers all three: where (the image with <code>alt=""</code>), why (screen readers skip the image), and how (<code>alt={product.name}</code>).</p>
+<p>The same comment was also left on the image on the detail page (<code>src/app/products/[slug]/page.tsx</code>, further down).</p>
+<h3>The Outdated label</h3>
+<p><b>Outdated</b> next to the file name means the line was fixed afterwards, so the code the comment pointed at has since changed.</p>
+</div></article>
+<article id="c3-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/10#discussion_r4807613486"><span class="n">4</span><span class="cap">Pointing to the line: the tests</span></a></header><div class="shot"><img src="../img/3-4.jpg" alt="Line comment on price.test.ts asking for tests for no discount and rounding edge cases" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.38%;top:19.00%;width:48.25%;height:81.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #10 › Files changed › line comment on src/lib/price.test.ts" data-when="Dec 5, 9:09 AM"><span class="when">Dec 5, 9:09 AM</span><p><b>Junho Park</b> · PR #10 › Files changed › line comment on src/lib/price.test.ts</p><p>Asked for tests for no discount (sale price equal to or above the list price, list price of ₩0 or less) and for values where rounding could go either way</p></div>
+<h2>Calculations shown on screen are protected by tests</h2>
+<p>The discount rate is a number shown right on the product card. Junho asked for automated tests for the values at the edges, where calculations most easily go wrong (<b>edge cases</b>).</p>
+<table><tr><th>Edge case</th><th>Expected result</th></tr>
+<tr><td>Sale price equal to or above the list price; list price of ₩0 or less</td><td>Discount rate 0</td></tr>
+<tr><td>(10000, 6667)</td><td>33%</td></tr>
+<tr><td>(10000, 3333)</td><td>67%</td></tr></table>
+<p>With these tests in place, if someone later changes the calculation code and the discount rate comes out wrong, the automated checks block it immediately.</p>
+</div></article>
+<article id="c3-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/10#commits-pushed-c3771aa"><span class="n">5</span><span class="cap">Two fixing commits</span></a></header><div class="shot"><img src="../img/3-5.jpg" alt="PR #10 timeline: Seoyeon Lee added two commits, the first with a red X and the second with a green check" width="800" height="600" loading="lazy" decoding="async"><span class="hl below" style="left:11.25%;top:9.00%;width:51.50%;height:32.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #10 › commits on the same branch" data-when="Dec 5, 9:10 AM"><span class="when">Dec 5, 9:10 AM</span><p><b>Seoyeon Lee</b> · PR #10 › commits on the same branch</p><p>"fix: 상품 이미지 alt에 상품명 추가하고 할인율 테스트 보강", then "fix: 할인율 테스트의 문자열 입력 타입 오류 수정"</p></div>
+<h2>Fix each point, and fix the broken check too</h2>
+<p>Seoyeon pushed more commits to the same branch. There's no need to open a new PR: the PR updates by itself.</p>
+<table><tr><th>Commit</th><th>Result</th></tr>
+<tr><td><q>fix: 상품 이미지 alt에 … 할인율 테스트 보강</q> (add product names to image alt text … strengthen the discount-rate tests)</td><td>Red ✕: one of the new tests failed the type check</td></tr>
+<tr><td><q>fix: 할인율 테스트의 문자열 입력 타입 오류 수정</q> (fix the type error for string input in the discount-rate test)</td><td>Green check: fixed and passing 28 seconds later</td></tr></table>
+<p>The failed run stays on the record; it is not deleted. Here the automated checks caught a mistake before the merge.</p>
+</div></article>
+<article id="c3-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/10#pullrequestreview-6199718515"><span class="n">6</span><span class="cap">Asking for another look, and getting approval</span></a></header><div class="shot"><img src="../img/3-6.jpg" alt="Seoyeon Lee&#x27;s &quot;반영했어요&quot; (done) comment and Junho Park&#x27;s approved these changes" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.25%;top:49.00%;width:53.50%;height:51.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee · Junho Park" data-where="PR #10 › comment · review (Approve)" data-when="Dec 5, 11:11 AM"><span class="when">Dec 5, 11:11 AM</span><p><b>Seoyeon Lee · Junho Park</b> · PR #10 › comment · review (Approve)</p><p>Seoyeon: reported the two fixes and how CI failed and was fixed. Junho: approved, "I checked on the preview that both the product list and the detail pages work correctly"</p></div>
+<h2>Say what you fixed, and get it confirmed</h2>
+<p>Seoyeon listed the two fixes, noted that CI had failed once along the way and had been fixed, and asked Junho to look again.</p>
+<p>Junho didn't look only at the code: he checked on the <b>preview site</b> that the product list and detail pages actually worked, then approved. The green icon and <q>approved these changes</q> mark the approval.</p>
+<p>This approval cleared the change request and unblocked the merge button.</p>
+</div></article>
+<article id="c3-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/10#issuecomment-7430300100"><span class="n">7</span><span class="cap">The merge, and a failed-deployment notice</span></a></header><div class="shot"><img src="../img/3-7.jpg" alt="The PR #10 merge record and, below it, Junho Park&#x27;s comment reporting the failed production deployment" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:11.25%;top:14.00%;width:51.50%;height:86.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee · Junho Park" data-where="PR #10 › merge · comment" data-when="Dec 5, 11:11–11:29 AM"><span class="when">Dec 5, 11:11–11:29 AM</span><p><b>Seoyeon Lee · Junho Park</b> · PR #10 › merge · comment</p><p>11:11: Seoyeon merged. 11:29: Junho reported "the production deployment failed at the build step after the merge", with the cause, the fix, and no impact on users</p></div>
+<h2>What happens after the merge is recorded in the same place</h2>
+<p>Seoyeon merged (<q>merged commit</q>) and deleted the working branch. But 18 minutes later Junho left a notice on this PR: the production deployment had failed.</p>
+<table><tr><th>What the notice says</th><th>Details</th></tr>
+<tr><td>Cause</td><td>The production database address had been registered as a locked value that cannot be read back, so the deployment method, which builds in advance, could not read it.</td></tr>
+<tr><td>Fix</td><td>Moved the build to the hosting service (Vercel), included this in PR #12, which was already in progress, and merged that first.</td></tr>
+<tr><td>Impact</td><td>The live site stayed on the previous version. No harm to users.</td></tr></table>
+<p>When a deployment fails, the new version simply doesn't go up; the current site doesn't stop. That's thanks to the gate built in Course 2.</p>
+</div></article>
+<article id="c3-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/11"><span class="n">8</span><span class="cap">PR #11: the feature where money changes hands</span></a></header><div class="shot"><img src="../img/3-8.jpg" alt="The header of PR #11: title &quot;feat: 장바구니·쿠폰·Stripe 테스트 결제&quot;, Merged" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.00%;top:28.33%;width:70.25%;height:8.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #11 › description" data-when="Dec 5, 11:15 AM"><span class="when">Dec 5, 11:15 AM</span><p><b>Seoyeon Lee</b> · PR #11 › description</p><p>Opened the cart, coupons and Stripe test payments PR and asked Junho Park for a review</p></div>
+<h2>The second PR is checkout</h2>
+<p>Four minutes later, Seoyeon opened her next PR (the title means "cart, coupons and Stripe test payments"): adding items to the cart, using coupons, and paying through Stripe, the payment service, in test mode.</p>
+<p>Unlike the product list, if the <b>amount calculations</b> go wrong here, customers actually pay too much or too little. This is the kind of change that needs the most careful review.</p>
+<table><tr><th>Coupon</th><th>Discount</th></tr>
+<tr><td>WELCOME10</td><td>10%</td></tr>
+<tr><td>HARU3000</td><td>₩3,000</td></tr></table>
+</div></article>
+<article id="c3-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/11#pullrequestreview-6205216256"><span class="n">9</span><span class="cap">Requesting changes for two money problems</span></a></header><div class="shot"><img src="../img/3-9.jpg" alt="Junho Park&#x27;s change request on PR #11, separating what is fine from the two money problems that must be fixed" width="800" height="600" loading="lazy" decoding="async"><span class="hl inside" style="left:9.25%;top:9.00%;width:53.50%;height:91.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #11 › review (Request changes)" data-when="Dec 6, 3:37 AM"><span class="when">Dec 6, 3:37 AM</span><p><b>Junho Park</b> · PR #11 › review (Request changes)</p><p>"Please fix the two payment-amount issues below before merging": the coupon discounted twice on screen, and the coupon missing from the amount the server charges</p></div>
+<h2>Separate what's fine from what needs fixing</h2>
+<p>Junho's review has two parts.</p>
+<table><tr><th>Part</th><th>Content</th></tr>
+<tr><td>Fine</td><td>The coupon calculations have unit tests. Error messages already appear when a payment fails or a key is missing.</td></tr>
+<tr><td>Fix before merging</td><td>① The coupon is discounted twice on screen. ② The server creates the payment at the full price, without the coupon.</td></tr></table>
+<p>The verdict is again <b>Request changes</b>. These two problems are the heart of this course, and they carry through to Course 7.</p>
+</div></article>
+<article id="c3-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/11#discussion_r4812707019"><span class="n">10</span><span class="cap">The line with the double discount</span></a></header><div class="shot"><img src="../img/3-10.jpg" alt="Line comment on line 22 of cart/page.tsx: total already includes the discount, but it is multiplied by 0.9 again" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.38%;top:19.00%;width:48.25%;height:76.50%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #11 › Files changed › line 22 of src/app/cart/page.tsx" data-when="Dec 6, 3:37 AM"><span class="when">Dec 6, 3:37 AM</span><p><b>Junho Park</b> · PR #11 › Files changed › line 22 of src/app/cart/page.tsx</p><p>"This multiplies by 0.9 again, so the amount on screen is discounted twice", plus a request to add a WELCOME10 test</p></div>
+<h2>The cause is a single line</h2>
+<p>The total (<code>total</code>) already includes WELCOME10's 10% discount, but this line multiplies it by 0.9 again when displaying it. Customers see a lower amount than they will actually pay.</p>
+<p>Junho suggested deleting the line and using the total as it is, and, since the tests covered only HARU3000, asked for a WELCOME10 case to be added.</p>
+</div></article>
+<article id="c3-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/11#discussion_r4812707022"><span class="n">11</span><span class="cap">The line with the server's payment amount</span></a></header><div class="shot"><img src="../img/3-11.jpg" alt="Line comment on line 34 of checkout/route.ts: the server creates the checkout session at the full price, without the coupon" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:14.38%;top:19.00%;width:48.25%;height:76.50%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #11 › Files changed › line 34 of src/app/api/checkout/route.ts" data-when="Dec 6, 3:37 AM"><span class="when">Dec 6, 3:37 AM</span><p><b>Junho Park</b> · PR #11 › Files changed › line 34 of src/app/api/checkout/route.ts</p><p>"The server creates the Stripe session at the full price without the coupon, so the amount shown on screen and the amount actually charged differ"</p></div>
+<h2>The server recalculates the payment amount</h2>
+<p>The second problem runs the other way. The page shows the amount with the coupon applied, but the server that creates the actual payment leaves the coupon out and charges the full price.</p>
+<p>Junho also wrote down the principle: don't trust amounts sent by the customer's browser; <b>recalculate them on the server</b>. His request was to keep that principle, but to accept just the coupon code, validate it on the server and apply it.</p>
+</div></article>
+<article id="c3-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/11/commits"><span class="n">12</span><span class="cap">One fixing commit, but…</span></a></header><div class="shot"><img src="../img/3-12.jpg" alt="PR #11 timeline: the commit Seoyeon Lee pushed right after the review, &quot;fix: 결제 요청 실패 시 한국어 안내 문구 통일&quot;" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:11.25%;top:25.67%;width:51.50%;height:15.17%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #11 › commit on the same branch" data-when="Dec 6, 3:37 AM"><span class="when">Dec 6, 3:37 AM</span><p><b>Seoyeon Lee</b> · PR #11 › commit on the same branch</p><p>Pushed one commit, "fix: 결제 요청 실패 시 한국어 안내 문구 통일" (use consistent Korean messages when a payment request fails)</p></div>
+<h2>Put the commit title next to the feedback</h2>
+<p>Fifty-one seconds after the change request, Seoyeon pushed one commit. Its title says she fixed <b>the messages shown when a payment fails</b>.</p>
+<table><tr><th>Feedback</th><th>Fixed by this commit?</th></tr>
+<tr><td>① Double discount on screen</td><td>No</td></tr>
+<tr><td>② Coupon missing from the server's payment amount</td><td>No</td></tr>
+<tr><td>(The error messages, which the review said were fine)</td><td>Only this changed</td></tr></table>
+<p>Only things unrelated to the feedback changed. On the next screen, this goes unnoticed.</p>
+</div></article>
+<article id="c3-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/11#pullrequestreview-6205228119"><span class="n">13</span><span class="cap">Approved with "Checked.", then merged</span></a></header><div class="shot"><img src="../img/3-13.jpg" alt="Junho Park&#x27;s approved these changes with the text &quot;확인했습니다.&quot; (Checked.), followed by the merge record" width="800" height="600" loading="lazy" decoding="async"><span class="hl inside" style="left:9.25%;top:9.00%;width:53.50%;height:82.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park · Seoyeon Lee" data-where="PR #11 › review (Approve) · merge" data-when="Dec 6, 3:39 AM"><span class="when">Dec 6, 3:39 AM</span><p><b>Junho Park · Seoyeon Lee</b> · PR #11 › review (Approve) · merge</p><p>Junho approved with "확인했습니다." (Checked.); three seconds later Seoyeon merged</p></div>
+<h2>The rules were followed, but nobody checked</h2>
+<p>A minute later Junho approved with a single word, <q>확인했습니다.</q> ("Checked."), and Seoyeon merged right away.</p>
+<p>On paper the procedure was fine: change request → commit → approval by the same reviewer → merge. But the approver did not look at <b>whether the two lines he had pointed out had actually changed</b>, and the author had, in effect, asked for another look on the strength of a commit that had nothing to do with the feedback.</p>
+<p>Both money problems went out to the live site as they were. The client soon noticed the first one (issue #15, Course 6); the second surfaced later (Course 7).</p>
+</div></article>
+<article id="c3-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/11#issuecomment-7449304100"><span class="n">14</span><span class="cap">A postmortem added afterwards</span></a></header><div class="shot"><img src="../img/3-14.jpg" alt="The postmortem comment Seoyeon Lee added at the bottom of PR #11" width="800" height="600" loading="lazy" decoding="async"><span class="hl below" style="left:11.25%;top:9.00%;width:51.50%;height:42.83%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #11 › comment" data-when="Dec 6, 10:36 AM"><span class="when">Dec 6, 10:36 AM</span><p><b>Seoyeon Lee</b> · PR #11 › comment</p><p>"Both points in this PR's change request were approved and merged without being addressed", with links to where each was fixed and to the review and the prevention measures</p></div>
+<h2>Records are never deleted, only added to</h2>
+<p>Seven hours after the merge, Seoyeon added a postmortem note at the bottom of this PR, so that people looking at the PR later wouldn't assume "it was approved, so it must have been fine."</p>
+<table><tr><th>Link</th><th>What it is</th></tr>
+<tr><td>#15 → #16</td><td>The issue and PR that fixed the first problem (the double discount) (Course 6)</td></tr>
+<tr><td>#26 → #27</td><td>The issue and PR that fixed the second problem (the server's amount) (Course 7)</td></tr>
+<tr><td>#28 · #29</td><td>The full postmortem and the rule to prevent a repeat (Course 7)</td></tr></table>
+<p>After this, the team adopts a rule: "When approving after a change request, write down what you checked for each point." Course 7 shows how that came about.</p>
+</div></article>
+</main>
+<div class="endnav"><button data-course="c2" >← Course 2 · PR #9</button><button data-course="c4" >Course 4 · Issue #8 → PR #20 →</button></div>
+</section>
+<section class="course" id="c4" hidden>
+<div class="chead"><h2>Course 4 · Issue #8 → PR #20</h2><p>From a client request to deployment · <a href="https://github.com/convexky/harumarket-store/issues/8">Open issue #8</a> · Screens captured December 6, 2026</p><div class="story"><p><b>The situation.</b> On the morning of December 5, with launch preparations in full swing, a request came in from Haneul Kim, a manager on the marketing team at the client, Harumarket. The year-end sale would start on December 20, so she asked for a "연말 세일 최대 30%" (year-end sale, up to 30% off) banner at the top of the home page.</p>
+<p><b>The difficulty.</b> Haneul doesn't use GitHub and doesn't read code. Even so, her request had to be managed like any other task on the development team, she had to be able to see the result in advance and say "looks good", and that confirmation had to be on the record. When requests go back and forth by email and messenger, all three are easily lost.</p>
+<p><b>The solution.</b> The request comes in through the <b>client request form</b> and automatically becomes an issue. Junho takes it, classifies it and shares the schedule; Seoyeon builds the banner and opens a PR. Every PR automatically gets a <b>preview site</b>, and when its address was posted on the client's request issue, the client simply opened it, checked, and replied on the same issue: "이대로 오픈 진행 부탁드립니다" ("Please go ahead and launch it as it is"). Once the approval, the merge, the production deployment approval and the release were done, the request issue closed by itself.</p>
+<p class="next">Let's look, in time order, at how the development team took one client request on GitHub all the way to deployment.</p></div></div>
+<nav class="jump" aria-label="Jump to a screen"><div><button data-go="c4-s1">1 Clients make requests with a form</button><button data-go="c4-s2">2 The request is logged as an issue</button><button data-go="c4-s3">3 The client's request</button><button data-go="c4-s4">4 Taking it in and classifying it</button><button data-go="c4-s5">5 Confirming receipt</button><button data-go="c4-s6">6 Building the banner and opening a PR</button><button data-go="c4-s7">7 A preview site appears automatically</button><button data-go="c4-s8">8 The QA bot checks the preview</button><button data-go="c4-s9">9 Sending the preview to the client</button><button data-go="c4-s10">10 The client confirms</button><button data-go="c4-s11">11 Checking two things, then approving</button><button data-go="c4-s12">12 Merged, and the request issue closes</button><button data-go="c4-s13">13 Approving the production deployment</button><button data-go="c4-s14">14 Numbering the version: v1.1.0</button><button data-go="c4-s15">15 What the client will see</button></div></nav>
+<main><article id="c4-s1"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/blob/main/.github/ISSUE_TEMPLATE/client-request.yml"><span class="n">1</span><span class="cap">Clients make requests with a form</span></a></header><div class="shot"><img src="../img/4-1.jpg" alt="Preview of the client request form: requester, request, urgency, desired date" width="800" height="600" loading="eager" decoding="async"><span class="hl" style="left:6.75%;top:31.67%;width:28.25%;height:68.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log howto" data-howto="1/1"><span class="when">How to · 1/1</span><p>Client requests come in through the <b>고객 요청</b> (client request) form: requester · request · urgency (normal, high, urgent) · desired date. The title starts with <q>[고객 요청]</q> and the <q>source:client</q> label is added automatically</p></div>
+<h2>Clients fill in set fields too</h2>
+<p>Like the planning form in Course 1, client requests have their own form. Because the fields are fixed, the request arrives with enough information that the development team doesn't have to go back and ask.</p>
+<table><tr><th>Field</th><th>Why it's needed</th></tr>
+<tr><td>요청자 (requester)</td><td>Whom to contact again</td></tr>
+<tr><td>요청 내용 (request)</td><td>What they want changed, and how</td></tr>
+<tr><td>긴급도 (urgency)</td><td>The basis for deciding whether it goes ahead of other work</td></tr>
+<tr><td>희망 일정 (desired date)</td><td>When it is needed by</td></tr></table>
+<p>Issues created with this form automatically get the <b>source:client</b> label (client request), which distinguishes them from work that originates inside the team.</p>
+</div></article>
+<article id="c4-s2"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/actions/runs/47450794114"><span class="n">2</span><span class="cap">The request is logged as an issue</span></a></header><div class="shot"><img src="../img/4-2.jpg" alt="The run record of &quot;고객 요청 접수&quot; (client request intake) in Actions: success, job open-issue" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:34.88%;top:44.33%;width:28.00%;height:7.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="GitHub Actions" data-where="Actions › client request intake workflow" data-when="Dec 5, 8:57 AM"><span class="when">Dec 5, 8:57 AM</span><p><b>GitHub Actions</b> · Actions › client request intake workflow</p><p>Created issue #8 from the form's contents and added the source:client label</p></div>
+<h2>Clients don't need a GitHub account</h2>
+<p>Haneul at Harumarket doesn't use GitHub. Instead, an automated job called <b>고객 요청 접수</b> (client request intake) takes her request and creates the issue on her behalf. That's why the issue's author is recorded not as a person but as <b>github-actions[bot]</b>.</p>
+<p>In real operation, a customer inquiry form or an email would trigger this job. In this demo, the development team's account (convexky) ran it directly, as <q>Manually triggered</q> on the screen shows.</p>
+<p><q>open-issue</q> at the bottom left is the step that created the issue, and the green check means it succeeded.</p>
+</div></article>
+<article id="c4-s3"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/8"><span class="n">3</span><span class="cap">The client's request</span></a></header><div class="shot"><img src="../img/4-3.jpg" alt="Body of issue #8: requester Haneul Kim, the request, urgency normal, desired date by Dec 20" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.25%;top:20.00%;width:62.50%;height:80.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Haneul Kim (client)" data-where="Issue #8 › body" data-when="Dec 5, 8:57 AM"><span class="when">Dec 5, 8:57 AM</span><p><b>Haneul Kim (client)</b> · Issue #8 › body</p><p>Requested "a 'year-end sale, up to 30% off' banner at the top of the home page, ahead of the year-end sale starting December 20". Urgency normal, wanted by Dec 20</p></div>
+<h2>The form's fields become the issue body</h2>
+<p>The fields of the form on the previous screen became headings in the body: <b>요청자</b> (requester), <b>요청 내용</b> (request), <b>긴급도</b> (urgency) and <b>희망 일정</b> (desired date).</p>
+<table><tr><th>Request</th><th>Details</th></tr>
+<tr><td>What</td><td>A "연말 세일 최대 30%" (year-end sale, up to 30% off) banner at the very top of the home page</td></tr>
+<tr><td>How</td><td>Clicking the banner takes you to the list of sale products</td></tr>
+<tr><td>By when</td><td>Before December 20, when the sale starts</td></tr></table>
+<p>The requester, the desired result and the deadline are all on one page. The development team's first job is not to ask back, "So what exactly do you want?", but to take the request on as the team's own work.</p>
+</div></article>
+<article id="c4-s4"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/8"><span class="n">4</span><span class="cap">Taking it in and classifying it</span></a></header><div class="shot"><img src="../img/4-4.jpg" alt="Issue #8 timeline: Junho Park sets the label, board, milestone and assignee in turn" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:4.75%;top:19.00%;width:60.00%;height:52.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Issue #8 › right sidebar and timeline" data-when="Dec 5, 8:57 AM"><span class="when">Dec 5, 8:57 AM</span><p><b>Junho Park</b> · Issue #8 › right sidebar and timeline</p><p>Eight seconds after intake, put it on the project board and set the milestone "v1.1 연말 세일" (v1.1 year-end sale), the label type:feature and the assignee Seoyeon Lee</p></div>
+<h2>Client requests line up with the team's other work</h2>
+<p>As soon as the request arrived, Junho classified this issue just like any other team task. Each line of the timeline records one step.</p>
+<table><tr><th>Record</th><th>Meaning</th></tr>
+<tr><td>source:client</td><td>A client request (added by the form)</td></tr>
+<tr><td><q>added this to 하루마켓 스토어</q></td><td>Put on the project board (Course 10)</td></tr>
+<tr><td>v1.1 연말 세일 (v1.1 year-end sale)</td><td>Added to the bundle after launch (v1.0)</td></tr>
+<tr><td>type:feature</td><td>A new feature</td></tr>
+<tr><td><q>assigned seoyeon-lee-bot</q></td><td>Seoyeon owns it</td></tr></table>
+<p>Although it came from the client, it didn't pile up separately in an inbox or a messaging app; it went straight onto the team's to-do list.</p>
+</div></article>
+<article id="c4-s5"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/8#issuecomment-7427695388"><span class="n">5</span><span class="cap">Confirming receipt</span></a></header><div class="shot"><img src="../img/4-5.jpg" alt="Junho Park&#x27;s comment: thanks for the request, work starts right after the v1.0 launch, a preview address will be posted on this issue before Dec 20" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.38%;top:10.67%;width:62.25%;height:60.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Issue #8 › comment" data-when="Dec 5, 8:58 AM"><span class="when">Dec 5, 8:58 AM</span><p><b>Junho Park</b> · Issue #8 › comment</p><p>"We'll start on your request right after the v1.0 launch, and we'll post a preview address on this issue for you to check before Dec 20"</p></div>
+<h2>First, promise when and how the client will be able to check</h2>
+<p>Junho replied to the client 14 seconds after intake. The reply is short, but it answers all three things the client wants to know.</p>
+<table><tr><th>What the client wants to know</th><th>Answer</th></tr>
+<tr><td>When will it start?</td><td>Right after the v1.0 launch</td></tr>
+<tr><td>How will I check it?</td><td>A preview address will be posted on this issue</td></tr>
+<tr><td>What if I have questions?</td><td>Ask on this issue first</td></tr></table>
+<p>From then on, every conversation with the client builds up in this one issue. Anyone looking later can follow everything from request to confirmation in a single thread.</p>
+</div></article>
+<article id="c4-s6"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/20"><span class="n">6</span><span class="cap">Building the banner and opening a PR</span></a></header><div class="shot"><img src="../img/4-6.jpg" alt="Header and body of PR #20: add the year-end sale banner, Closes #8, three verification steps" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.00%;top:28.33%;width:60.88%;height:71.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="PR #20 › description" data-when="Dec 6, 4:42 AM"><span class="when">Dec 6, 4:42 AM</span><p><b>Seoyeon Lee</b> · PR #20 › description</p><p>Opened the banner PR and asked Junho Park for a review. The description has "Closes #8" and verification steps (the banner shows, mobile and desktop layouts, clicking it goes to the product list)</p></div>
+<h2>The request's fields become the PR's verification steps</h2>
+<p>In the early hours of the next day, after finishing the v1.0 launch and an urgent bug fix (Course 6), Seoyeon opened the banner PR.</p>
+<p>The <b>확인 방법</b> (how to verify) section of the description is the client's request carried over word for word: "Does it appear at the very top of the home page?", "Does it look right on mobile?", "Does clicking it go to the product list?" The reviewer and the client end up checking against the same criteria.</p>
+<p>Because of <b>Closes #8</b>, the client request issue #8 will close by itself when this PR is merged.</p>
+</div></article>
+<article id="c4-s7"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/20#issuecomment-7444203063"><span class="n">7</span><span class="cap">A preview site appears automatically</span></a></header><div class="shot"><img src="../img/4-7.jpg" alt="vercel[bot]&#x27;s comment: this PR&#x27;s preview deployment status and address" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:11.25%;top:10.67%;width:51.50%;height:45.17%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="vercel[bot] (automatic)" data-where="PR #20 › comment" data-when="Dec 6, 4:42 AM"><span class="when">Dec 6, 4:42 AM</span><p><b>vercel[bot] (automatic)</b> · PR #20 › comment</p><p>Posted the address of a preview site built from this PR's code</p></div>
+<h2>Every PR gets its own temporary site</h2>
+<p>Four seconds after the PR was opened, Vercel, the hosting service, built a <b>preview site</b> from this PR's code alone and posted its address. The live site stays as it is, and the changed pages are hosted separately so they can be reviewed.</p>
+<p>Even a client who can't read code can see the result just by opening this address. This is the key mechanism of this course.</p>
+</div></article>
+<article id="c4-s8"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/20#issuecomment-7444214962"><span class="n">8</span><span class="cap">The QA bot checks the preview</span></a></header><div class="shot"><img src="../img/4-8.jpg" alt="github-actions[bot]&#x27;s automated QA comment: passed, the preview address tested and the pages checked" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:11.25%;top:10.67%;width:51.50%;height:44.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="GitHub Actions (automatic)" data-where="PR #20 › comment" data-when="Dec 6, 4:43 AM"><span class="when">Dec 6, 4:43 AM</span><p><b>GitHub Actions (automatic)</b> · PR #20 › comment</p><p>"QA 자동 검사 — 통과" (automated QA — passed): opened the preview site in a browser and checked the key pages</p></div>
+<h2>A robot looks before any person does</h2>
+<p>Once the preview site was up, the QA bot (automated checks) opened it in a real browser and checked four things.</p>
+<table><tr><th>Check</th><th>Result</th></tr>
+<tr><td>The home page opens and the product cards are visible</td><td>Passed</td></tr>
+<tr><td>All the product images load</td><td>Passed</td></tr>
+<tr><td>Clicking a product card goes to the detail page</td><td>Passed</td></tr>
+<tr><td>The year-end sale banner appears at the very top of the home page</td><td>Passed (a check newly added in this PR)</td></tr></table>
+<p>This check is now a <b>required condition for merging</b>: if it doesn't pass, the merge button itself is blocked. Why it became required is part of the outage story in Course 5.</p>
+</div></article>
+<article id="c4-s9"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/8#issuecomment-7444217595"><span class="n">9</span><span class="cap">Sending the preview to the client</span></a></header><div class="shot"><img src="../img/4-9.jpg" alt="Seoyeon Lee&#x27;s comment on issue #8: the preview address and a request to check it on PC and mobile" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.38%;top:10.67%;width:62.25%;height:69.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee" data-where="Issue #8 › comment" data-when="Dec 6, 4:43 AM"><span class="when">Dec 6, 4:43 AM</span><p><b>Seoyeon Lee</b> · Issue #8 › comment</p><p>Sent the preview address and asked her to check "whether the wording, images and links look the way you intended, on both a computer and a phone"</p></div>
+<h2>Talk with the client on the request issue, not on the PR</h2>
+<p>Seoyeon posted the preview address on the client's request issue #8, not on the PR. The client doesn't need to look at the developers' PR; she gets the answer right under the request she wrote.</p>
+<p>Seoyeon also listed what to check (the wording, the images, the links, on a computer and on a phone), so the client wouldn't be left wondering what to look at.</p>
+</div></article>
+<article id="c4-s10"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/8#issuecomment-7444219274"><span class="n">10</span><span class="cap">The client confirms</span></a></header><div class="shot"><img src="../img/4-10.jpg" alt="Haneul Kim&#x27;s reply from the client: preview checked, wording and colors both good, please go ahead and launch as it is" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:2.38%;top:10.67%;width:62.25%;height:35.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Haneul Kim (client)" data-where="Issue #8 › comment" data-when="Dec 6, 4:43 AM"><span class="when">Dec 6, 4:43 AM</span><p><b>Haneul Kim (client)</b> · Issue #8 › comment</p><p>"I've checked the preview. The wording and colors are both good. Please go ahead and launch it as it is"</p></div>
+<h2>The client's "looks good" stays on the record</h2>
+<p>Haneul, the manager at the client, replied on the same issue. The client's reply also goes through an automated job, <b>고객 회신 기록</b> (client reply log), and is recorded under the name github-actions[bot].</p>
+<p>She added a request: "오픈 후 실제 화면도 한 번 확인 부탁드립니다" ("Please also check the live page once it's launched"). The step that automatically checks the live site right after deployment is on screen 13.</p>
+<p>If anyone later asks, "Who decided to go with this banner?", this screen is the answer.</p>
+</div></article>
+<article id="c4-s11"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/pull/20#pullrequestreview-6205518549"><span class="n">11</span><span class="cap">Checking two things, then approving</span></a></header><div class="shot"><img src="../img/4-11.jpg" alt="Junho Park&#x27;s approved these changes: approved after confirming the QA bot passed and the client had checked" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:9.25%;top:10.67%;width:53.50%;height:89.33%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="PR #20 › review (Approve)" data-when="Dec 6, 4:43 AM"><span class="when">Dec 6, 4:43 AM</span><p><b>Junho Park</b> · PR #20 › review (Approve)</p><p>Approved: "I've confirmed the QA bot passed (now a required check) and the client has checked it". Two line comments (an e2e test for the banner, accessibility of a decorative image)</p></div>
+<h2>Write down the grounds for approval</h2>
+<p>When approving, Junho wrote down what he had checked.</p>
+<table><tr><th>What he checked</th><th>Where</th></tr>
+<tr><td>The QA bot passed</td><td>The automated check comment on the PR</td></tr>
+<tr><td>The client confirmed</td><td>The client's reply on issue #8</td></tr>
+<tr><td>A banner built without external images, and screen-reader handling of a decorative image</td><td>The changed code (two line comments)</td></tr></table>
+<p>Compare this with what happened on PR #11 in Course 3, which was approved with a single "Checked.", and you can see why writing down the grounds in an approval matters.</p>
+</div></article>
+<article id="c4-s12"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/issues/8"><span class="n">12</span><span class="cap">Merged, and the request issue closes</span></a></header><div class="shot"><img src="../img/4-12.jpg" alt="Issue #8 timeline: the issue closed as completed with the merge of PR #20" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:4.75%;top:42.33%;width:60.00%;height:12.67%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Seoyeon Lee · GitHub (automatic)" data-where="PR #20 › merge → issue #8 › status" data-when="Dec 6, 4:43 AM"><span class="when">Dec 6, 4:43 AM</span><p><b>Seoyeon Lee · GitHub (automatic)</b> · PR #20 › merge → issue #8 › status</p><p>When Seoyeon merged PR #20, issue #8 closed by itself because of "Closes #8"</p></div>
+<h2>Request → PR → merge → closed, in one unbroken line</h2>
+<p>One second after PR #20 was merged, the client request issue #8 closed with <q>closed this as completed</q>. Nobody closed it by hand.</p>
+<p>Open issue #8 and you see the request, the classification, the confirmation of receipt, the preview, the client's confirmation and the completion, in order. One client request, from start to finish, on a single page.</p>
+</div></article>
+<article id="c4-s13"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/actions/runs/47561259040"><span class="n">13</span><span class="cap">Approving the production deployment</span></a></header><div class="shot"><img src="../img/4-13.jpg" alt="The &quot;운영 배포&quot; (production deployment) run in Actions: convexky approves the production deployment under Deployment protection rules" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:34.88%;top:17.67%;width:62.75%;height:32.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park · GitHub Actions" data-where="Actions › production deployment › &quot;Deployment protection rules&quot; panel" data-when="Dec 6, 4:44 AM"><span class="when">Dec 6, 4:44 AM</span><p><b>Junho Park · GitHub Actions</b> · Actions › production deployment › "Deployment protection rules" panel</p><p>After the approval "릴리스 확인했습니다. 운영 배포 승인합니다." ("Release checked. Approving the production deployment."), the Vercel production deployment (56 s) and the production smoke test (54 s) passed</p></div>
+<h2>A merge doesn't go live right away</h2>
+<p>When PR #20 was merged into main, the <b>production deployment</b> job started, but instead of going straight to the live site it waited for approval for the <q>production</q> environment. This is the gate built in Course 2.</p>
+<p>The <q>Deployment protection rules</q> panel records who approved, and with what words. Only after the approval did the two steps run.</p>
+<table><tr><th>Step</th><th>What it does</th></tr>
+<tr><td>Vercel production deployment</td><td>Puts the new version on the live site</td></tr>
+<tr><td>Production smoke test</td><td>Right after deployment, checks that the key pages of the live site load. If it fails, an outage issue opens by itself (Course 5).</td></tr></table>
+</div></article>
+<article id="c4-s14"><div class="pic"><div class="stick"><header><a class="hlink" href="https://github.com/convexky/harumarket-store/releases/tag/v1.1.0"><span class="n">14</span><span class="cap">Numbering the version: v1.1.0</span></a></header><div class="shot"><img src="../img/4-14.jpg" alt="Release v1.1.0 — 연말 세일 배너 (year-end sale banner): summary and three lines of changes" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.62%;top:40.00%;width:46.62%;height:60.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Junho Park" data-where="Releases › v1.1.0 &quot;연말 세일 배너&quot;" data-when="Dec 6, 4:46 AM"><span class="when">Dec 6, 4:46 AM</span><p><b>Junho Park</b> · Releases › v1.1.0 "연말 세일 배너"</p><p>Published the release with a summary and the changes (banner added #20, a dependency update #17 and its revert #19)</p></div>
+<h2>A new feature bumps the middle number</h2>
+<p>Once the deployment was done, Junho published <b>v1.1.0</b>. Because a new feature (the banner) had gone in, the middle number was raised, from v1.0.1 to v1.1.0 (the version rules are in Course 9).</p>
+<p>The changes don't list only the banner. The work reverted because of the outage (#17 → #19, Course 5) is also recorded honestly as "went in, then came out". The release notes don't hide what is or isn't in this version.</p>
+</div></article>
+<article id="c4-s15"><div class="pic"><div class="stick"><header><a class="hlink" href="https://harumarket-store.vercel.app/"><span class="n">15</span><span class="cap">What the client will see</span></a></header><div class="shot"><img src="../img/4-15.jpg" alt="The red banner at the top of the live Harumarket home page: 연말 세일 최대 30%, 12/20 ~ 12/31" width="800" height="600" loading="lazy" decoding="async"><span class="hl" style="left:3.50%;top:33.50%;width:93.00%;height:24.00%"><span class="tag" aria-hidden="true">Here</span></span></div></div></div>
+<div class="txt">
+<div class="log" data-who="Live site" data-where="harumarket-store.vercel.app › home page" data-when="As of Dec 6"><span class="when">As of Dec 6</span><p><b>Live site</b> · harumarket-store.vercel.app › home page</p><p>A "연말 세일 최대 30%" banner at the very top of the home page, as requested. Clicking it goes to the product list</p></div>
+<h2>The words of the request became the page</h2>
+<p>This is the home page of the live site. Here it is side by side with the client's original request:</p>
+<table><tr><th>The request (screen 3)</th><th>The live site</th></tr>
+<tr><td>In the area at the very top of the home page</td><td>A red banner at the very top</td></tr>
+<tr><td>"연말 세일 최대 30%" (year-end sale, up to 30% off)</td><td>The same words, with the dates 12/20 ~ 12/31</td></tr>
+<tr><td>Clicking it goes to the list of sale products</td><td>Clicking it goes to the product list</td></tr>
+<tr><td>Before December 20</td><td>Live on December 6</td></tr></table>
+<p>The client never opened GitHub once, yet every step from the request through confirmation to launch is on the record.</p>
+</div></article>
+</main>
+<div class="endnav"><button data-course="c3" >← Course 3 · PRs #10 and #11</button><button data-course="" disabled> →</button></div>
+</section>
+<footer class="ver">Demo page version <code>0a00c5721c</code></footer>
+<script>{
+const keys=["c0a", "c0b", "c0", "c1", "c2", "c3", "c4"];
+const show=k=>{if(!keys.includes(k))k=keys[0];for(const s of document.querySelectorAll('.course'))s.hidden=s.id!==k;
+ const i=keys.indexOf(k);document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===keys.length-1;
+ document.getElementById('pick').value=k;};
+let cur=keys[0];
+const go=k=>{show(k);cur=keys.includes(k)?k:keys[0];try{history.replaceState(null,'','#'+cur)}catch(e){}window.scrollTo(0,0)};
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(keys.includes(k)&&k!==cur)go(k)});
+document.getElementById('prev').onclick=()=>go(keys[Math.max(0,keys.indexOf(cur)-1)]);
+document.getElementById('next').onclick=()=>go(keys[Math.min(keys.length-1,keys.indexOf(cur)+1)]);
+document.getElementById('pick').onchange=e=>go(e.target.value);
+for(const b of document.querySelectorAll('[data-course]'))b.onclick=()=>b.dataset.course&&go(b.dataset.course);
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{const el=document.getElementById(b.dataset.go);const d=el.closest('details');if(d)d.open=true;el.scrollIntoView({behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,input,textarea,[contenteditable]'))return;if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click()});
+{const k=location.hash.slice(1);go(keys.includes(k)?k:keys[0])}
+}</script>
+</body>
+</html>

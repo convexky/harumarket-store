@@ -29,6 +29,7 @@ h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:ba
 .jump a{flex:none;font-size:13px;color:var(--mut);text-decoration:none;padding:6px 8px;border-radius:6px}.jump a:hover{background:var(--line);color:var(--ink)}
 </style>
 <style>
+.top .langs{font-size:15px;margin:0 0 8px;color:var(--mut)}.top .langs a{color:var(--acc)}
 .top{padding-bottom:0}
 .cnav{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .cnav div{max-width:1400px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px}
@@ -60,6 +61,7 @@ article{scroll-margin-top:172px!important}
 .stick{top:118px}
 @media(max-width:860px){.pic{top:110px}}
 </style><section class="top">
+<p class="langs"><span aria-current="true">한국어</span> · <a href="https://convexky.github.io/harumarket-store/en/" hreflang="en"><span lang="en">English</span></a></p>
 <h1>하루마켓 데모</h1>
 <p class="lede">디지털 광고 에이전시 "브릿지애드"의 개발팀이 고객사 쇼핑몰을 만들고 운영한 기록을, 실제 <span lang="en">GitHub</span> 화면으로 따라가는 안내입니다.</p>
 </section>
@@ -1112,7 +1114,7 @@ q{font-style:italic}
 </main>
 <div class="endnav"><button data-course="c3" >← 코스 ③ <span lang="en">PR</span> #10, #11</button><button data-course="" disabled> →</button></div>
 </section>
-<footer class="ver">데모 페이지 버전 <code>f600a0a905</code></footer>
+<footer class="ver">데모 페이지 버전 <code>d5f2d90e94</code></footer>
 <script>{
 const keys=["c0a", "c0b", "c0", "c1", "c2", "c3", "c4"];
 const show=k=>{if(!keys.includes(k))k=keys[0];for(const s of document.querySelectorAll('.course'))s.hidden=s.id!==k;

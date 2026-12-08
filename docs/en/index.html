@@ -29,6 +29,7 @@ h1{font-size:clamp(26px,3.6vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:ba
 .jump a{flex:none;font-size:13px;color:var(--mut);text-decoration:none;padding:6px 8px;border-radius:6px}.jump a:hover{background:var(--line);color:var(--ink)}
 </style>
 <style>
+.top .langs{font-size:15px;margin:0 0 8px;color:var(--mut)}.top .langs a{color:var(--acc)}
 .top{padding-bottom:0}
 .cnav{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .cnav div{max-width:1400px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:10px}
@@ -60,6 +61,7 @@ article{scroll-margin-top:172px!important}
 .stick{top:118px}
 @media(max-width:860px){.pic{top:110px}}
 </style><section class="top">
+<p class="langs"><a href="https://convexky.github.io/harumarket-store/" hreflang="ko" lang="ko">한국어</a> · <span aria-current="true">English</span></p>
 <h1>Harumarket Demo</h1>
 <p class="lede">A guided walkthrough, using real GitHub screens, of how the development team at the digital ad agency "BridgeAd" built and ran an online store for a client.</p>
 </section>
@@ -1112,7 +1114,7 @@ q{font-style:italic}
 </main>
 <div class="endnav"><button data-course="c3" >← Course 3 · PRs #10 and #11</button><button data-course="" disabled> →</button></div>
 </section>
-<footer class="ver">Demo page version <code>0a00c5721c</code></footer>
+<footer class="ver">Demo page version <code>25c1e0c58b</code></footer>
 <script>{
 const keys=["c0a", "c0b", "c0", "c1", "c2", "c3", "c4"];
 const show=k=>{if(!keys.includes(k))k=keys[0];for(const s of document.querySelectorAll('.course'))s.hidden=s.id!==k;
